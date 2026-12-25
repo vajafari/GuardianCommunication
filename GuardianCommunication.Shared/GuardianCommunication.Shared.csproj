@@ -196,7 +196,6 @@
     <Compile Include="CommunicationModels\DeviceInvalidAttendanceModel.cs" />
     <Compile Include="CommunicationModels\UserIrisModel.cs" />
     <Compile Include="CommunicationModels\UserIrisModelEnrolled.cs" />
-    <Compile Include="CommunicationModels\OpenCabinetDoorModel.cs" />
     <Compile Include="Definition\GuardianControllerRelayTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerContactTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerGpioTypeEnumeration.cs" />

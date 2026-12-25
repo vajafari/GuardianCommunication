@@ -92,40 +92,6 @@ namespace GuardianCommunication.Hardware.Timy
             };
         }
 
-        public static DtoDeviceCommand GetUnlockLockerDoorCommand
-        (DtoDevice deviceInfo,
-            int doorNumber,
-            int maxRetry,
-            int? deadline,
-            DateTime? visibilityTime,
-            CommandPriorityEnumeration? priority,
-            Guid? commandIdentifier = null
-        )
-        {
-            return new DtoDeviceCommand
-            {
-                CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "opendoor", racknum = doorNumber }),  // "{\"cmd\":\"opendoor\",\"doornum\":1}",
-                CommitTime = DateTime.Now,
-                DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
-                RetryCount = 0,
-                UserIdOnDevice = null,
-                CommandType = DeviceCommandTypeEnumeration.Unlock,
-                Priority = priority ?? CommandPriorityEnumeration.VeryHigh,
-                MaxRetry = maxRetry,
-                ResponseTime = null,
-                ResponseValue = null,
-                SendTime = null,
-                DeviceNumber = deviceInfo.DeviceNumber,
-                Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
-                DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
-                ProducerNumber = deviceInfo.ProducerNumber,
-                SdkVersion = deviceInfo.SdkVersion,
-                VisiblilityTime = visibilityTime?.ToUniversalTime(),
-                CommandIdentifier = commandIdentifier
-            };
-        }
-
-
         public static List<DtoDeviceCommand> GetEnrollUserCommands(
             DtoDevice deviceInfo,
             DtoUserDeviceRelatedData userInfo1,
@@ -385,52 +351,6 @@ namespace GuardianCommunication.Hardware.Timy
                             cmd = "setuserprofile",
                             enrollid = userInfoProcessed.UserIdOnDevice,
                             profile = elevatorFloorNumbers.JoinWithComma(),
-                        }),
-                        CommitTime = DateTime.Now,
-                        DeviceSerialNumber = deviceInfo.SerialNumber,
-                        RetryCount = 0,
-                        UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
-                        CommandType = DeviceCommandTypeEnumeration.SetPalm,
-                        Priority = priority ?? CommandPriorityEnumeration.Medium,
-                        MaxRetry = maxRetry,
-                        ResponseValue = null,
-                        SendTime = null,
-                        ResponseTime = null,
-                        DeviceNumber = deviceInfo.DeviceNumber,
-                        Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
-                        DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
-                        ProducerNumber = deviceInfo.ProducerNumber,
-                        SdkVersion = deviceInfo.SdkVersion,
-                        VisiblilityTime = visibilityTime?.ToUniversalTime(),
-                        CommandIdentifier = commandIdentifier
-                    });
-                }
-            }
-            if (deviceInfo.ModuleId.HasFlag(ModuleEnumeration.Cabinet)
-                && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Cabinet)
-                && userInfoProcessed.CabinetInfoInJsonFormat.IsNotNullOrEmpty()
-                && userInfoProcessed.UserIdOnDevice <= int.MaxValue)
-            {
-                var cabinetNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoProcessed.CabinetInfoInJsonFormat);
-                if (cabinetNumbers.IsCollectionNotNullOrEmpty())
-                {
-                    result.Add(new DtoDeviceCommand
-                    {
-                        CommandContent = ObjectHelper.SerializeAsJson(new
-                        {
-                            cmd = "setuserlock",
-                            count = cabinetNumbers.Length,
-                            record = cabinetNumbers.Select(cb => new
-                            {
-                                enrollid = userInfoProcessed.UserIdOnDevice,
-                                weekzone = 1,
-                                weekzone2 = 1,
-                                weekzone3 = 1,
-                                weekzone4 = 1,
-                                group = cb,
-                                starttime = startDate,
-                                endtime = endDate
-                            }).ToList()
                         }),
                         CommitTime = DateTime.Now,
                         DeviceSerialNumber = deviceInfo.SerialNumber,

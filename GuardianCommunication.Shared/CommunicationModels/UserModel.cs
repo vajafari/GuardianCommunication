@@ -38,8 +38,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
         [DataMember]
         public string ElevatorInfoInJsonFormat { get; set; }
         [DataMember]
-        public string CabinetInfoInJsonFormat { get; set; }
-        [DataMember]
         public DateTime StartDateTime { get; set; }
         [DataMember]
         public DateTime? EndDateTime { get; set; }

@@ -282,14 +282,6 @@ namespace GuardianCommunication.Service
 
         #region Access control
 
-        public void CommunicationOpenCabinetDoor(OpenCabinetDoorModel param)
-        {
-            var component = new CommunicationComponent(GetRepositoryFactory());
-            component.OpenCabinetDoor(
-                param.DeviceId
-                , param.CabinetNumber);
-        }
-
         public void CommunicationOpenDoor(OpenDoorModel param)
         {
             var component = new CommunicationComponent(GetRepositoryFactory());

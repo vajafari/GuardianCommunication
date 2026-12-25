@@ -36,11 +36,6 @@ namespace GuardianCommunication.Shared.Definition
         Elevator = 1 << 4,
 
         /// <summary>
-        /// کمدداری
-        /// </summary>
-        Cabinet = 1 << 5,
-
-        /// <summary>
         /// گزارش ساز
         /// </summary>
         ReportMaker = 1 << 6,

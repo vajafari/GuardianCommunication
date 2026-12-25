@@ -3957,38 +3957,6 @@ namespace GuardianCommunication.Business.Component
             }
         }
 
-        public void OpenCabinetDoor(Guid deviceId, int cabinetNumber)
-        {
-            var deviceInfo = GetDeviceFromCache(deviceId);
-            CheckActiveProducer(deviceInfo);
-            switch (deviceInfo.ProducerNumber)
-            {
-                case ProducerEnumeration.Timy:
-                    switch (deviceInfo.ConnectionMode)
-                    {
-                        case DeviceConnectionModeEnumeration.Push:
-                            {
-                                var command = TimyPushCommands.GetUnlockLockerDoorCommand(deviceInfo, cabinetNumber, cabinetNumber, null, null, null);
-                                var commandComponent = new DeviceCommandComponent(RepositoryFactory);
-                                commandComponent.Insert(command);
-                            }
-                            break;
-                        default:
-                            {
-                                using (var deviceDriver = new TimyOnDemandAdapter(deviceInfo))
-                                {
-                                    deviceDriver.Connect();
-                                    deviceDriver.OpenDoor(cabinetNumber);
-                                }
-                            }
-                            break;
-                    }
-                    break;
-                default:
-                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-            }
-        }
-
 
         #region Suprema 1
 

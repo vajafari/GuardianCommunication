@@ -724,7 +724,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 4 = پرداخت
 8 = مراجعین
 16 = آسانسور
-32 = کمدداری
 64 = گزارش ساز
 128 = تشخبص چهره
 256 = پارکینگ
@@ -1006,7 +1005,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 4 = پرداخت
 8 = مراجعین
 16 = آسانسور
-32 = کمدداری
 64 = گزارش ساز
 128 = تشخبص چهره
 256 = پارکینگ

@@ -409,7 +409,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
                 UserIdOnDevice = inputItem.UserIdOnDevice,
                 Privilege = inputItem.Privilege,
                 ElevatorInfoInJsonFormat = inputItem.ElevatorInfoInJsonFormat,
-                CabinetInfoInJsonFormat = inputItem.CabinetInfoInJsonFormat,
                 VerificationStyle = inputItem.VerificationStyle,
                 FaceDataList = MapDtoUserFaceToUserFaceModel(inputItem.FaceDataList),
                 HardwareProfileImage = inputItem.HardwareProfileImage != null
@@ -471,7 +470,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
                 UserIdOnDevice = model.UserIdOnDevice,
                 Privilege = model.Privilege,
                 ElevatorInfoInJsonFormat = model.ElevatorInfoInJsonFormat,
-                CabinetInfoInJsonFormat = model.CabinetInfoInJsonFormat,
                 VerificationStyle = model.VerificationStyle,
                 FaceDataList = MapToUserFaceModelDtoUserFace(model.FaceDataList),
                 HardwareProfileImage = model.HardwareProfileImage != null

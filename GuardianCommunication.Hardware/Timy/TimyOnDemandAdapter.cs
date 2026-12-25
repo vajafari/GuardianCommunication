@@ -1384,35 +1384,6 @@ namespace GuardianCommunication.Hardware.Timy
                         }
                     }
                 }
-                if (DeviceInfo.ModuleId.HasFlag(ModuleEnumeration.Cabinet)
-                                    && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Cabinet)
-                                    && userInfoForDevice.CabinetInfoInJsonFormat.IsNotNullOrEmpty()
-                                    && userInfoForDevice.UserIdOnDevice <= int.MaxValue)
-                {
-                    var cabinetNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoForDevice.CabinetInfoInJsonFormat);
-                    if (cabinetNumbers.IsCollectionNotNullOrEmpty())
-                    {
-                        result = _communicationOcx.SetUserCtrlEx(DeviceInfo.DeviceNumber
-                            , (int)userInfoForDevice.UserIdOnDevice
-                            , 0
-                            , 0
-                            , 0
-                            , 0
-                            , cabinetNumbers.First()
-                            , userInfoForDevice.StartDateTime.Year
-                            , userInfoForDevice.StartDateTime.Month
-                            , userInfoForDevice.StartDateTime.Day
-                            , userInfoForDevice.EndDateTime.Value.Year
-                            , userInfoForDevice.EndDateTime.Value.Month
-                            , userInfoForDevice.EndDateTime.Value.Day
-
-                            );
-                        if (!result)
-                        {
-                            ThrowLastError();
-                        }
-                    }
-                }
 
 
             }
@@ -1526,34 +1497,6 @@ namespace GuardianCommunication.Hardware.Timy
                             , (int)userInfoForDevice.UserIdOnDevice
                             , EMachineNumber
                             , elevatorFloorObject);
-                        if (!result)
-                        {
-                            ThrowLastError();
-                        }
-                    }
-                }
-
-                if (DeviceInfo.ModuleId.HasFlag(ModuleEnumeration.Cabinet)
-                    && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Cabinet)
-                    && userInfoForDevice.CabinetInfoInJsonFormat.IsNotNullOrEmpty())
-                {
-                    var cabinetNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoForDevice.CabinetInfoInJsonFormat);
-                    if (cabinetNumbers.IsCollectionNotNullOrEmpty())
-                    {
-                        // ReSharper disable PossibleInvalidOperationException
-                        result = _communicationOcx.SetUserCtrl(DeviceInfo.DeviceNumber
-                            , (int)userInfoForDevice.UserIdOnDevice
-                            , 0
-                            , cabinetNumbers.First()
-                            , userInfoForDevice.StartDateTime.Year
-                            , userInfoForDevice.StartDateTime.Month
-                            , userInfoForDevice.StartDateTime.Day
-                            , userInfoForDevice.EndDateTime.Value.Year
-                            , userInfoForDevice.EndDateTime.Value.Month
-                            , userInfoForDevice.EndDateTime.Value.Day
-                        );
-                        // ReSharper restore PossibleInvalidOperationException
-
                         if (!result)
                         {
                             ThrowLastError();
@@ -1943,15 +1886,6 @@ namespace GuardianCommunication.Hardware.Timy
             {
                 ThrowLastError();
             }
-        }
-
-        public void OpenCabinetDoor(int cabinetNumber)
-        {
-            if (AppConfigs.LogLevelTimy.HasFlag(LogLevelTimyEnumeration.OpenDoor))
-            {
-                LoggingSystem.LogInfo("Timy OnDemand OpenCabinetDoor is calling", new { DeviceInfo, CabinetNumber = cabinetNumber });
-            }
-            _communicationOcx.OpendoorEx(DeviceInfo.DeviceNumber,cabinetNumber);
         }
 
 

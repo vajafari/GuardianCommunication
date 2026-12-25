@@ -332,15 +332,6 @@ namespace GuardianCommunication.Service
             , RequestFormat = WebMessageFormat.Json
             , ResponseFormat = WebMessageFormat.Json
             , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "OpenCabinetDoor")]
-        void CommunicationOpenCabinetDoor(OpenCabinetDoorModel param);
-
-        [OperationContract]
-        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
-        [WebInvoke(Method = "POST"
-            , RequestFormat = WebMessageFormat.Json
-            , ResponseFormat = WebMessageFormat.Json
-            , BodyStyle = WebMessageBodyStyle.Bare
             , UriTemplate = "OpenDoor")]
         void CommunicationOpenDoor(OpenDoorModel param);
 
