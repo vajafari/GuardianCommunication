@@ -867,8 +867,7 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 2 = Suprema
 4 = Virdi
 8 = Timy
-16 = Pouya Fanavaran - یک تولید کننده نرم افزار تشخیص پلاک ایرانی است
-32 - Asa Guard - یک تولید کننده بورد های کنترلر ایرانی می باشد' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'DeviceCommand', @level2type=N'COLUMN',@level2name=N'ProducerNumber'
+16 = Guardian - برد کنترلر گاردین' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'DeviceCommand', @level2type=N'COLUMN',@level2name=N'ProducerNumber'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'DeviceCommand', N'COLUMN',N'SdkVersion'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'نسخه SDK سخت افزار

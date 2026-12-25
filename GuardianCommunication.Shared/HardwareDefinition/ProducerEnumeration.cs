@@ -30,14 +30,9 @@ namespace GuardianCommunication.Shared.HardwareDefinition
         Timy = 8,
 
         /// <summary>
-        /// پویا فناوران
-        /// </summary>
-        PouyaFanavaran = 16,
-
-        /// <summary>
         /// گاردین
         /// </summary>
-        Guardian = 32,
+        Guardian = 16,
 
         /// <summary>
         /// تمامی تولید کنندگان

@@ -18,11 +18,6 @@
         Griffin = 3,
 
         /// <summary>
-        /// پویا فناوران-کارابین
-        /// </summary>
-        PouyaFanavaranKarabin = 4,
-
-        /// <summary>
         /// KDT
         /// </summary>
         Kdt = 5,
