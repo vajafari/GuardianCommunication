@@ -37,6 +37,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(userInfoForDevice),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = userInfo.UserIdOnDevice,
@@ -70,6 +71,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = userIdOnDevice }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = userIdOnDevice,
@@ -102,6 +104,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "REBOOT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -143,6 +146,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandStartAndEndDate { StartDate = startDateProcessed, EndDate = endDateProcessed }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -177,6 +181,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandReadUser { TemplateType = templateType, UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -213,6 +218,7 @@ namespace GuardianCommunication.Hardware.Suprema
                     {
                         CommandContent = "CLEAR ALL DATA",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearData,
@@ -234,6 +240,7 @@ namespace GuardianCommunication.Hardware.Suprema
                     {
                         CommandContent = "CLEAR ALL USERS",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearUser,
@@ -269,6 +276,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "ATTENDANCE LOG COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -302,6 +310,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "FACE COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -335,6 +344,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "FINGER COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -368,6 +378,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "USER COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -419,6 +430,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = "SET DATE AND TIME",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -452,6 +464,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -486,6 +499,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandScanFinger { UserId = employeeNumber, FingerIndex = fingerIndex }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -519,6 +533,7 @@ namespace GuardianCommunication.Hardware.Suprema
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,

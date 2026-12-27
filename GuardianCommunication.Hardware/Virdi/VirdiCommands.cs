@@ -39,6 +39,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(userInfoForDevice),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = userInfo.UserIdOnDevice,
@@ -72,6 +73,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -106,6 +108,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandReadUser { TemplateType = templateType, UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -142,6 +145,7 @@ namespace GuardianCommunication.Hardware.Virdi
                     {
                         CommandContent = "CLEAR ALL USERS",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearUser,
@@ -180,6 +184,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new VirdiGetDataCommand { LogType = logType }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -220,6 +225,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandStartAndEndDate { StartDate = startDateProcessed, EndDate = endDateProcessed }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -252,6 +258,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = "ATTENDANCE LOG COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -284,6 +291,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = "USER COUNT",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -335,6 +343,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -367,6 +376,7 @@ namespace GuardianCommunication.Hardware.Virdi
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new CommandUserId { UserId = employeeNumber }),
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,

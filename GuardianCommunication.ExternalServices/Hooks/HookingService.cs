@@ -32,7 +32,7 @@ namespace GuardianCommunication.ExternalServices.Hooks
                 else if (dtoEventPropertyInfo.PropertyType == typeof(DateTime))
                     propertyValue = (propertyValue as DateTime?)?.ToString(hookSystemModel.DateFormat ?? "", CultureInfo.InvariantCulture);
                 else
-                    propertyValue = propertyValue?.ToString(CultureInfo.InvariantCulture).Trim();
+                    propertyValue = Convert.ToString((object)propertyValue, CultureInfo.InvariantCulture).Trim();
                 header = header?.Replace($"<<{dtoEventPropertyInfo.Name}>>", propertyValue);
                 queryString = queryString?.Replace($"<<{dtoEventPropertyInfo.Name}>>", propertyValue);
                 body = body?.Replace($"<<{dtoEventPropertyInfo.Name}>>", propertyValue);

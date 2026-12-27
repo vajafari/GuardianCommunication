@@ -19,6 +19,9 @@ namespace GuardianCommunication.Shared.Dto
         public string DeviceIp { get; set; }
         public string DeviceSettingInJson { get; set; }
         public int? TcpPort { get; set; }
+        /// <summary>
+        /// زمان انتظار اتصال به دستگاه به میلی ثانیه، مثل فرم دستگاه گاردین
+        /// </summary>
         public int ConnectTimeout { get; set; }
         public ModuleEnumeration ModuleId { get; set; }
         public DeviceIoTypeEnumeration IoType { get; set; }
@@ -35,7 +38,15 @@ namespace GuardianCommunication.Shared.Dto
         public bool HasIris { get; set; }
         public int LocationNumber { get; set; }
         public string DeviceDescription { get; set; }
-        public string IanaTimeZoneId { get; set; }
+        /// <summary>
+        /// منطقه زمانی دستگاه با همان عددی که در گاردین ثبت شده است (مثلا ۳۳۰ برای تهران)
+        /// </summary>
+        public int TimeZone { get; set; }
+
+        /// <summary>
+        /// شناسه IANA منطقه زمانی دستگاه (مثلا Asia/Tehran). برای عددی که در فهرست نیست خالی است
+        /// </summary>
+        public string IanaTimeZoneId => ServiceConstants.DeviceIanaTimeZoneIds.TryGetValue(TimeZone, out var ianaTimeZoneId) ? ianaTimeZoneId : null;
 
 
         private DtoDeviceSettings _deviceSettings;

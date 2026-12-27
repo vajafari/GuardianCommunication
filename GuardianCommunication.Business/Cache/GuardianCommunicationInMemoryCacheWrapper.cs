@@ -28,8 +28,8 @@ namespace GuardianCommunication.Business.Cache
         #endregion
 
         // Private cache managers
-        private ICacheManager<DtoDevice> DeviceManager { get; } = new DictionaryBaseCacheManager<DtoDevice>();
-        private ICacheManager<DtoDeviceDoorFullInfo> DeviceDoorManager { get; } = new DictionaryBaseCacheManager<DtoDeviceDoorFullInfo>();
+        private ICacheManager<DtoDevice> DeviceManager { get; set; } = new DictionaryBaseCacheManager<DtoDevice>();
+        private ICacheManager<DtoDeviceDoorFullInfo> DeviceDoorManager { get; set; } = new DictionaryBaseCacheManager<DtoDeviceDoorFullInfo>();
         private List<DtoHookDefinition> _hookDefinitions = null;
         private DtoSystemConfig _systemConfig;
         
@@ -69,6 +69,15 @@ namespace GuardianCommunication.Business.Cache
             }
         }
 
+        public void ResetDeviceCache()
+        {
+            // قفل خواندن: دستگاهی که همین حالا با مشخصات قبلی خوانده می شود وارد حافظه تازه نشود
+            lock (_deviceFetchLock)
+            {
+                DeviceManager = new DictionaryBaseCacheManager<DtoDevice>();
+            }
+        }
+
         #endregion
 
         #region DeviceDoor
@@ -98,6 +107,14 @@ namespace GuardianCommunication.Business.Cache
                     return item;
                 }
                 return null;
+            }
+        }
+
+        public void ResetDeviceDoorCache()
+        {
+            lock (_deviceDoorFetchLock)
+            {
+                DeviceDoorManager = new DictionaryBaseCacheManager<DtoDeviceDoorFullInfo>();
             }
         }
 

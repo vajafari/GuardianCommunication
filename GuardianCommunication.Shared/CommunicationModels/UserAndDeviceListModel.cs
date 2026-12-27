@@ -8,6 +8,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
     [DataContract]
     public class UserAndDeviceListModel
     {
+        [DataMember]
         public List<UserAndDeviceModel> Records { get; set; }
     }
 }

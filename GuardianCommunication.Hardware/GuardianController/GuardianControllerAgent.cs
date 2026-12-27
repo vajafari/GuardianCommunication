@@ -257,12 +257,12 @@ namespace GuardianCommunication.Hardware.GuardianController
                 {
                     if (firstMessage != null)
                     {
-                        await RouteIncomingMessageAsync(firstMessage).ConfigureAwait(false);
+                        await TryRouteIncomingMessageAsync(firstMessage).ConfigureAwait(false);
                     }
 
                     while (await _reader.MoveNext(AbortToken).ConfigureAwait(false))
                     {
-                        await RouteIncomingMessageAsync(_reader.Current).ConfigureAwait(false);
+                        await TryRouteIncomingMessageAsync(_reader.Current).ConfigureAwait(false);
                     }
                 }
                 catch (RpcException ex) when (ex.StatusCode == StatusCode.Cancelled)
@@ -283,6 +283,25 @@ namespace GuardianCommunication.Hardware.GuardianController
             }, AbortToken);
 
             await _processingTask.ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// پیامی که خواندن یا پردازشش خطا بدهد ارتباط برد را نمی‌بندد: خطا ثبت می‌شود، برد جواب نمی‌گیرد و پیام بعدی خوانده می‌شود
+        /// </summary>
+        private async Task TryRouteIncomingMessageAsync(GuardianControllerGrpcMessage message)
+        {
+            try
+            {
+                await RouteIncomingMessageAsync(message).ConfigureAwait(false);
+            }
+            catch (Exception exp) when (!(exp is RpcException) && !(exp is OperationCanceledException))
+            {
+                LoggingSystem.LogError(exp, "Error on GuardianControllerAgent.RouteIncomingMessageAsync", new
+                {
+                    DeviceInfo.Id,
+                    Message = message
+                });
+            }
         }
 
         private async Task RouteIncomingMessageAsync(GuardianControllerGrpcMessage msg)

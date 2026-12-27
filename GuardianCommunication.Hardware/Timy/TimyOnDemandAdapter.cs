@@ -186,7 +186,7 @@ namespace GuardianCommunication.Hardware.Timy
             var connected = false;
             try
             {
-                if (connectTask.Wait(DeviceInfo.ConnectTimeout * 1000))
+                if (connectTask.Wait(DeviceInfo.ConnectTimeout))
                 {
                     connected = connectTask.Result;
                 }

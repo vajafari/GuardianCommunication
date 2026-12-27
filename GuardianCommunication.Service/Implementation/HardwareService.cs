@@ -434,19 +434,18 @@ namespace GuardianCommunication.Service
 
 
         #region Cache Reset
-        //TODO: Check this
 
         public bool ResetDeviceCache()
         {
             var component = new DeviceComponent(GetRepositoryFactory());
-            //component.();
+            component.ResetDeviceCache();
             return true;
         }
 
         public bool ResetDeviceDoorCache()
         {
             var component = new DeviceComponent(GetRepositoryFactory());
-            //component.ResetDeviceDoorCache();
+            component.ResetDeviceDoorCache();
             return true;
         }
 

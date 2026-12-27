@@ -99,10 +99,10 @@ namespace GuardianCommunication.Data.Repository
         private const string SelectUnsentToGuardianAttendancesCommand =
             @"	SELECT  TOP ({0})       
 					  att.*
-				FROM [com].[Attendance] att ON att.[Id] = ahd.[AttendanceId]
+				FROM [com].[Attendance] att
 				WHERE  att.[IsSentToGuardian] = 0
 					AND att.[SentToGuardianRetryCount] <= @RetryCount
-				ORDER BY ahd.[SentToGuardianRetryCount] DESC
+				ORDER BY att.[SentToGuardianRetryCount], att.[AttendanceDateTime]
 			";
 
         private const string InsertNormalCommand =
@@ -117,6 +117,7 @@ namespace GuardianCommunication.Data.Repository
                    , [AttendanceDateTime]
                    , [DeviceId]
                    , [CameraId]
+                   , [DoorId]
                    , [ReaderDeviceId]
                    , [LocationId]
                    , [VerificationStyle]
@@ -139,6 +140,7 @@ namespace GuardianCommunication.Data.Repository
                    , @AttendanceDateTime
                    , @DeviceId
                    , @CameraId
+                   , @DoorId
                    , @ReaderDeviceId
                    , @LocationId
                    , @VerificationStyle
@@ -170,6 +172,7 @@ namespace GuardianCommunication.Data.Repository
                        , [AttendanceDateTime]
                        , [DeviceId]
                        , [CameraId]
+                       , [DoorId]
                        , [ReaderDeviceId]
                        , [LocationId]
                        , [VerificationStyle]
@@ -192,6 +195,7 @@ namespace GuardianCommunication.Data.Repository
                        , @AttendanceDateTime
                        , @DeviceId
                        , @CameraId
+                       , @DoorId
                        , @ReaderDeviceId
                        , @LocationId
                        , @VerificationStyle
@@ -220,7 +224,8 @@ namespace GuardianCommunication.Data.Repository
                 BEGIN
                     INSERT INTO         [com].[AttendanceHookDefinition]
 				    (
-					      [AttendanceId]
+					      [Id]
+					    , [AttendanceId]
 					    , [HookDefinitionId]
 					    , [IsSent]
 					    , [RetryCount]
@@ -228,8 +233,9 @@ namespace GuardianCommunication.Data.Repository
 				    )
 				    VALUES
 				    (
-					      @CurrentId
-					    , {0}
+					      NEWID()
+					    , @CurrentId
+					    , '{0}'
 					    , 0
 					    , 0
 					    , NULL
@@ -250,6 +256,7 @@ namespace GuardianCommunication.Data.Repository
                    , [AttendanceDateTime]
                    , [DeviceId]
                    , [CameraId]
+                   , [DoorId]
                    , [ReaderDeviceId]
                    , [LocationId]
                    , [VerificationStyle]
@@ -272,6 +279,7 @@ namespace GuardianCommunication.Data.Repository
                    , @AttendanceDateTime
                    , @DeviceId
                    , @CameraId
+                   , @DoorId
                    , @ReaderDeviceId
                    , @LocationId
                    , @VerificationStyle
@@ -304,6 +312,7 @@ namespace GuardianCommunication.Data.Repository
                        , [AttendanceDateTime]
                        , [DeviceId]
                        , [CameraId]
+                       , [DoorId]
                        , [ReaderDeviceId]
                        , [LocationId]
                        , [VerificationStyle]
@@ -326,6 +335,7 @@ namespace GuardianCommunication.Data.Repository
                        , @AttendanceDateTime
                        , @DeviceId
                        , @CameraId
+                       , @DoorId
                        , @ReaderDeviceId
                        , @LocationId
                        , @VerificationStyle
@@ -514,6 +524,7 @@ namespace GuardianCommunication.Data.Repository
             if (entities.IsCollectionNullOrEmpty()) return;
             using (var connection = GetConnection())
             {
+                connection.Open();
                 using (var transaction = connection.BeginTransaction())
                 {
                     try
@@ -522,7 +533,8 @@ namespace GuardianCommunication.Data.Repository
                         {
                             connection.Execute(
                                 MarkAsSentToGuardianCommand
-                                , batch
+                                , new { Ids = batch.Select(row => row.Id).ToList() }
+                                , transaction
                                 , commandType: CommandType.Text, commandTimeout: ConnectionConfig.CommandTimeout);
                         }
                         transaction.Commit();
@@ -542,6 +554,7 @@ namespace GuardianCommunication.Data.Repository
             if (entities.IsCollectionNullOrEmpty()) return;
             using (var connection = GetConnection())
             {
+                connection.Open();
                 using (var transaction = connection.BeginTransaction())
                 {
                     try
@@ -550,7 +563,8 @@ namespace GuardianCommunication.Data.Repository
                         {
                             connection.Execute(
                                 IncreaseSentToGuardianRetryCountCommand
-                                , batch
+                                , new { Ids = batch.Select(row => row.Id).ToList() }
+                                , transaction
                                 , commandType: CommandType.Text, commandTimeout: ConnectionConfig.CommandTimeout);
                         }
                         transaction.Commit();
@@ -690,7 +704,7 @@ namespace GuardianCommunication.Data.Repository
             return $@"NOT EXISTS (
                                         SELECT  *
                                         FROM [com].[Attendance] att
-                                        WHERE   att.[UserIdOnDevice] = @PersonNumberOnDevice
+                                        WHERE   att.[UserIdOnDevice] = @UserIdOnDevice
                                                 AND att.[AttendanceSource] != {(int)AttendanceSourceEnumeration.Manual}
                                                 AND ({string.Join("\n OR \n", conditions)})
                                     )";

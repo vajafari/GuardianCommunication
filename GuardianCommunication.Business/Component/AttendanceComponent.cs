@@ -49,7 +49,10 @@ namespace GuardianCommunication.Business.Component
                             CameraId = null,
                             IoType = resultServerMatch.Attendance.IoType,
                             VerificationStyle = resultServerMatch.Attendance.VerificationStyle,
-                            AttendanceDateTime = resultServerMatch.Attendance.AttendanceDateTime.FromNumericDateTime(),
+                            // گاردین این زمان را UTC فرستاده است
+                            AttendanceDateTime = DateTime.SpecifyKind(
+                                resultServerMatch.Attendance.AttendanceDateTime.FromNumericDateTime(), DateTimeKind.Utc),
+                            DoorId = serverMatchData.DoorId,
                             ModuleId = resultServerMatch.Attendance.ModuleId,
                             UserIdOnDevice = resultServerMatch.Attendance.UserIdOnDevice,
                             AttendanceSource = resultServerMatch.Attendance.AttendanceSource,
@@ -191,12 +194,13 @@ namespace GuardianCommunication.Business.Component
 
                     var resultOfInsert = RepositoryFactory.GetAttendanceRepository()
                         .Insert(attendance, attendanceRegisterIntervalSettings, hookSystemIds);
-                    if (resultOfInsert != null)
+                    if (resultOfInsert == null)
                     {
                         // Record is duplicate
                         result.ExistingRecords.Add(attendance);
                         continue;
                     }
+                    attendance.Id = resultOfInsert.Value;
                     result.Successful.Add(attendance);
                 }
                 catch (Exception exp)
@@ -334,7 +338,7 @@ namespace GuardianCommunication.Business.Component
 
                 if (increaseRetryCount.IsCollectionNotNullOrEmpty())
                 {
-                    MarkAttendanceAsSentToGuardian(increaseRetryCount);
+                    IncreaseSentToGuardianRetryCount(increaseRetryCount);
                 }
             }
 
@@ -447,8 +451,8 @@ namespace GuardianCommunication.Business.Component
                 if (deviceInCache?.DeviceSettings != null && deviceInCache.DeviceSettings.IsHookActive)
                 {
                     var currentItemHookSystemDefinition = allHookDefinitionsInCache.FirstOrDefault
-                    (hsd => hsd.IsActive = hsd.HookType == HookTypeEnumeration.Attendance
-                                           && hsd.Id == item.HookDefinitionId);
+                    (hsd => hsd.IsActive && hsd.HookType == HookTypeEnumeration.Attendance
+                                         && hsd.Id == item.HookDefinitionId);
 
                     if (currentItemHookSystemDefinition == null)
                     {

@@ -30,7 +30,8 @@ namespace GuardianCommunication.Business.Component
             foreach (var item in allSystemConfigs)
             {
                 var property = allProperties.FirstOrDefault(row => row.Name == item.ConfigName);
-                if (property != null)
+                // تنظیمی که در دیتابیس خالی است، مقدار پیش فرض خود را نگه می دارد
+                if (property != null && item.ConfigValue != null)
                 {
                     property.SetValue(result, Convert.ChangeType(item.ConfigValue, property.PropertyType));
                 }

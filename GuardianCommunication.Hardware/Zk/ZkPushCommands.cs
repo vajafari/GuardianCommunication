@@ -45,6 +45,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = Command_ControlReboot,
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -79,6 +80,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = Command_ControlUnLock,
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -135,6 +137,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = $"DATA UPDATE USERINFO PIN={userInfoForDevice.UserIdOnDevice}\tName={userInfoForDevice.UserName}\tPri={userInfoForDevice.Privilege}\tPasswd={(userInfoForDevice.IsEnable ? password : ZkUtils.ZkForbiddenPassword)}\tCard={rfCardNumber}\tGrp={0}\tTZ={0}{verificationStyle}\tStartDatetime={userInfoForDevice.StartDateTime:yyyy-MM-dd}\tEndDatetime={userInfoForDevice.EndDateTime.Value:yyyy-MM-dd}\tViceCard=\tUserValidTimeFun=1",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -164,6 +167,7 @@ namespace GuardianCommunication.Hardware.Zk
                         CommandContent =
                             $"DATA UPDATE FINGERTMP PIN={userInfoForDevice.UserIdOnDevice}\tFID={fingerData.FingerIndex}\tSize={fingerData.TemplateData.Length}\tValid={1}\tTMP={Encoding.UTF8.GetString(fingerData.TemplateData)}",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -193,6 +197,7 @@ namespace GuardianCommunication.Hardware.Zk
                         CommandContent =
                             $"DATA UPDATE BIOPHOTO PIN={userInfoForDevice.UserIdOnDevice}\tType={9}\tSize={userInfoForDevice.VisibleLightImage.Length}\tContent={Convert.ToBase64String(userInfoForDevice.VisibleLightImage)}\tFormat={0}\tUrl={string.Empty}\tPostBackTmpFlag={0}",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -223,6 +228,7 @@ namespace GuardianCommunication.Hardware.Zk
                             CommandContent =
                                 $"DATA UPDATE FACE PIN={userInfoForDevice.UserIdOnDevice}\tFID={50}\tValid={1}\tSize={faceData.Length}\tTMP={Encoding.UTF8.GetString(faceData.TemplateData)}",
                             CommitTime = DateTime.Now.ToUniversalTime(),
+                            DeviceId = deviceInfo.Id,
                             DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                             RetryCount = 0,
                             UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -253,6 +259,7 @@ namespace GuardianCommunication.Hardware.Zk
                     {
                         CommandContent = $"DATA UPDATE BIODATA Pin={userInfoForDevice.UserIdOnDevice}\tNo={0}\tIndex={palm.Index}\tValid={1}\tDuress={0}\tType={8}\tMajorVer={12}\tMinorVer ={0}\tFormat={0}\tTmp={Convert.ToBase64String(palm.TemplateData)}",
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -281,6 +288,7 @@ namespace GuardianCommunication.Hardware.Zk
                     CommandContent =
                         $"DATA UPDATE USERPIC PIN={userInfoForDevice.UserIdOnDevice}\tSize={userInfoForDevice.HardwareProfileImage.Length}\tContent={Convert.ToBase64String(userInfoForDevice.HardwareProfileImage)}",
                     CommitTime = DateTime.Now.ToUniversalTime(),
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = userInfoForDevice.UserIdOnDevice,
@@ -319,6 +327,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = $"DATA DELETE USERINFO PIN={employeeNumber}",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -360,6 +369,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = $"DATA QUERY ATTLOG StartTime={startDateProcessed:yyyy-MM-dd HH:mm:ss}\tEndTime={endDateProcessed:yyyy-MM-dd HH:mm:ss}",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -398,6 +408,7 @@ namespace GuardianCommunication.Hardware.Zk
                 {
                     CommandContent = $"DATA QUERY USERINFO PIN={employeeNumber}",
                     CommitTime = DateTime.Now.ToUniversalTime(),
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -422,6 +433,7 @@ namespace GuardianCommunication.Hardware.Zk
                 {
                     CommandContent = $"DATA QUERY USERINFO PIN={employeeNumber}",
                     CommitTime = DateTime.Now.ToUniversalTime(),
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -447,6 +459,7 @@ namespace GuardianCommunication.Hardware.Zk
                         {
                             CommandContent = $"DATA QUERY FINGERTMP PIN={employeeNumber}\tFID={i}",
                             CommitTime = DateTime.Now.ToUniversalTime(),
+                            DeviceId = deviceInfo.Id,
                             DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                             RetryCount = 0,
                             UserIdOnDevice = employeeNumber,
@@ -487,6 +500,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = Command_CancelOperation,
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 CommandType = DeviceCommandTypeEnumeration.CancelOperation,
@@ -527,6 +541,7 @@ namespace GuardianCommunication.Hardware.Zk
                     {
                         CommandContent = Command_ClearLog,
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearData,
@@ -548,6 +563,7 @@ namespace GuardianCommunication.Hardware.Zk
                     {
                         CommandContent = Command_ClearData,
                         CommitTime = DateTime.Now.ToUniversalTime(),
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearUser,
@@ -585,6 +601,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = Command_Check,
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 CommandType = DeviceCommandTypeEnumeration.Check,
@@ -619,6 +636,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = $"ENROLL_FP PIN={employeeNumber}\tFID={111}\tRETRY={2}\tOVERWRITE={3}",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -654,6 +672,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = $"ENROLL_FP PIN={employeeNumber}\tFID={fingerIndex}\tRETRY={3}\tOVERWRITE={1}",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = employeeNumber,
@@ -687,6 +706,7 @@ namespace GuardianCommunication.Hardware.Zk
             {
                 CommandContent = "INFO",
                 CommitTime = DateTime.Now.ToUniversalTime(),
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,

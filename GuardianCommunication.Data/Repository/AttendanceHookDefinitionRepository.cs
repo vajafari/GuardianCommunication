@@ -85,11 +85,11 @@ namespace GuardianCommunication.Data.Repository
             {
                 if (filter.AttendanceIds.IsCollectionNotNullOrEmpty())
                 {
-                    sb.AppendLine($" AND ahd.[AttendanceId] IN ({filter.AttendanceIds.JoinWithComma()})");
+                    sb.AppendLine($" AND ahd.[AttendanceId] IN @{nameof(filter.AttendanceIds)}");
                 }
                 if (filter.HookDefinitionIds.IsCollectionNotNullOrEmpty())
                 {
-                    sb.AppendLine($" AND ahd.[HookDefinitionId] IN ({filter.HookDefinitionIds.JoinWithComma()})");
+                    sb.AppendLine($" AND ahd.[HookDefinitionId] IN @{nameof(filter.HookDefinitionIds)}");
                 }
                 if (filter.RetryCountFrom.HasValue)
                 {

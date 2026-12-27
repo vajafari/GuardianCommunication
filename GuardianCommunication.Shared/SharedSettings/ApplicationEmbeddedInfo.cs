@@ -19,7 +19,7 @@ namespace GuardianCommunication.Shared.SharedSettings
 
         public static void CheckProducerValidity(ProducerEnumeration producer, SdkVersionEnumeration sdkVersion)
         {
-            if (ActiveProducers.HasFlag(producer))
+            if (!ActiveProducers.HasFlag(producer))
             {
                 throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
             }

@@ -208,13 +208,13 @@ namespace GuardianCommunication.Data.Repository
             @"	UPDATE        [com].[DeviceCommand]
 					SET  
 						 Description = @Description
-				WHERE  Id = @Id";
+				WHERE  [NumericId] = @NumericId";
 
         private const string SetDescriptionWithModeCommand =
             @"	UPDATE        [com].[DeviceCommand]
 					SET  
 						 Description = @Description
-				WHERE  (Id % @Mode) = @Id";
+				WHERE  ([NumericId] % @Mode) = @NumericId";
 
         private const string SelectWithoutContentCommand =
             @"	SELECT        
@@ -701,7 +701,7 @@ namespace GuardianCommunication.Data.Repository
                     connection.Execute(SetDescriptionWithModeCommand, new
                     {
                         commandResult.Description,
-                        Id = commandResult.NumericId,
+                        commandResult.NumericId,
                         commandResult.Mode,
                     }, commandType: CommandType.Text, commandTimeout: ConnectionConfig.CommandTimeout);
                 }
@@ -710,7 +710,7 @@ namespace GuardianCommunication.Data.Repository
                     connection.Execute(SetDescriptionCommand, new
                     {
                         commandResult.Description,
-                        Id = commandResult.NumericId,
+                        commandResult.NumericId,
                     }, commandType: CommandType.Text, commandTimeout: ConnectionConfig.CommandTimeout);
                 }
 

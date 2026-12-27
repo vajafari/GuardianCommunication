@@ -77,7 +77,7 @@ namespace GuardianCommunication.Data.Repository
             {
                 if (filter.Ids.IsCollectionNotNullOrEmpty())
                 {
-                    sb.AppendLine($" AND hd.[Id] IN ({filter.Ids.JoinWithComma()})");
+                    sb.AppendLine($" AND hd.[Id] IN @{nameof(filter.Ids)}");
                 }
                
                 if (filter.IsActive.HasValue)

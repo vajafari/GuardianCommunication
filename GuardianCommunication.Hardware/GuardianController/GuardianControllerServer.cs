@@ -304,7 +304,9 @@ namespace GuardianCommunication.Hardware.GuardianController
         /// <summary>
         /// ارسال یک دستور به یک برد و ثبت نتیجه در دیتابیس:
         ///   موفق → CommandResponseReceived(SUCCESS)
-        ///   خطای واقعی (نه Timeout و نه LineIsBusy) → CommandSentToDevice + CommandDescriptionReceived
+        ///   برد نپذیرفت (CommandRejected) → CommandDescriptionReceived + CommandResponseReceived(ERROR)؛
+        ///   دستور بسته می‌شود، چون فرستادن دوباره‌اش همان خطا را می‌گیرد یا نسخه قدیمی را روی نسخه تازه‌تر می‌نشاند
+        ///   خطای دیگر (نه Timeout و نه LineIsBusy) → CommandSentToDevice + CommandDescriptionReceived
         ///   Timeout یا LineIsBusy → هیچ (دستور ارسال‌نشده می‌ماند تا دور بعد دوباره تلاش شود)
         /// </summary>
         private async Task SendCommandToDeviceAsync(GuardianControllerAgent agent, DtoDeviceUnsentCommand command)
@@ -326,6 +328,24 @@ namespace GuardianCommunication.Hardware.GuardianController
                         new DtoDeviceCommandProcessingResult
                         {
                             CommandResponseResult = "SUCCESS",
+                            CommandResponseTime = DateTime.UtcNow,
+                            NumericId = command.NumericId
+                        });
+                }
+                else if (resultOfSendCommand.ErrorCode == GuardianControllerErrorEnumeration.CommandRejected)
+                {
+                    LoggingSystem.LogWarning("Guardian controller rejected the command",
+                        new { command.NumericId, command.DeviceId, command.CommandType, resultOfSendCommand.Message });
+                    HardwareEventPublisher.Instance.PublishCommandDescriptionReceived(
+                        new DtoDeviceCommandProcessingDescription
+                        {
+                            Description = $"Error code is {resultOfSendCommand.ErrorCode} and description is {resultOfSendCommand.Message}",
+                            NumericId = command.NumericId,
+                        });
+                    HardwareEventPublisher.Instance.PublishCommandResponseReceived(
+                        new DtoDeviceCommandProcessingResult
+                        {
+                            CommandResponseResult = "ERROR",
                             CommandResponseTime = DateTime.UtcNow,
                             NumericId = command.NumericId
                         });

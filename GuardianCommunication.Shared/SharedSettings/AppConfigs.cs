@@ -59,23 +59,23 @@ namespace GuardianCommunication.Shared.SharedSettings
 
                 };
 #else 
-                var builderGuardianCommunication = new SqlConnectionStringBuilder
+                var builderGuardianCommunication = new System.Data.SqlClient.SqlConnectionStringBuilder
                 {
                     ApplicationName = "GuardianCommunication",
-                    Password = ConnectionString.SQLPassword,
-                    UserID = ConnectionString.SQLUsername,
-                    InitialCatalog = ConnectionString.GuardianCommunicationDataBaseName,
+                    Password = ConnectionString.SqlPassword,
+                    UserID = ConnectionString.SqlUsername,
+                    InitialCatalog = ConnectionString.GuardianDataBaseName,
                     DataSource = ConnectionString.ServerName,
                     MultipleActiveResultSets = true,
                     Pooling = true,
                 };
 
-                var builderKarnamaLog = new SqlConnectionStringBuilder
+                var builderGuardianLog = new System.Data.SqlClient.SqlConnectionStringBuilder
                 {
                     ApplicationName = "GuardianCommunication",
-                    Password = ConnectionString.SQLPassword,
-                    UserID = ConnectionString.SQLUsername,
-                    InitialCatalog = ConnectionString.KarnamaLogDataBaseName,
+                    Password = ConnectionString.SqlPassword,
+                    UserID = ConnectionString.SqlUsername,
+                    InitialCatalog = ConnectionString.GuardianLogDataBaseName,
                     DataSource = ConnectionString.ServerName,
                     MultipleActiveResultSets = true,
                     Pooling = true,
@@ -83,10 +83,10 @@ namespace GuardianCommunication.Shared.SharedSettings
 
                 _connectionConfig = new ConnectionConfiguration
                 {
-                    Timeout = SqlCommandTimeout,
-                    LongTimeout = SqlCommandTimeoutLong,
+                    CommandTimeout = SqlCommandTimeout,
+                    LongCommandTimeout = SqlCommandTimeoutLong,
                     ConnectionString = builderGuardianCommunication.ConnectionString,
-                    KarnamaLogConnectionString = builderKarnamaLog.ConnectionString,
+                    LogConnectionString = builderGuardianLog.ConnectionString,
                 };
 #endif
                 return _connectionConfig;

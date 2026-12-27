@@ -147,7 +147,7 @@ namespace GuardianCommunication.Data.Repository
 
         public List<DtoDevice> SearchFullInfo(PagingData<DeviceFilter, DeviceSortEnumeration> searchInfo)
         {
-            using (var connection = GetLogConnection())
+            using (var connection = GetConnection())
             {
                 string commandText;
 

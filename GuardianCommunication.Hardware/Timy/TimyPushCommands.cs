@@ -39,6 +39,7 @@ namespace GuardianCommunication.Hardware.Timy
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "reboot" }),// -- "{\"cmd\":\"reboot\"}",
                 CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -73,6 +74,7 @@ namespace GuardianCommunication.Hardware.Timy
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "opendoor", doornum = doorNumber }),  // "{\"cmd\":\"opendoor\",\"doornum\":1}",
                 CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -125,6 +127,7 @@ namespace GuardianCommunication.Hardware.Timy
                     endtime = endDate
                 }),
                 CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber,
                 RetryCount = 0,
                 UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -159,6 +162,7 @@ namespace GuardianCommunication.Hardware.Timy
                         record = rfCardNumber
                     }), // "{\"cmd\":\"setuserinfo\",\"enrollid\":" + userInfoProcessed.UserIdOnDevice + ",\"name\":\"" + userFullName + "\",\"backupnum\":" + 11 + ",\"admin\":" + userInfoProcessed.Privilege + ",\"record\":" + rfCardNumber + "}",
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber,
                     RetryCount = 0,
                     UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -192,6 +196,7 @@ namespace GuardianCommunication.Hardware.Timy
                         record = password.ToInt32()
                     }),  // "{\"cmd\":\"setuserinfo\",\"enrollid\":" + userInfoProcessed.UserIdOnDevice + ",\"name\":\"" + userFullName + "\",\"backupnum\":" + 10 + ",\"admin\":" + userInfoProcessed.Privilege + ",\"record\":" + password + "}"
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber,
                     RetryCount = 0,
                     UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -228,6 +233,7 @@ namespace GuardianCommunication.Hardware.Timy
                             record = Encoding.UTF8.GetString(fingerData.TemplateData)
                         }),// "{\"cmd\":\"setuserinfo\",\"enrollid\":" + userInfoProcessed.UserIdOnDevice + ",\"name\":\"" + userFullName + "\",\"backupnum\":" + fingerData.FingerIndex + ",\"admin\":" + userInfoProcessed.Privilege + ",\"record\":" + TimyHelpers.ConvertBytesToString(fingerData.TemplateData) + "}",
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber,
                         RetryCount = 0,
                         UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -256,6 +262,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "setuserinfo", enrollid = userInfoProcessed.UserIdOnDevice, name = userFullName, backupnum = 50, admin = userInfoProcessed.Privilege, record = Convert.ToBase64String(userInfoProcessed.VisibleLightImage) }), //"{\"cmd\":\"setuserinfo\",\"enrollid\":" + userInfoProcessed.UserIdOnDevice + ",\"name\":\"" + userFullName + "\",\"backupnum\":" + 50 + ",\"admin\":" + userInfoProcessed.Privilege + ",\"record\":" + Convert.ToBase64String(userInfoProcessed.VisibleLightImage) + "}",
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber,
                         RetryCount = 0,
                         UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -286,6 +293,7 @@ namespace GuardianCommunication.Hardware.Timy
                         {
                             CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "setuserinfo", enrollid = userInfoProcessed.UserIdOnDevice, name = userFullName, backupnum = (20 + faceData.FaceIndex), admin = userInfoProcessed.Privilege, record = Convert.ToBase64String(faceData.TemplateData) }), //  "{\"cmd\":\"setuserinfo\",\"enrollid\":" + userInfoProcessed.UserIdOnDevice + ",\"name\":\"" + userFullName + "\",\"backupnum\":" + (20 + faceData.FaceIndex) + ",\"admin\":" + userInfoProcessed.Privilege + ",\"record\":" + TimyHelpers.ConvertBytesToString(faceData.TemplateData) + "}",
                             CommitTime = DateTime.Now,
+                            DeviceId = deviceInfo.Id,
                             DeviceSerialNumber = deviceInfo.SerialNumber,
                             RetryCount = 0,
                             UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -316,6 +324,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "setuserinfo", enrollid = userInfoProcessed.UserIdOnDevice, name = userFullName, backupnum = palmData.Index, admin = userInfoProcessed.Privilege, record = Convert.ToBase64String(palmData.TemplateData) }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber,
                         RetryCount = 0,
                         UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -353,6 +362,7 @@ namespace GuardianCommunication.Hardware.Timy
                             profile = elevatorFloorNumbers.JoinWithComma(),
                         }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber,
                         RetryCount = 0,
                         UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -382,6 +392,7 @@ namespace GuardianCommunication.Hardware.Timy
                     enflag = userInfoProcessed.IsEnable ? 1 : 0
                 }),
                 CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber,
                 RetryCount = 0,
                 UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
@@ -444,6 +455,7 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "deleteuser", enrollid = employeeNumber, backupnum = 13 }), // "{\"cmd\":\"deleteuser\",\"enrollid\":" + employeeNumber + ",\"backupnum\":" + PackupNumbers[i] + "}",
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber,
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -558,6 +570,7 @@ namespace GuardianCommunication.Hardware.Timy
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getalllog", stn = true, from = startDateProcessed.ToString("yyyy-MM-dd"), to = endDateProcessed.ToString("yyyy-MM-dd") }),   // "{\"cmd\":\"getalllog\",\"stn\":true,\"from\":\"" + startDate.ToString("yyyy-MM-dd") + "\",\"to\":\"" + endDate.ToString("yyyy - MM - dd") + "\"}",
                 CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
@@ -594,6 +607,7 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     CommandContent = ObjectHelper.SerializeAsJson(new {cmd = "getuserinfo", enrollid=employeeNumber, backupnum = 10 }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber,
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -614,6 +628,7 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = 11 }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -641,6 +656,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = 50 }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         UserIdOnDevice = employeeNumber,
@@ -668,6 +684,7 @@ namespace GuardianCommunication.Hardware.Timy
                             CommandContent = ObjectHelper.SerializeAsJson(new
                             { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = i }),
                             CommitTime = DateTime.Now,
+                            DeviceId = deviceInfo.Id,
                             DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                             RetryCount = 0,
                             UserIdOnDevice = employeeNumber,
@@ -696,6 +713,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = i }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         UserIdOnDevice = employeeNumber,
@@ -721,6 +739,7 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = 40 }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -742,6 +761,7 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "getuserinfo", enrollid = employeeNumber, backupnum = 41 }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = employeeNumber,
@@ -781,6 +801,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "cleanlog" }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearData,
@@ -802,6 +823,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "cleanuser" }),
                         CommitTime = DateTime.Now,
+                        DeviceId = deviceInfo.Id,
                         DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                         RetryCount = 0,
                         CommandType = DeviceCommandTypeEnumeration.ClearUser,
@@ -849,6 +871,7 @@ namespace GuardianCommunication.Hardware.Timy
                         flag = 10
                     }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = userInfo.UserIdOnDevice,
@@ -896,6 +919,7 @@ namespace GuardianCommunication.Hardware.Timy
                         flag = 10
                     }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = userInfo.UserIdOnDevice,
@@ -945,6 +969,7 @@ namespace GuardianCommunication.Hardware.Timy
                         flag = 10
                     }),
                     CommitTime = DateTime.Now,
+                    DeviceId = deviceInfo.Id,
                     DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                     RetryCount = 0,
                     UserIdOnDevice = userInfo.UserIdOnDevice,

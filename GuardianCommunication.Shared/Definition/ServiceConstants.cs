@@ -1,4 +1,5 @@
 ﻿
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
 namespace GuardianCommunication.Shared.Definition
@@ -65,6 +66,73 @@ namespace GuardianCommunication.Shared.Definition
 
 
         public const int UnlockDoorTime = 5;
+
+        /// <summary>
+        /// زمان انتظار اتصال به دستگاهی که در گاردین زمانی برایش ثبت نشده است (میلی ثانیه)
+        /// </summary>
+        public const int DeviceDefaultValueForConnectTimeout = 5000;
+
+        /// <summary>
+        /// مهلت جواب برد کنترلر گاردین به هر فرمان (ثانیه)
+        /// </summary>
+        public const int GuardianControllerResponseTimeoutInSecond = 30;
+
+        /// <summary>
+        /// مهلت جواب برد کنترلر گاردین به فرمان هایی که کار برد طول می کشد: پاک کردن لاگ ها، پاک کردن کاربران و پایان همگام سازی کامل (ثانیه)
+        /// </summary>
+        public const int GuardianControllerLongResponseTimeoutInSecond = 100;
+
+        /// <summary>
+        /// نتیجه امتحان اتصال برد کنترلر گاردین این مدت می ماند (ثانیه)
+        /// </summary>
+        public const int GuardianControllerConnectionCheckDurationInSecond = 5;
+
+        /// <summary>
+        /// منطقه زمانی دستگاه: عدد گاردین (TimeZonesEnumeration) به شناسه IANA
+        /// </summary>
+        public static readonly IReadOnlyDictionary<int, string> DeviceIanaTimeZoneIds = new Dictionary<int, string>
+        {
+            { -1200, "Etc/GMT+12" },
+            { -1100, "Pacific/Midway" },
+            { -1000, "Pacific/Honolulu" },
+            { -930, "Pacific/Marquesas" },
+            { -900, "America/Anchorage" },
+            { -800, "America/Los_Angeles" },
+            { -700, "America/Denver" },
+            { -600, "America/Chicago" },
+            { -500, "America/New_York" },
+            { -430, "America/Caracas" },
+            { -400, "America/Halifax" },
+            { -330, "America/St_Johns" },
+            { -300, "America/Sao_Paulo" },
+            { -200, "America/Noronha" },
+            { -100, "Atlantic/Azores" },
+            { 0, "Europe/London" },
+            { 100, "Europe/Paris" },
+            { 200, "Europe/Kaliningrad" },
+            { 300, "Asia/Riyadh" },
+            { 330, "Asia/Tehran" },
+            { 400, "Asia/Dubai" },
+            { 430, "Asia/Kabul" },
+            { 500, "Asia/Karachi" },
+            { 530, "Asia/Kolkata" },
+            { 545, "Asia/Kathmandu" },
+            { 600, "Asia/Dhaka" },
+            { 630, "Asia/Yangon" },
+            { 700, "Asia/Bangkok" },
+            { 800, "Asia/Shanghai" },
+            { 845, "Australia/Eucla" },
+            { 900, "Asia/Tokyo" },
+            { 930, "Australia/Adelaide" },
+            { 1000, "Australia/Sydney" },
+            { 1030, "Australia/Lord_Howe" },
+            { 1100, "Pacific/Guadalcanal" },
+            { 1130, "Pacific/Norfolk" },
+            { 1200, "Pacific/Auckland" },
+            { 1245, "Pacific/Chatham" },
+            { 1300, "Pacific/Apia" },
+            { 1400, "Pacific/Kiritimati" },
+        };
 
         #endregion
 

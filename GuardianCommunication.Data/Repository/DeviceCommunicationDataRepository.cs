@@ -102,7 +102,7 @@ VALUES
 				return new List<DtoDeviceCommunicationData>();
 			}
 
-			var condition = $" AND sd.[DeviceId] IN @DeviceIds";
+			var condition = " AND dcd.[DeviceId] IN @DeviceIds";
 			using (var connection = GetConnection())
 			{
 				return connection.Query<DtoDeviceCommunicationData>(

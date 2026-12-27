@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Sockets;
 using GuardianCommunication.Data.Logger;
 using GuardianCommunication.ExternalServices.Shared;
 using GuardianCommunication.Hardware.GuardianController.Definition;
@@ -24,6 +26,11 @@ namespace GuardianCommunication.Hardware.GuardianController
     public class GuardianControllerOnDemandAdapter : IDisposable
     {
         private const string JsonContentType = "application/json";
+
+        /// <summary>
+        /// نتیجه آخرین امتحان اتصال هر برد. کلید آن نشانی برد است؛ نشانی تازه یک برد همان لحظه امتحان می شود
+        /// </summary>
+        private static readonly ConcurrentDictionary<string, BoardConnectionCheck> ConnectionChecks = new ConcurrentDictionary<string, BoardConnectionCheck>();
 
         private readonly string _baseAddress;
         private readonly string _communicationUsername;
@@ -61,7 +68,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetDateTime", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -86,7 +93,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand GetDateTime", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Get,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -107,7 +114,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand RebootDevice", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -127,7 +134,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand GetDeviceInfo", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Get,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -160,7 +167,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand TestConnection", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Get,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -198,7 +205,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand ClearData", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -208,6 +215,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 },
                 AuthorizationType = AuthorizationTypeEnumeration.BasicAuth,
                 Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/logs/clear"),
+                RequestTimeout = TimeSpan.FromSeconds(ServiceConstants.GuardianControllerLongResponseTimeoutInSecond),
             });
             CheckResponseAndReturnError(response);
             return true;
@@ -226,7 +234,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             var offset = 0;
             while (true)
             {
-                var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+                var response = SendRequest(new RestApiRequestData
                 {
                     Method = Method.Post,
                     AuthorizationData = new RestApiBasicAuthorizationData
@@ -290,7 +298,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteUserById", new { DeviceInfo.Id, UserIdOnDevice = userIdOnDevice });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -312,7 +320,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteAllUsers", new { DeviceInfo.Id });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -322,6 +330,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 },
                 AuthorizationType = AuthorizationTypeEnumeration.BasicAuth,
                 Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/users/delete-all"),
+                RequestTimeout = TimeSpan.FromSeconds(ServiceConstants.GuardianControllerLongResponseTimeoutInSecond),
             });
             CheckResponseAndReturnError(response);
         }
@@ -335,7 +344,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand GetUserInfoByUserIdOnDevice", new { DeviceInfo.Id, UserIdOnDevice = userIdOnDevice });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Get,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -362,7 +371,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetUserInfo", new { DeviceInfo.Id, userInfo.UserIdOnDevice });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -388,7 +397,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             var offset = 0;
             while (true)
             {
-                var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+                var response = SendRequest(new RestApiRequestData
                 {
                     Method = Method.Get,
                     AuthorizationData = new RestApiBasicAuthorizationData
@@ -446,7 +455,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetEasyAccesses", new { DeviceInfo.Id, EasyAccesses = easyAccesses });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -473,7 +482,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteEasyAccesses", new { DeviceInfo.Id, EasyAccessIds = easyAccessIds });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -505,7 +514,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand ChangeDoorStatus", new { DeviceInfo.Id, DoorId = doorId, Action = action, Duration = duration });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -527,7 +536,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetCalendarTemplate", new { DeviceInfo.Id, CalendarTemplate = calendarTemplate });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -549,7 +558,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteCalendarTemplates", new { DeviceInfo.Id, CalendarTemplateIds = calendarTemplateIds });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -571,7 +580,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetCalendar", new { DeviceInfo.Id, Calendar = calendar });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -593,7 +602,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteCalendars", new { DeviceInfo.Id, CalendarIds = calendarIds });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -615,7 +624,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetAccessLevel", new { DeviceInfo.Id, AccessLevel = accessLevel });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -637,7 +646,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteAccessLevels", new { DeviceInfo.Id, AccessLevelIds = accessLevelIds });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -659,7 +668,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetAccessGroup", new { DeviceInfo.Id, AccessGroup = accessGroup });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -681,7 +690,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteAccessGroups", new { DeviceInfo.Id, AccessGroupIds = accessGroupIds });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -710,7 +719,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand SetHardwareConfig", new { DeviceInfo.Id, Doors = doors, IoPorts = ioPorts });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -735,7 +744,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             {
                 LoggingSystem.LogInfo("Guardian Controller OnDemand KeepOnly", new { DeviceInfo.Id, KeepOnly = keepOnly });
             }
-            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(new RestApiRequestData
+            var response = SendRequest(new RestApiRequestData
             {
                 Method = Method.Post,
                 AuthorizationData = new RestApiBasicAuthorizationData
@@ -747,6 +756,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 BodyString = ObjectHelper.SerializeAsJson(GuardianControllerUtils.MapKeepOnlyToCommunicationModel(keepOnly)),
                 BodyStringContentType = JsonContentType,
                 Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/sync/keep-only"),
+                RequestTimeout = TimeSpan.FromSeconds(ServiceConstants.GuardianControllerLongResponseTimeoutInSecond),
             });
             CheckResponseAndReturnError(response);
         }
@@ -756,6 +766,56 @@ namespace GuardianCommunication.Hardware.GuardianController
         #endregion
 
         #region Utility
+
+        /// <summary>
+        /// فرستادن یک فرمان به برد. اول اتصال با «زمان انتظار اتصال» دستگاه امتحان می‌شود تا برد خاموش ذخیره گاردین را معطل نکند.
+        /// نتیجه امتحان چند ثانیه می‌ماند، پس در ارسال گروهی برد برای هر شخص از نو امتحان نمی‌شود
+        /// </summary>
+        private RestResponse SendRequest(RestApiRequestData requestData)
+        {
+            if (!ConnectionChecks.TryGetValue(_baseAddress, out var connectionCheck)
+                || DateTime.UtcNow - connectionCheck.CheckedAt > TimeSpan.FromSeconds(ServiceConstants.GuardianControllerConnectionCheckDurationInSecond))
+            {
+                connectionCheck = new BoardConnectionCheck { IsConnected = CanConnect(), CheckedAt = DateTime.UtcNow };
+                ConnectionChecks[_baseAddress] = connectionCheck;
+            }
+            if (!connectionCheck.IsConnected)
+            {
+                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusCannotConnect);
+            }
+
+            requestData.RequestTimeout = requestData.RequestTimeout ?? TimeSpan.FromSeconds(ServiceConstants.GuardianControllerResponseTimeoutInSecond);
+            var response = RestSharpClient.GetInstance().ExecuteAndReturnResponse(requestData);
+            if (response != null && response.ResponseStatus == ResponseStatus.TimedOut)
+            {
+                // برد در مهلت جواب نداد. فرمان های بعدی همین ارسال گروهی دوباره تا پایان مهلت منتظر نمی مانند
+                ConnectionChecks[_baseAddress] = new BoardConnectionCheck { IsConnected = false, CheckedAt = DateTime.UtcNow };
+            }
+            return response;
+        }
+
+        private bool CanConnect()
+        {
+            var connectTimeout = DeviceInfo.ConnectTimeout > 0 ? DeviceInfo.ConnectTimeout : ServiceConstants.DeviceDefaultValueForConnectTimeout;
+            using (var tcpClient = new TcpClient())
+            {
+                try
+                {
+                    // ReSharper disable once PossibleInvalidOperationException
+                    return tcpClient.ConnectAsync(DeviceInfo.DeviceIp.Trim(), DeviceInfo.TcpPort.Value).Wait(connectTimeout);
+                }
+                catch (AggregateException)
+                {
+                    return false;
+                }
+            }
+        }
+
+        private class BoardConnectionCheck
+        {
+            public bool IsConnected { get; set; }
+            public DateTime CheckedAt { get; set; }
+        }
 
         /// <summary>
         /// خطاهای ارتباط: برد در دسترس نیست، رمز ارتباطی نادرست است، دسترسی ندارد، این API را نمی‌شناسد،
