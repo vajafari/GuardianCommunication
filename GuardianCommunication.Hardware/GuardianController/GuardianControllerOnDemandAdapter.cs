@@ -290,7 +290,7 @@ namespace GuardianCommunication.Hardware.GuardianController
         #region Usering
 
         /// <summary>
-        /// حذف کاربر با گروه‌ها و دسترسی‌های آسانش از برد
+        /// حذف کاربر با گروه‌ها و دسترسی‌های موقتش از برد
         /// </summary>
         public void DeleteUserById(long userIdOnDevice)
         {
@@ -363,7 +363,7 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// ثبت کاربر با گروه‌های دسترسی و دسترسی‌های آسانش روی همین برد؛ این فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
+        /// ثبت کاربر با گروه‌های دسترسی و دسترسی‌های موقتش روی همین برد؛ این فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
         /// </summary>
         public void SetUserInfo(DtoUserDeviceRelatedData userInfo)
         {
@@ -447,13 +447,13 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های آسان روی برد (با شناسه)؛ شمارنده تردد هر کدام روی برد حفظ می‌شود
+        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های موقت روی برد (با شناسه)؛ شمارنده تردد هر کدام روی برد حفظ می‌شود
         /// </summary>
-        public void SetEasyAccesses(List<DtoGuardianControllerEasyAccess> easyAccesses)
+        public void SetTempAccesses(List<DtoGuardianControllerTempAccess> tempAccesses)
         {
             if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.UserInfo))
             {
-                LoggingSystem.LogInfo("Guardian Controller OnDemand SetEasyAccesses", new { DeviceInfo.Id, EasyAccesses = easyAccesses });
+                LoggingSystem.LogInfo("Guardian Controller OnDemand SetTempAccesses", new { DeviceInfo.Id, TempAccesses = tempAccesses });
             }
             var response = SendRequest(new RestApiRequestData
             {
@@ -464,23 +464,23 @@ namespace GuardianCommunication.Hardware.GuardianController
                     Username = _communicationUsername
                 },
                 AuthorizationType = AuthorizationTypeEnumeration.BasicAuth,
-                BodyString = ObjectHelper.SerializeAsJson(easyAccesses
-                    .Select(easyAccess => GuardianControllerUtils.MapEasyAccessToCommunicationModel(DeviceInfo, easyAccess))
+                BodyString = ObjectHelper.SerializeAsJson(tempAccesses
+                    .Select(tempAccess => GuardianControllerUtils.MapTempAccessToCommunicationModel(DeviceInfo, tempAccess))
                     .ToList()),
                 BodyStringContentType = JsonContentType,
-                Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/easy-accesses/upsert"),
+                Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/temp-accesses/upsert"),
             });
             CheckResponseAndReturnError(response);
         }
 
         /// <summary>
-        /// حذف جداگانه دسترسی‌های آسان از برد (با شناسه)
+        /// حذف جداگانه دسترسی‌های موقت از برد (با شناسه)
         /// </summary>
-        public void DeleteEasyAccesses(List<Guid> easyAccessIds)
+        public void DeleteTempAccesses(List<Guid> tempAccessIds)
         {
             if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.UserInfo))
             {
-                LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteEasyAccesses", new { DeviceInfo.Id, EasyAccessIds = easyAccessIds });
+                LoggingSystem.LogInfo("Guardian Controller OnDemand DeleteTempAccesses", new { DeviceInfo.Id, TempAccessIds = tempAccessIds });
             }
             var response = SendRequest(new RestApiRequestData
             {
@@ -491,9 +491,9 @@ namespace GuardianCommunication.Hardware.GuardianController
                     Username = _communicationUsername
                 },
                 AuthorizationType = AuthorizationTypeEnumeration.BasicAuth,
-                BodyString = ObjectHelper.SerializeAsJson(easyAccessIds.Distinct().ToList()),
+                BodyString = ObjectHelper.SerializeAsJson(tempAccessIds.Distinct().ToList()),
                 BodyStringContentType = JsonContentType,
-                Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/easy-accesses/delete"),
+                Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/temp-accesses/delete"),
             });
             CheckResponseAndReturnError(response);
         }

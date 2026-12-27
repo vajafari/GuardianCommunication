@@ -608,15 +608,17 @@ namespace GuardianCommunication.Shared.CommunicationModels
             return new DtoGuardianControllerUserAccessData
             {
                 UserGroupIds = inputItem.UserGroupIds ?? [],
-                EasyAccesses = (inputItem.EasyAccesses ?? [])
-                    .Select(ii => new DtoGuardianControllerUserEasyAccess
+                TempAccesses = (inputItem.TempAccesses ?? [])
+                    .Select(ii => new DtoGuardianControllerUserTempAccess
                     {
-                        EasyAccessId = ii.EasyAccessId,
+                        TempAccessId = ii.TempAccessId,
                         AccessLevelId = ii.AccessLevelId,
                         CalendarId = ii.CalendarId,
                         StartDateTime = ii.StartDateTime,
                         EndDateTime = ii.EndDateTime,
                         AttendanceCount = ii.AttendanceCount,
+                        CountingDoorIds = ii.CountingDoorIds ?? [],
+                        CountingIoType = ii.CountingIoType,
                     })
                     .ToList(),
             };
@@ -716,18 +718,20 @@ namespace GuardianCommunication.Shared.CommunicationModels
             };
         }
 
-        public static List<DtoGuardianControllerEasyAccess> MapGuardianControllerEasyAccessModelToDto(List<GuardianControllerEasyAccessModel> inputItems)
+        public static List<DtoGuardianControllerTempAccess> MapGuardianControllerTempAccessModelToDto(List<GuardianControllerTempAccessModel> inputItems)
         {
             return (inputItems ?? [])
-                .Select(ii => new DtoGuardianControllerEasyAccess
+                .Select(ii => new DtoGuardianControllerTempAccess
                 {
-                    EasyAccessId = ii.EasyAccessId,
+                    TempAccessId = ii.TempAccessId,
                     UserIdOnDevice = ii.PersonNumberOnDevice,
                     AccessLevelId = ii.AccessLevelId,
                     CalendarId = ii.CalendarId,
                     StartDateTime = ii.StartDateTime,
                     EndDateTime = ii.EndDateTime,
                     AttendanceCount = ii.AttendanceCount,
+                    CountingDoorIds = ii.CountingDoorIds ?? [],
+                    CountingIoType = ii.CountingIoType,
                 })
                 .ToList();
         }

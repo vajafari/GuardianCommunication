@@ -310,16 +310,16 @@ namespace GuardianCommunication.Service
             component.GuardianControllerSetCalendarTemplate(param.DeviceId, CommunicationModelMapper.MapGuardianControllerCalendarTemplateModelToDto(param.CalendarTemplate));
         }
 
-        public void GuardianControllerSetEasyAccess(GuardianControllerDeviceAndEasyAccessesModel param)
+        public void GuardianControllerSetTempAccess(GuardianControllerDeviceAndTempAccessesModel param)
         {
             var component = new CommunicationComponent(GetRepositoryFactory());
-            component.GuardianControllerSetEasyAccess(param.DeviceId, CommunicationModelMapper.MapGuardianControllerEasyAccessModelToDto(param.EasyAccesses));
+            component.GuardianControllerSetTempAccess(param.DeviceId, CommunicationModelMapper.MapGuardianControllerTempAccessModelToDto(param.TempAccesses));
         }
 
-        public void GuardianControllerDeleteEasyAccess(GuardianControllerDeviceAndEasyAccessesModel param)
+        public void GuardianControllerDeleteTempAccess(GuardianControllerDeviceAndTempAccessesModel param)
         {
             var component = new CommunicationComponent(GetRepositoryFactory());
-            component.GuardianControllerDeleteEasyAccess(param.DeviceId, CommunicationModelMapper.MapGuardianControllerEasyAccessModelToDto(param.EasyAccesses));
+            component.GuardianControllerDeleteTempAccess(param.DeviceId, CommunicationModelMapper.MapGuardianControllerTempAccessModelToDto(param.TempAccesses));
         }
 
         public void GuardianControllerSetAccessLevel(GuardianControllerDeviceAndAccessLevelModel param)

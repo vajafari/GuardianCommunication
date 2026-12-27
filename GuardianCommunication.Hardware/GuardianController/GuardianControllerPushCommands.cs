@@ -104,7 +104,7 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// ثبت کاربر با گروه‌های دسترسی و دسترسی‌های آسانش روی همین برد؛ این فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
+        /// ثبت کاربر با گروه‌های دسترسی و دسترسی‌های موقتش روی همین برد؛ این فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
         /// </summary>
         public static DtoDeviceCommand GetDefineUserCommand
         (DtoDevice deviceInfo,
@@ -143,7 +143,7 @@ namespace GuardianCommunication.Hardware.GuardianController
 
         //Delete
         /// <summary>
-        /// حذف کاربر با گروه‌ها و دسترسی‌های آسانش از برد
+        /// حذف کاربر با گروه‌ها و دسترسی‌های موقتش از برد
         /// </summary>
         public static DtoDeviceCommand GetDeleteUserCommand
         (DtoDevice deviceInfo,
@@ -245,11 +245,11 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های آسان روی برد (با شناسه)؛ شمارنده تردد هر کدام روی برد حفظ می‌شود
+        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های موقت روی برد (با شناسه)؛ شمارنده تردد هر کدام روی برد حفظ می‌شود
         /// </summary>
-        public static DtoDeviceCommand GetSetEasyAccessCommand
+        public static DtoDeviceCommand GetSetTempAccessCommand
         (DtoDevice deviceInfo,
-            List<DtoGuardianControllerEasyAccess> easyAccesses,
+            List<DtoGuardianControllerTempAccess> tempAccesses,
             int maxRetry,
             int? deadline,
             DateTime? visibilityTime,
@@ -259,15 +259,15 @@ namespace GuardianCommunication.Hardware.GuardianController
         {
             return new DtoDeviceCommand
             {
-                CommandContent = ObjectHelper.SerializeAsJson(easyAccesses
-                    .Select(easyAccess => GuardianControllerUtils.MapEasyAccessToCommunicationModel(deviceInfo, easyAccess))
+                CommandContent = ObjectHelper.SerializeAsJson(tempAccesses
+                    .Select(tempAccess => GuardianControllerUtils.MapTempAccessToCommunicationModel(deviceInfo, tempAccess))
                     .ToList()),
                 CommitTime = DateTime.Now,
                 DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
-                CommandType = DeviceCommandTypeEnumeration.GuardianControllerSetEasyAccess,
+                CommandType = DeviceCommandTypeEnumeration.GuardianControllerSetTempAccess,
                 Priority = priority ?? CommandPriorityEnumeration.Medium,
                 MaxRetry = maxRetry,
                 ResponseValue = null,
@@ -284,11 +284,11 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// حذف جداگانه دسترسی‌های آسان از برد (با شناسه)
+        /// حذف جداگانه دسترسی‌های موقت از برد (با شناسه)
         /// </summary>
-        public static DtoDeviceCommand GetDeleteEasyAccessCommand
+        public static DtoDeviceCommand GetDeleteTempAccessCommand
         (DtoDevice deviceInfo,
-            List<Guid> easyAccessIds,
+            List<Guid> tempAccessIds,
             int maxRetry,
             int? deadline,
             DateTime? visibilityTime,
@@ -298,13 +298,13 @@ namespace GuardianCommunication.Hardware.GuardianController
         {
             return new DtoDeviceCommand
             {
-                CommandContent = ObjectHelper.SerializeAsJson(easyAccessIds.Distinct().ToList()),
+                CommandContent = ObjectHelper.SerializeAsJson(tempAccessIds.Distinct().ToList()),
                 CommitTime = DateTime.Now,
                 DeviceId = deviceInfo.Id,
                 DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
                 RetryCount = 0,
                 UserIdOnDevice = null,
-                CommandType = DeviceCommandTypeEnumeration.GuardianControllerDeleteEasyAccess,
+                CommandType = DeviceCommandTypeEnumeration.GuardianControllerDeleteTempAccess,
                 Priority = priority ?? CommandPriorityEnumeration.Medium,
                 MaxRetry = maxRetry,
                 ResponseValue = null,

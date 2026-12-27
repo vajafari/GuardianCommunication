@@ -316,8 +316,8 @@
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigCloseCalendar.cs" />
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigRelay.cs" />
     <Compile Include="Dto\DtoGuardianControllerUserAccessData.cs" />
-    <Compile Include="Dto\DtoGuardianControllerUserEasyAccess.cs" />
-    <Compile Include="Dto\DtoGuardianControllerEasyAccess.cs" />
+    <Compile Include="Dto\DtoGuardianControllerUserTempAccess.cs" />
+    <Compile Include="Dto\DtoGuardianControllerTempAccess.cs" />
     <Compile Include="Dto\DtoGuardianControllerKeepOnly.cs" />
     <Compile Include="Dto\DtoSystemConfig.cs" />
     <Compile Include="Dto\DtoSystemConfigPure.cs" />
@@ -390,9 +390,9 @@
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigCloseCalendarModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigRelayModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerUserAccessDataModel.cs" />
-    <Compile Include="CommunicationModels\GuardianControllerUserEasyAccessModel.cs" />
-    <Compile Include="CommunicationModels\GuardianControllerEasyAccessModel.cs" />
-    <Compile Include="CommunicationModels\GuardianControllerDeviceAndEasyAccessesModel.cs" />
+    <Compile Include="CommunicationModels\GuardianControllerUserTempAccessModel.cs" />
+    <Compile Include="CommunicationModels\GuardianControllerTempAccessModel.cs" />
+    <Compile Include="CommunicationModels\GuardianControllerDeviceAndTempAccessesModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerDeviceAndIdsModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerDeviceAndKeepOnlyModel.cs" />
     <Compile Include="CommunicationModels\UserFaceModel.cs" />

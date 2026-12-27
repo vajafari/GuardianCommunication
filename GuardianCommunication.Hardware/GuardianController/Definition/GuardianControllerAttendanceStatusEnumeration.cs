@@ -33,7 +33,7 @@ namespace GuardianCommunication.Hardware.GuardianController.Definition
         FailedForNotAccessToAnyGroup = 8,
 
         /// <summary>
-        /// سقف تردد دسترسی آسان تمام شده است
+        /// سقف تردد دسترسی موقت تمام شده است
         /// </summary>
         FailedForAttendanceLimit = 14,
 

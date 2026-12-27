@@ -306,7 +306,7 @@ namespace GuardianCommunication.Business.Component
                             break;
                         case ProducerEnumeration.Guardian:
                             {
-                                // کاربری که روی این برد نه گروه دسترسی دارد و نه دسترسی آسان از برد حذف می شود؛ برد خودش بازه اعتبار کاربر را اعمال می کند
+                                // کاربری که روی این برد نه گروه دسترسی دارد و نه دسترسی موقت از برد حذف می شود؛ برد خودش بازه اعتبار کاربر را اعمال می کند
                                 var operationResult = OperationResultEnumeration.CommunicationStatusSuccessful;
                                 try
                                 {
@@ -1105,7 +1105,7 @@ namespace GuardianCommunication.Business.Component
                     }
                     break;
                 case ProducerEnumeration.Guardian:
-                    // برد گاردین قالب بیومتریک ندارد؛ کاربری که روی این برد نه گروه دسترسی دارد و نه دسترسی آسان از آن حذف می شود
+                    // برد گاردین قالب بیومتریک ندارد؛ کاربری که روی این برد نه گروه دسترسی دارد و نه دسترسی موقت از آن حذف می شود
                     GuardianControllerSetUserInfo(deviceInfo, userAndDeviceInfo, commandConfig, commandComponent);
                     break;
                 default:
@@ -4442,9 +4442,9 @@ namespace GuardianCommunication.Business.Component
         }
 
         /// <summary>
-        /// ثبت یا به روزرسانی جداگانه دسترسی های آسان روی برد کنترلر گاردین (با شناسه)
+        /// ثبت یا به روزرسانی جداگانه دسترسی های موقت روی برد کنترلر گاردین (با شناسه)
         /// </summary>
-        public void GuardianControllerSetEasyAccess(Guid deviceId, List<DtoGuardianControllerEasyAccess> easyAccesses)
+        public void GuardianControllerSetTempAccess(Guid deviceId, List<DtoGuardianControllerTempAccess> tempAccesses)
         {
             var deviceInfo = GetDeviceFromCache(deviceId);
             CheckActiveProducer(deviceInfo);
@@ -4457,15 +4457,15 @@ namespace GuardianCommunication.Business.Component
                         switch (deviceInfo.ConnectionMode)
                         {
                             case DeviceConnectionModeEnumeration.Push:
-                                var command = GuardianControllerPushCommands.GetSetEasyAccessCommand
-                                    (deviceInfo, easyAccesses, commandConfig.MaxRetryForOtherCommand, null, null, null);
+                                var command = GuardianControllerPushCommands.GetSetTempAccessCommand
+                                    (deviceInfo, tempAccesses, commandConfig.MaxRetryForOtherCommand, null, null, null);
                                 var commandComponent = new DeviceCommandComponent(RepositoryFactory);
                                 commandComponent.Insert(command);
                                 break;
                             case DeviceConnectionModeEnumeration.Standalone:
                                 using (var deviceDriver = new GuardianControllerOnDemandAdapter(deviceInfo))
                                 {
-                                    deviceDriver.SetEasyAccesses(easyAccesses);
+                                    deviceDriver.SetTempAccesses(tempAccesses);
                                 }
                                 break;
                             default:
@@ -4479,15 +4479,15 @@ namespace GuardianCommunication.Business.Component
         }
 
         /// <summary>
-        /// حذف جداگانه دسترسی های آسان از برد کنترلر گاردین (با شناسه)
+        /// حذف جداگانه دسترسی های موقت از برد کنترلر گاردین (با شناسه)
         /// </summary>
-        public void GuardianControllerDeleteEasyAccess(Guid deviceId, List<DtoGuardianControllerEasyAccess> easyAccesses)
+        public void GuardianControllerDeleteTempAccess(Guid deviceId, List<DtoGuardianControllerTempAccess> tempAccesses)
         {
             var deviceInfo = GetDeviceFromCache(deviceId);
             CheckActiveProducer(deviceInfo);
             var commandConfigComponent = new SystemConfigComponent(RepositoryFactory);
             var commandConfig = commandConfigComponent.GetCommandSettingFromCache(deviceInfo.ProducerNumber, deviceInfo.SdkVersion);
-            var easyAccessIds = easyAccesses.Select(easyAccess => easyAccess.EasyAccessId).ToList();
+            var tempAccessIds = tempAccesses.Select(tempAccess => tempAccess.TempAccessId).ToList();
             switch (deviceInfo.ProducerNumber)
             {
                 case ProducerEnumeration.Guardian:
@@ -4495,15 +4495,15 @@ namespace GuardianCommunication.Business.Component
                         switch (deviceInfo.ConnectionMode)
                         {
                             case DeviceConnectionModeEnumeration.Push:
-                                var command = GuardianControllerPushCommands.GetDeleteEasyAccessCommand
-                                    (deviceInfo, easyAccessIds, commandConfig.MaxRetryForOtherCommand, null, null, null);
+                                var command = GuardianControllerPushCommands.GetDeleteTempAccessCommand
+                                    (deviceInfo, tempAccessIds, commandConfig.MaxRetryForOtherCommand, null, null, null);
                                 var commandComponent = new DeviceCommandComponent(RepositoryFactory);
                                 commandComponent.Insert(command);
                                 break;
                             case DeviceConnectionModeEnumeration.Standalone:
                                 using (var deviceDriver = new GuardianControllerOnDemandAdapter(deviceInfo))
                                 {
-                                    deviceDriver.DeleteEasyAccesses(easyAccessIds);
+                                    deviceDriver.DeleteTempAccesses(tempAccessIds);
                                 }
                                 break;
                             default:
@@ -4738,15 +4738,15 @@ namespace GuardianCommunication.Business.Component
         }
 
         /// <summary>
-        /// ثبت کاربر روی برد کنترلر گاردین، یا حذف او وقتی روی این برد نه گروه دسترسی دارد و نه دسترسی آسان؛
+        /// ثبت کاربر روی برد کنترلر گاردین، یا حذف او وقتی روی این برد نه گروه دسترسی دارد و نه دسترسی موقت؛
         /// در Push دستور در صف قرار می گیرد و در Standalone همان لحظه API برد صدا زده می شود
         /// </summary>
         private void GuardianControllerSetUserInfo(DtoDevice deviceInfo, DtoUserAndDeviceParam userAndDeviceInfo
             , DtoSystemConfigDeviceCommandSetting commandConfig, DeviceCommandComponent commandComponent)
         {
             var userGroupIds = userAndDeviceInfo.UserInfo.GuardianControllerUserAccessData?.UserGroupIds;
-            var easyAccesses = userAndDeviceInfo.UserInfo.GuardianControllerUserAccessData?.EasyAccesses;
-            var mustDefine = userGroupIds.IsCollectionNotNullOrEmpty() || easyAccesses.IsCollectionNotNullOrEmpty();
+            var tempAccesses = userAndDeviceInfo.UserInfo.GuardianControllerUserAccessData?.TempAccesses;
+            var mustDefine = userGroupIds.IsCollectionNotNullOrEmpty() || tempAccesses.IsCollectionNotNullOrEmpty();
             switch (deviceInfo.ConnectionMode)
             {
                 case DeviceConnectionModeEnumeration.Push:

@@ -372,7 +372,7 @@ namespace GuardianCommunication.Service
         void GuardianControllerSetCalendarTemplate(GuardianControllerDeviceAndCalendarTemplateModel param);
 
         /// <summary>
-        /// ثبت یا به روزرسانی جداگانه دسترسی های آسان روی برد کنترلر گاردین
+        /// ثبت یا به روزرسانی جداگانه دسترسی های موقت روی برد کنترلر گاردین
         /// </summary>
         [OperationContract]
         [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
@@ -380,11 +380,11 @@ namespace GuardianCommunication.Service
             , RequestFormat = WebMessageFormat.Json
             , ResponseFormat = WebMessageFormat.Json
             , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "GuardianControllerSetEasyAccess")]
-        void GuardianControllerSetEasyAccess(GuardianControllerDeviceAndEasyAccessesModel param);
+            , UriTemplate = "GuardianControllerSetTempAccess")]
+        void GuardianControllerSetTempAccess(GuardianControllerDeviceAndTempAccessesModel param);
 
         /// <summary>
-        /// حذف جداگانه دسترسی های آسان از برد کنترلر گاردین
+        /// حذف جداگانه دسترسی های موقت از برد کنترلر گاردین
         /// </summary>
         [OperationContract]
         [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
@@ -392,8 +392,8 @@ namespace GuardianCommunication.Service
             , RequestFormat = WebMessageFormat.Json
             , ResponseFormat = WebMessageFormat.Json
             , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "GuardianControllerDeleteEasyAccess")]
-        void GuardianControllerDeleteEasyAccess(GuardianControllerDeviceAndEasyAccessesModel param);
+            , UriTemplate = "GuardianControllerDeleteTempAccess")]
+        void GuardianControllerDeleteTempAccess(GuardianControllerDeviceAndTempAccessesModel param);
 
         /// <summary>
         /// ارسال سطح دسترسی به برد کنترلر گاردین

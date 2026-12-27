@@ -105,15 +105,15 @@ namespace GuardianCommunication.Shared.Definition
         [EnumMember]
         GuardianControllerDeleteAccessGroup = 35,
         /// <summary>
-        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های آسان روی برد کنترلر گاردین (با شناسه)
+        /// ثبت یا به‌روزرسانی جداگانه دسترسی‌های موقت روی برد کنترلر گاردین (با شناسه)
         /// </summary>
         [EnumMember]
-        GuardianControllerSetEasyAccess = 36,
+        GuardianControllerSetTempAccess = 36,
         /// <summary>
-        /// حذف جداگانه دسترسی‌های آسان از برد کنترلر گاردین (با شناسه)
+        /// حذف جداگانه دسترسی‌های موقت از برد کنترلر گاردین (با شناسه)
         /// </summary>
         [EnumMember]
-        GuardianControllerDeleteEasyAccess = 37,
+        GuardianControllerDeleteTempAccess = 37,
         /// <summary>
         /// پایان همگام‌سازی کامل برد کنترلر گاردین: برد هر چیزی را که در فهرست‌ها نیست حذف می‌کند
         /// </summary>

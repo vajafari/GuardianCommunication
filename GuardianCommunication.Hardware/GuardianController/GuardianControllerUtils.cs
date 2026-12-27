@@ -187,10 +187,10 @@ namespace GuardianCommunication.Hardware.GuardianController
 
         #endregion
 
-        #region User And Easy Access
+        #region User And Temp Access
 
         /// <summary>
-        /// کاربر با گروه‌ها و دسترسی‌های آسانش روی این برد؛ اعتبار از وقت محلی دستگاه به UTC می‌رود و کاربر بدون پایان، پایان خالی دارد
+        /// کاربر با گروه‌ها و دسترسی‌های موقتش روی این برد؛ اعتبار از وقت محلی دستگاه به UTC می‌رود و کاربر بدون پایان، پایان خالی دارد
         /// </summary>
         internal static GuardianControllerUserCommunicationModel MapUserToCommunicationModel(DtoDevice deviceInfo, DtoUserDeviceRelatedData userInfo)
         {
@@ -209,23 +209,25 @@ namespace GuardianCommunication.Hardware.GuardianController
                 rf_card_numbers = (userInfo.RfCardNumbers ?? new List<string>()).Where(card => !string.IsNullOrWhiteSpace(card)).Distinct().ToList(),
                 password = string.IsNullOrWhiteSpace(userInfo.Password) ? null : userInfo.Password,
                 access_group_ids = (accessData.UserGroupIds ?? new List<Guid>()).Distinct().ToList(),
-                easy_accesses = (accessData.EasyAccesses ?? new List<DtoGuardianControllerUserEasyAccess>())
-                    .Select(easyAccess => MapEasyAccessToCommunicationModel(deviceInfo, new DtoGuardianControllerEasyAccess
+                temp_accesses = (accessData.TempAccesses ?? new List<DtoGuardianControllerUserTempAccess>())
+                    .Select(tempAccess => MapTempAccessToCommunicationModel(deviceInfo, new DtoGuardianControllerTempAccess
                     {
-                        EasyAccessId = easyAccess.EasyAccessId,
+                        TempAccessId = tempAccess.TempAccessId,
                         UserIdOnDevice = userInfo.UserIdOnDevice,
-                        AccessLevelId = easyAccess.AccessLevelId,
-                        CalendarId = easyAccess.CalendarId,
-                        StartDateTime = easyAccess.StartDateTime,
-                        EndDateTime = easyAccess.EndDateTime,
-                        AttendanceCount = easyAccess.AttendanceCount,
+                        AccessLevelId = tempAccess.AccessLevelId,
+                        CalendarId = tempAccess.CalendarId,
+                        StartDateTime = tempAccess.StartDateTime,
+                        EndDateTime = tempAccess.EndDateTime,
+                        AttendanceCount = tempAccess.AttendanceCount,
+                        CountingDoorIds = tempAccess.CountingDoorIds,
+                        CountingIoType = tempAccess.CountingIoType,
                     }))
                     .ToList(),
             };
         }
 
         /// <summary>
-        /// کاربری که برد برمی‌گرداند (همان مدل SetUserInfo)؛ اعتبار کاربر UTC و بازه دسترسی‌های آسان به وقت محلی دستگاه برمی‌گردد
+        /// کاربری که برد برمی‌گرداند (همان مدل SetUserInfo)؛ اعتبار کاربر UTC و بازه دسترسی‌های موقت به وقت محلی دستگاه برمی‌گردد
         /// </summary>
         internal static DtoUserDeviceRelatedData MapUserFromCommunicationModel(DtoDevice deviceInfo, GuardianControllerUserCommunicationModel user)
         {
@@ -243,32 +245,36 @@ namespace GuardianCommunication.Hardware.GuardianController
                 GuardianControllerUserAccessData = new DtoGuardianControllerUserAccessData
                 {
                     UserGroupIds = user.access_group_ids ?? new List<Guid>(),
-                    EasyAccesses = (user.easy_accesses ?? new List<GuardianControllerEasyAccessCommunicationModel>())
-                        .Select(easyAccess => new DtoGuardianControllerUserEasyAccess
+                    TempAccesses = (user.temp_accesses ?? new List<GuardianControllerTempAccessCommunicationModel>())
+                        .Select(tempAccess => new DtoGuardianControllerUserTempAccess
                         {
-                            EasyAccessId = easyAccess.id,
-                            AccessLevelId = easyAccess.access_level_id,
-                            CalendarId = easyAccess.calendar_id,
-                            StartDateTime = ToDeviceTime(deviceInfo, easyAccess.start_date),
-                            EndDateTime = easyAccess.end_date.HasValue ? ToDeviceTime(deviceInfo, easyAccess.end_date.Value) : (DateTime?)null,
-                            AttendanceCount = easyAccess.attendance_count,
+                            TempAccessId = tempAccess.id,
+                            AccessLevelId = tempAccess.access_level_id,
+                            CalendarId = tempAccess.calendar_id,
+                            StartDateTime = ToDeviceTime(deviceInfo, tempAccess.start_date),
+                            EndDateTime = tempAccess.end_date.HasValue ? ToDeviceTime(deviceInfo, tempAccess.end_date.Value) : (DateTime?)null,
+                            AttendanceCount = tempAccess.attendance_count,
+                            CountingDoorIds = tempAccess.counting_door_ids ?? new List<Guid>(),
+                            CountingIoType = tempAccess.counting_io_type,
                         })
                         .ToList(),
                 },
             };
         }
 
-        internal static GuardianControllerEasyAccessCommunicationModel MapEasyAccessToCommunicationModel(DtoDevice deviceInfo, DtoGuardianControllerEasyAccess easyAccess)
+        internal static GuardianControllerTempAccessCommunicationModel MapTempAccessToCommunicationModel(DtoDevice deviceInfo, DtoGuardianControllerTempAccess tempAccess)
         {
-            return new GuardianControllerEasyAccessCommunicationModel
+            return new GuardianControllerTempAccessCommunicationModel
             {
-                id = easyAccess.EasyAccessId,
-                user_id_on_device = easyAccess.UserIdOnDevice,
-                access_level_id = easyAccess.AccessLevelId,
-                calendar_id = easyAccess.CalendarId,
-                start_date = ToEpochMilliseconds(deviceInfo, easyAccess.StartDateTime),
-                end_date = easyAccess.EndDateTime.HasValue ? ToEpochMilliseconds(deviceInfo, easyAccess.EndDateTime.Value) : (long?)null,
-                attendance_count = easyAccess.AttendanceCount,
+                id = tempAccess.TempAccessId,
+                user_id_on_device = tempAccess.UserIdOnDevice,
+                access_level_id = tempAccess.AccessLevelId,
+                calendar_id = tempAccess.CalendarId,
+                start_date = ToEpochMilliseconds(deviceInfo, tempAccess.StartDateTime),
+                end_date = tempAccess.EndDateTime.HasValue ? ToEpochMilliseconds(deviceInfo, tempAccess.EndDateTime.Value) : (long?)null,
+                attendance_count = tempAccess.AttendanceCount,
+                counting_door_ids = (tempAccess.CountingDoorIds ?? new List<Guid>()).Distinct().ToList(),
+                counting_io_type = tempAccess.CountingIoType,
             };
         }
 

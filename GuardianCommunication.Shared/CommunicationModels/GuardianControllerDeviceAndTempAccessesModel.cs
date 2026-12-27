@@ -5,10 +5,10 @@ using System.Runtime.Serialization;
 namespace GuardianCommunication.Shared.CommunicationModels
 {
     /// <summary>
-    /// ارسال یا حذف جداگانه دسترسی‌های آسان روی یک بورد کنترلر گاردین
+    /// ارسال یا حذف جداگانه دسترسی‌های موقت روی یک بورد کنترلر گاردین
     /// </summary>
     [DataContract]
-    public class GuardianControllerDeviceAndEasyAccessesModel
+    public class GuardianControllerDeviceAndTempAccessesModel
     {
         /// <summary>
         /// شناسه دستگاه
@@ -17,9 +17,9 @@ namespace GuardianCommunication.Shared.CommunicationModels
         public Guid DeviceId { get; set; }
 
         /// <summary>
-        /// دسترسی‌های آسان
+        /// دسترسی‌های موقت
         /// </summary>
         [DataMember]
-        public List<GuardianControllerEasyAccessModel> EasyAccesses { get; set; }
+        public List<GuardianControllerTempAccessModel> TempAccesses { get; set; }
     }
 }

@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace GuardianCommunication.Hardware.GuardianController.Model
 {
     /// <summary>
-    /// کاربر با گروه‌های دسترسی و دسترسی‌های آسانش روی همین برد؛ بدنه POST api/v1/users/upsert در Standalone
+    /// کاربر با گروه‌های دسترسی و دسترسی‌های موقتش روی همین برد؛ بدنه POST api/v1/users/upsert در Standalone
     /// و محتوای دستور SetUserInfo در Push. فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
     /// </summary>
     [SuppressMessage("ReSharper", "InconsistentNaming")]
@@ -38,6 +38,6 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public List<string> rf_card_numbers { get; set; }
         public string password { get; set; }
         public List<Guid> access_group_ids { get; set; }
-        public List<GuardianControllerEasyAccessCommunicationModel> easy_accesses { get; set; }
+        public List<GuardianControllerTempAccessCommunicationModel> temp_accesses { get; set; }
     }
 }

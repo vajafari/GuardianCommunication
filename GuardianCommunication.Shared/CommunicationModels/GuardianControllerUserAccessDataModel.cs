@@ -17,9 +17,9 @@ namespace GuardianCommunication.Shared.CommunicationModels
         public List<Guid> UserGroupIds { get; set; }
 
         /// <summary>
-        /// دسترسی‌های آسان پایان نیافته کاربر روی همین برد
+        /// دسترسی‌های موقت پایان نیافته کاربر روی همین برد
         /// </summary>
         [DataMember]
-        public List<GuardianControllerUserEasyAccessModel> EasyAccesses { get; set; }
+        public List<GuardianControllerUserTempAccessModel> TempAccesses { get; set; }
     }
 }

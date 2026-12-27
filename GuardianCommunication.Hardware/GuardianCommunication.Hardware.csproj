@@ -284,7 +284,7 @@
     <Compile Include="GuardianController\Model\GuardianControllerDateIntervalCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerDeviceInfoCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerDoorEventCommunicationModel.cs" />
-    <Compile Include="GuardianController\Model\GuardianControllerEasyAccessCommunicationModel.cs" />
+    <Compile Include="GuardianController\Model\GuardianControllerTempAccessCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerErrorCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerGrpcDeviceCommandModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerGrpcDeviceCommandResultModel.cs" />

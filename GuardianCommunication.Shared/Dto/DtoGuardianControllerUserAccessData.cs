@@ -14,8 +14,8 @@ namespace GuardianCommunication.Shared.Dto
         public List<Guid> UserGroupIds { get; set; } = [];
 
         /// <summary>
-        /// دسترسی‌های آسان پایان نیافته کاربر روی همین برد
+        /// دسترسی‌های موقت پایان نیافته کاربر روی همین برد
         /// </summary>
-        public List<DtoGuardianControllerUserEasyAccess> EasyAccesses { get; set; } = [];
+        public List<DtoGuardianControllerUserTempAccess> TempAccesses { get; set; } = [];
     }
 }
