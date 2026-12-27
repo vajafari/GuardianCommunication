@@ -39,7 +39,7 @@ namespace GuardianCommunication.Shared.Dto
         public int? DoorHeldTimeoutInSecond { get; set; }
 
         /// <summary>
-        /// ویگند درب (درب با دوربین تشخیص چهره یا پلاک‌خوان ندارد)
+        /// ویگند درب (درب با دوربین پلاک‌خوان ندارد)
         /// </summary>
         public Guid? WiegandId { get; set; }
 

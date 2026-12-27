@@ -171,39 +171,6 @@ namespace GuardianCommunication.Shared.Dto
 
         #endregion
 
-        #region Camera
-
-        public int FaceDetectionCameraMaxRetryForUserCommand { get; set; }
-        public int FaceDetectionCameraMaxRetryForOtherCommand { get; set; }
-
-
-        #endregion
-
-        #region Data moon face detection camera
-
-        public string FaceDetectionDataMoonServerBaseAddress { get; set; }
-        public string FaceDetectionDataMoonUsername { get; set; }
-        public string FaceDetectionDataMoonPassword { get; set; }
-        public int FaceDetectionDataMoonSleepBetweenSendsIfCommandNotExistsInMilliSeconds { get; set; }
-        public int FaceDetectionDataMoonSleepAfterACommandLoopInMilliSeconds { get; set; }
-        public int FaceDetectionDataMoonWaitBetweenCommandSendInMilliseconds { get; set; }
-        public int FaceDetectionDataMoonCommandCountInEachFetch { get; set; }
-
-
-        #endregion
-        
-        #region Guardian face detection camera
-
-        public string FaceDetectionGuardianServerBaseAddress { get; set; }
-        public string FaceDetectionGuardianUsername { get; set; }
-        public string FaceDetectionGuardianPassword { get; set; }
-        public int FaceDetectionGuardianSleepBetweenSendsIfCommandNotExistsInMilliSeconds { get; set; }
-        public int FaceDetectionGuardianSleepAfterACommandLoopInMilliSeconds { get; set; }
-        public int FaceDetectionGuardianWaitBetweenCommandSendInMilliseconds { get; set; }
-        public int FaceDetectionGuardianCommandCountInEachFetch { get; set; }
-
-        #endregion
-
         #region Guardian controller
 
         public int GuardianControllerMaxRetryForUserCommands { get; set; }

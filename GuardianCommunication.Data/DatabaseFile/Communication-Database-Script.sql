@@ -725,7 +725,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 8 = مراجعین
 16 = آسانسور
 64 = گزارش ساز
-128 = تشخبص چهره
 256 = پارکینگ
 این فیلد به صورت Flag می باشد' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'ModuleId'
 GO
@@ -743,7 +742,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 2 = دوربین تشخیص پلاک
 3 = ثبت دستی تردد
 4 = Device Server Match - در سیستم پارکینگ و در حالت تردد با انتن و یا تگ کاربرد دارد
-5 = دوربین تشخیص چهره
 ' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'AttendanceSource'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'InsertedAt'))
@@ -1006,7 +1004,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 8 = مراجعین
 16 = آسانسور
 64 = گزارش ساز
-128 = تشخبص چهره
 256 = پارکینگ
 این فیلد به صورت Flag می باشد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'ModuleId'
 GO
