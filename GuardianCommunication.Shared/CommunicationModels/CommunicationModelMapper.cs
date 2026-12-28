@@ -617,6 +617,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                         AttendanceCount = ii.AttendanceCount,
                         CountingDoorIds = ii.CountingDoorIds ?? [],
                         CountingIoType = ii.CountingIoType,
+                        ElevatorFloorIds = ii.ElevatorFloorIds ?? [],
                     })
                     .ToList(),
             };
@@ -687,6 +688,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                         CalendarId = ii.CalendarId,
                     })
                     .ToList(),
+                ElevatorFloorIds = inputItem.ElevatorFloorIds ?? [],
             };
         }
 
@@ -730,6 +732,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                     AttendanceCount = ii.AttendanceCount,
                     CountingDoorIds = ii.CountingDoorIds ?? [],
                     CountingIoType = ii.CountingIoType,
+                    ElevatorFloorIds = ii.ElevatorFloorIds ?? [],
                 })
                 .ToList();
         }
@@ -755,6 +758,13 @@ namespace GuardianCommunication.Shared.CommunicationModels
                     DoorNumber = ii.DoorNumber,
                     Title = ii.Title,
                     DoorType = ii.DoorType,
+                    ElevatorFloors = (ii.ElevatorFloors ?? []).Select(elevatorFloor => new DtoGuardianControllerHardwareConfigElevatorFloor
+                    {
+                        Id = elevatorFloor.Id,
+                        HardwareFloorNumber = elevatorFloor.HardwareFloorNumber,
+                        Title = elevatorFloor.Title,
+                        IsAlwaysFree = elevatorFloor.IsAlwaysFree,
+                    }).ToList(),
                     Relays = (ii.Relays ?? []).Select(relay => new DtoGuardianControllerHardwareConfigRelay
                     {
                         Id = relay.Id,

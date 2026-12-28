@@ -47,5 +47,10 @@ namespace GuardianCommunication.Shared.Dto
         /// نوع ترددی که روی درب های شمارش شمرده می شود (ورود، خروج یا ورود و خروج)؛ بدون سقف تردد خالی است
         /// </summary>
         public DeviceIoTypeEnumeration? CountingIoType { get; set; }
+
+        /// <summary>
+        /// شناسه طبقه های آسانسوری که این دسترسی می دهد. برد طبقه ای را که هیچ درب آسانسورش آن را ندارد نادیده می گیرد
+        /// </summary>
+        public List<Guid> ElevatorFloorIds { get; set; } = [];
     }
 }

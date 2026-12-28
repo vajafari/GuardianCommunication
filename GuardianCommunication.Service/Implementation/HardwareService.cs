@@ -389,6 +389,12 @@ namespace GuardianCommunication.Service
             component.LockGuardianControllerDoorPermanent(param.DeviceId, param.DoorId);
         }
 
+        public void GuardianControllerSetElevatorFloorState(GuardianControllerElevatorFloorSetStateModel param)
+        {
+            var component = new CommunicationComponent(GetRepositoryFactory());
+            component.GuardianControllerSetElevatorFloorState(param.DeviceId, param.DoorId, param.ElevatorFloorIds ?? new List<Guid>(), param.State);
+        }
+
         #endregion
 
 

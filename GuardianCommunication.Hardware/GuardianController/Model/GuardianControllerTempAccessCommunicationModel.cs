@@ -52,5 +52,11 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         /// و تردد درب «ورود و خروج» فقط با نوع 3 شمرده می‌شود. بدون سقف تردد خالی است
         /// </summary>
         public DeviceIoTypeEnumeration? counting_io_type { get; set; }
+
+        /// <summary>
+        /// طبقه‌های آسانسوری که این دسترسی می‌دهد. وقتی این دسترسی درب آسانسور را باز می‌کند دکمه همین طبقه‌ها فعال می‌شود؛
+        /// طبقه‌ای که در elevator_floors آن درب نیست نادیده گرفته می‌شود
+        /// </summary>
+        public List<Guid> elevator_floor_ids { get; set; }
     }
 }

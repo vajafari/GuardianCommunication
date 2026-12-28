@@ -33,6 +33,12 @@ namespace GuardianCommunication.Shared.CommunicationModels
         public DoorUsageEnumeration DoorType { get; set; }
 
         /// <summary>
+        /// طبقه‌های آسانسور درب آسانسور؛ برای هر درب دیگر خالی است
+        /// </summary>
+        [DataMember]
+        public List<GuardianControllerHardwareConfigElevatorFloorModel> ElevatorFloors { get; set; } = [];
+
+        /// <summary>
         /// همه رله‌های فعال درب
         /// </summary>
         [DataMember]

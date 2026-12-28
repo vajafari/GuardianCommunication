@@ -221,6 +221,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                         AttendanceCount = tempAccess.AttendanceCount,
                         CountingDoorIds = tempAccess.CountingDoorIds,
                         CountingIoType = tempAccess.CountingIoType,
+                        ElevatorFloorIds = tempAccess.ElevatorFloorIds,
                     }))
                     .ToList(),
             };
@@ -256,6 +257,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                             AttendanceCount = tempAccess.attendance_count,
                             CountingDoorIds = tempAccess.counting_door_ids ?? new List<Guid>(),
                             CountingIoType = tempAccess.counting_io_type,
+                            ElevatorFloorIds = tempAccess.elevator_floor_ids ?? new List<Guid>(),
                         })
                         .ToList(),
                 },
@@ -275,6 +277,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 attendance_count = tempAccess.AttendanceCount,
                 counting_door_ids = (tempAccess.CountingDoorIds ?? new List<Guid>()).Distinct().ToList(),
                 counting_io_type = tempAccess.CountingIoType,
+                elevator_floor_ids = (tempAccess.ElevatorFloorIds ?? new List<Guid>()).Distinct().ToList(),
             };
         }
 
@@ -293,6 +296,17 @@ namespace GuardianCommunication.Hardware.GuardianController
                 door_id = doorId,
                 action = action,
                 duration = action == GuardianControllerDoorActionEnumeration.OpenMomentary ? duration : null,
+            };
+        }
+
+        internal static GuardianControllerElevatorFloorControlCommunicationModel MapElevatorFloorControlToCommunicationModel(Guid doorId,
+            List<Guid> elevatorFloorIds, GuardianControllerElevatorFloorStateEnumeration state)
+        {
+            return new GuardianControllerElevatorFloorControlCommunicationModel
+            {
+                door_id = doorId,
+                elevator_floor_ids = (elevatorFloorIds ?? new List<Guid>()).Distinct().ToList(),
+                state = state,
             };
         }
 
@@ -380,6 +394,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                         calendar_id = accessData.CalendarId,
                     })
                     .ToList(),
+                elevator_floor_ids = (accessGroup.ElevatorFloorIds ?? new List<Guid>()).Distinct().ToList(),
             };
         }
 
@@ -447,6 +462,16 @@ namespace GuardianCommunication.Hardware.GuardianController
                 door_number = door.DoorNumber,
                 title = door.Title,
                 door_type = door.DoorType,
+                elevator_floors = (door.ElevatorFloors ?? new List<DtoGuardianControllerHardwareConfigElevatorFloor>())
+                    .OrderBy(elevatorFloor => elevatorFloor.HardwareFloorNumber)
+                    .Select(elevatorFloor => new GuardianControllerHardwareConfigElevatorFloorCommunicationModel
+                    {
+                        id = elevatorFloor.Id,
+                        hardware_floor_number = elevatorFloor.HardwareFloorNumber,
+                        title = elevatorFloor.Title,
+                        is_always_free = elevatorFloor.IsAlwaysFree,
+                    })
+                    .ToList(),
                 unlock_duration = door.UnlockDurationInSecond,
                 door_held_timeout = door.DoorHeldTimeoutInSecond,
                 reader_io_type = (DeviceIoTypeEnumeration)door.WiegandDirection,

@@ -104,6 +104,46 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
+        /// فرمان طبقه‌های آسانسور یک درب آسانسور: آزاد، قفل یا عادی
+        /// </summary>
+        public static DtoDeviceCommand GetElevatorFloorControlCommand
+        (DtoDevice deviceInfo,
+            Guid doorId,
+            List<Guid> elevatorFloorIds,
+            GuardianControllerElevatorFloorStateEnumeration state,
+            int maxRetry,
+            int? deadline,
+            DateTime? visibilityTime,
+            CommandPriorityEnumeration? priority,
+            Guid? commandIdentifier = null
+        )
+        {
+            return new DtoDeviceCommand
+            {
+                CommandContent = ObjectHelper.SerializeAsJson(
+                    GuardianControllerUtils.MapElevatorFloorControlToCommunicationModel(doorId, elevatorFloorIds, state)),
+                CommitTime = DateTime.Now,
+                DeviceId = deviceInfo.Id,
+                DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
+                RetryCount = 0,
+                UserIdOnDevice = null,
+                CommandType = DeviceCommandTypeEnumeration.GuardianControllerElevatorFloorControl,
+                Priority = priority ?? CommandPriorityEnumeration.VeryHigh,
+                MaxRetry = maxRetry,
+                ResponseTime = null,
+                ResponseValue = null,
+                SendTime = null,
+                DeviceNumber = deviceInfo.DeviceNumber,
+                Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
+                DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
+                ProducerNumber = deviceInfo.ProducerNumber,
+                SdkVersion = deviceInfo.SdkVersion,
+                VisiblilityTime = visibilityTime?.ToUniversalTime(),
+                CommandIdentifier = commandIdentifier
+            };
+        }
+
+        /// <summary>
         /// ثبت کاربر با گروه‌های دسترسی و دسترسی‌های موقتش روی همین برد؛ این فهرست‌ها جایگزین فهرست‌های قبلی کاربر روی برد می‌شوند
         /// </summary>
         public static DtoDeviceCommand GetDefineUserCommand

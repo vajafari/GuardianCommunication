@@ -124,5 +124,10 @@ namespace GuardianCommunication.Shared.Definition
         /// </summary>
         [EnumMember]
         GuardianControllerDoorControl = 39,
+        /// <summary>
+        /// فرمان طبقه‌های آسانسور یک درب آسانسور برد کنترلر گاردین: آزاد، قفل یا عادی
+        /// </summary>
+        [EnumMember]
+        GuardianControllerElevatorFloorControl = 40,
     }
 }

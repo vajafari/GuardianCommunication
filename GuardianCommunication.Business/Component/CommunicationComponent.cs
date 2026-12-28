@@ -4353,6 +4353,43 @@ namespace GuardianCommunication.Business.Component
             }
         }
 
+        /// <summary>
+        /// فرمان طبقه های آسانسور یک درب آسانسور برد کنترلر گاردین: آزاد، قفل یا عادی؛ حالت آزاد و قفل تا فرمان «عادی» می ماند
+        /// </summary>
+        public void GuardianControllerSetElevatorFloorState(Guid deviceId, Guid doorId, List<Guid> elevatorFloorIds,
+            GuardianControllerElevatorFloorStateEnumeration state)
+        {
+            var deviceInfo = GetDeviceFromCache(deviceId);
+            var doorInfo = GetDoorFromCache(doorId);
+            CheckActiveProducer(deviceInfo);
+            switch (deviceInfo.ProducerNumber)
+            {
+                case ProducerEnumeration.Guardian:
+                    {
+                        switch (deviceInfo.ConnectionMode)
+                        {
+                            case DeviceConnectionModeEnumeration.Push:
+                                var command = GuardianControllerPushCommands.GetElevatorFloorControlCommand
+                                    (deviceInfo, doorInfo.Id, elevatorFloorIds, state, 1, null, null, null);
+                                var commandComponent = new DeviceCommandComponent(RepositoryFactory);
+                                commandComponent.Insert(command);
+                                break;
+                            case DeviceConnectionModeEnumeration.Standalone:
+                                using (var deviceDriver = new GuardianControllerOnDemandAdapter(deviceInfo))
+                                {
+                                    deviceDriver.ChangeElevatorFloorState(doorInfo.Id, elevatorFloorIds, state);
+                                }
+                                break;
+                            default:
+                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
+                        }
+                    }
+                    break;
+                default:
+                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
+            }
+        }
+
         #endregion
 
         #region Internal Method

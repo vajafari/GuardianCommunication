@@ -530,6 +530,31 @@ namespace GuardianCommunication.Hardware.GuardianController
             CheckResponseAndReturnError(response);
         }
 
+        /// <summary>
+        /// فرمان طبقه‌های آسانسور یک درب آسانسور: آزاد، قفل یا عادی
+        /// </summary>
+        public void ChangeElevatorFloorState(Guid doorId, List<Guid> elevatorFloorIds, GuardianControllerElevatorFloorStateEnumeration state)
+        {
+            if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.ChangeDoorStatus))
+            {
+                LoggingSystem.LogInfo("Guardian Controller OnDemand ChangeElevatorFloorState", new { DeviceInfo.Id, DoorId = doorId, ElevatorFloorIds = elevatorFloorIds, State = state });
+            }
+            var response = SendRequest(new RestApiRequestData
+            {
+                Method = Method.Post,
+                AuthorizationData = new RestApiBasicAuthorizationData
+                {
+                    Password = _communicationPassword,
+                    Username = _communicationUsername
+                },
+                AuthorizationType = AuthorizationTypeEnumeration.BasicAuth,
+                BodyString = ObjectHelper.SerializeAsJson(GuardianControllerUtils.MapElevatorFloorControlToCommunicationModel(doorId, elevatorFloorIds, state)),
+                BodyStringContentType = JsonContentType,
+                Uri = ApiCallHelpers.CombineUri(_baseAddress, "api/v1/doors/floors/control"),
+            });
+            CheckResponseAndReturnError(response);
+        }
+
         public void SetCalendarTemplate(DtoGuardianControllerCalendarTemplate calendarTemplate)
         {
             if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.AccessControl))

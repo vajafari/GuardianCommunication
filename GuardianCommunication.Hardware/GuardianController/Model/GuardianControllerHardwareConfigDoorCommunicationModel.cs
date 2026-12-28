@@ -27,7 +27,14 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public DoorUsageEnumeration door_type { get; set; }
 
         /// <summary>
-        /// مدت باز ماندن قفل پس از تردد مجاز (ثانیه)
+        /// همه طبقه‌های آسانسور این درب؛ برای هر درب دیگر خالی است.
+        /// درب آسانسور با تردد مجاز به جای قفل، دکمه طبقه‌های مجاز کاربر را فعال می‌کند: اجتماع طبقه‌های همه دسترسی‌هایی که در همان لحظه
+        /// این درب را برایش باز می‌کنند
+        /// </summary>
+        public List<GuardianControllerHardwareConfigElevatorFloorCommunicationModel> elevator_floors { get; set; }
+
+        /// <summary>
+        /// مدت باز ماندن قفل پس از تردد مجاز (ثانیه)؛ در درب آسانسور مدت فعال ماندن دکمه طبقه‌ها است
         /// </summary>
         public int unlock_duration { get; set; }
 
@@ -51,6 +58,9 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         /// </summary>
         public bool match_on_server_local_check_enabled { get; set; }
 
+        /// <summary>
+        /// رله‌های درب؛ درب آسانسور می‌تواند هیچ رله‌ای نداشته باشد
+        /// </summary>
         public List<Guid> relay_ids { get; set; }
         public Guid? wiegand_id { get; set; }
         public List<Guid> io_port_ids { get; set; }

@@ -30,5 +30,11 @@ namespace GuardianCommunication.Shared.CommunicationModels
 
         [DataMember]
         public List<GuardianControllerAccessGroupAccessDataModel> AccessData { get; set; }
+
+        /// <summary>
+        /// شناسه طبقه‌های آسانسوری که گروه به اعضایش می‌دهد. برد طبقه‌ای را که هیچ درب آسانسورش آن را ندارد نادیده می‌گیرد
+        /// </summary>
+        [DataMember]
+        public List<Guid> ElevatorFloorIds { get; set; }
     }
 }

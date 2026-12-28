@@ -27,6 +27,11 @@ namespace GuardianCommunication.Shared.Dto
         public DoorUsageEnumeration DoorType { get; set; }
 
         /// <summary>
+        /// طبقه‌های آسانسور درب آسانسور؛ برای هر درب دیگر خالی است
+        /// </summary>
+        public List<DtoGuardianControllerHardwareConfigElevatorFloor> ElevatorFloors { get; set; } = [];
+
+        /// <summary>
         /// همه رله‌های فعال درب
         /// </summary>
         public List<DtoGuardianControllerHardwareConfigRelay> Relays { get; set; } = [];

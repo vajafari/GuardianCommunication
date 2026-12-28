@@ -20,5 +20,11 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public string title { get; set; }
         public bool is_active { get; set; }
         public List<GuardianControllerAccessGroupAccessDataCommunicationModel> access_data { get; set; }
+
+        /// <summary>
+        /// طبقه‌های آسانسوری که گروه به اعضایش می‌دهد. وقتی گروه درب آسانسور را برای عضو باز می‌کند دکمه همین طبقه‌ها فعال می‌شود؛
+        /// طبقه‌ای که در elevator_floors آن درب نیست نادیده گرفته می‌شود
+        /// </summary>
+        public List<Guid> elevator_floor_ids { get; set; }
     }
 }

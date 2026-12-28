@@ -52,5 +52,11 @@ namespace GuardianCommunication.Shared.CommunicationModels
         /// </summary>
         [DataMember]
         public DeviceIoTypeEnumeration? CountingIoType { get; set; }
+
+        /// <summary>
+        /// شناسه طبقه های آسانسوری که این دسترسی می دهد. برد طبقه ای را که هیچ درب آسانسورش آن را ندارد نادیده می گیرد
+        /// </summary>
+        [DataMember]
+        public List<Guid> ElevatorFloorIds { get; set; }
     }
 }

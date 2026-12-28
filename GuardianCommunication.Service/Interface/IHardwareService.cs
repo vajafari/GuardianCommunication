@@ -527,6 +527,18 @@ namespace GuardianCommunication.Service
             , UriTemplate = "CommunicationLockGuardianControllerDoorPermanent")]
         void CommunicationLockGuardianControllerDoorPermanent(OpenDoorModel param);
 
+        /// <summary>
+        /// فرمان طبقه‌های آسانسور یک درب آسانسور برد کنترلر گاردین: آزاد، قفل یا عادی
+        /// </summary>
+        [OperationContract]
+        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
+        [WebInvoke(Method = "POST"
+            , RequestFormat = WebMessageFormat.Json
+            , ResponseFormat = WebMessageFormat.Json
+            , BodyStyle = WebMessageBodyStyle.Bare
+            , UriTemplate = "GuardianControllerSetElevatorFloorState")]
+        void GuardianControllerSetElevatorFloorState(GuardianControllerElevatorFloorSetStateModel param);
+
         #endregion
 
 

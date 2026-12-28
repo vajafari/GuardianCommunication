@@ -199,6 +199,7 @@
     <Compile Include="Definition\GuardianControllerRelayTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerContactTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerGpioTypeEnumeration.cs" />
+    <Compile Include="Definition\GuardianControllerElevatorFloorStateEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerMasterPrimerResetPeriodEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerWiegandDataTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerWiegandFormatEnumeration.cs" />
@@ -313,6 +314,7 @@
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigDoor.cs" />
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigIoPort.cs" />
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigCloseCalendar.cs" />
+    <Compile Include="Dto\DtoGuardianControllerHardwareConfigElevatorFloor.cs" />
     <Compile Include="Dto\DtoGuardianControllerHardwareConfigRelay.cs" />
     <Compile Include="Dto\DtoGuardianControllerUserAccessData.cs" />
     <Compile Include="Dto\DtoGuardianControllerUserTempAccess.cs" />
@@ -387,6 +389,7 @@
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigDoorModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigIoPortModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigCloseCalendarModel.cs" />
+    <Compile Include="CommunicationModels\GuardianControllerHardwareConfigElevatorFloorModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerHardwareConfigRelayModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerUserAccessDataModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerUserTempAccessModel.cs" />
@@ -394,6 +397,7 @@
     <Compile Include="CommunicationModels\GuardianControllerDeviceAndTempAccessesModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerDeviceAndIdsModel.cs" />
     <Compile Include="CommunicationModels\GuardianControllerDeviceAndKeepOnlyModel.cs" />
+    <Compile Include="CommunicationModels\GuardianControllerElevatorFloorSetStateModel.cs" />
     <Compile Include="CommunicationModels\UserFaceModel.cs" />
     <Compile Include="CommunicationModels\UserFingerModel.cs" />
     <Compile Include="CommunicationModels\UserPalmModel.cs" />

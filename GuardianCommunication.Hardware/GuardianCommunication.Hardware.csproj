@@ -284,6 +284,7 @@
     <Compile Include="GuardianController\Model\GuardianControllerDateIntervalCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerDeviceInfoCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerDoorEventCommunicationModel.cs" />
+    <Compile Include="GuardianController\Model\GuardianControllerElevatorFloorControlCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerTempAccessCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerErrorCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerGrpcDeviceCommandModel.cs" />
@@ -292,6 +293,7 @@
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigDoorCalendarCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigDoorCommunicationModel.cs" />
+    <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigElevatorFloorCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigIoPortCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigMasterAccessPrimerCommunicationModel.cs" />
     <Compile Include="GuardianController\Model\GuardianControllerHardwareConfigRelayCommunicationModel.cs" />
