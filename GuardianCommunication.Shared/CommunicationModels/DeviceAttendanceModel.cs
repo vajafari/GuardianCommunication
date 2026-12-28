@@ -27,7 +27,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
         [DataMember]
         public int StatusCode { get; set; }
         [DataMember]
-        public ModuleEnumeration ModuleId { get; set; }
+        public DoorUsageEnumeration DoorUsage { get; set; }
         [DataMember]
         public Guid? DoorId { get; set; }
     }

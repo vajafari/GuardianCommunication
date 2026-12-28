@@ -17,14 +17,14 @@ namespace GuardianCommunication.Business.Cache
 
         #endregion
 
-        #region DeviceDoor
+        #region BuildingDoor
 
-        DtoDeviceDoorFullInfo GetDeviceDoorById(Guid deviceDoor);
+        DtoBuildingDoorFullInfo GetBuildingDoorById(Guid buildingDoorId);
 
         /// <summary>
         /// حافظه درب ها را خالی می کند؛ هر درب بار بعد دوباره از دیتابیس خوانده می شود
         /// </summary>
-        void ResetDeviceDoorCache();
+        void ResetBuildingDoorCache();
 
         #endregion
 

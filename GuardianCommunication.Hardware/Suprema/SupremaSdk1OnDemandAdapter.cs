@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Threading;
 using GuardianCommunication.Data.Logger;
 using GuardianCommunication.Hardware.Shared.Helpers;
 using GuardianCommunication.Hardware.Suprema.SupremaConcepts.V1;
@@ -2504,47 +2503,6 @@ namespace GuardianCommunication.Hardware.Suprema
                     }
             }
             return resultOfMethod;
-        }
-
-        #endregion
-
-        #region Access Control
-
-        public void OpenDoorPermanent(DtoDeviceDoorFullInfo doorInfo)
-        {
-            if (doorInfo.DeviceSpecificDoorSetting?.Suprema1DoorSetting == null)
-            {
-                throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorSettingIsNotValid);
-            }
-            var result = BSSDK.BS_RelayControlEx(_deviceHandle
-                , doorInfo.DeviceSpecificDoorSetting.Suprema1DoorSetting.RelayDeviceId
-                , doorInfo.DeviceSpecificDoorSetting.Suprema1DoorSetting.DoorSensor
-                , true);
-            RaiseErrorIfRequired(result);
-        }
-
-        public void CloseDoorPermanent(DtoDeviceDoorFullInfo doorInfo)
-        {
-            var result = BSSDK.BS_RelayControlEx(_deviceHandle
-                , doorInfo.DeviceSpecificDoorSetting.Suprema1DoorSetting.RelayDeviceId
-                , doorInfo.DeviceSpecificDoorSetting.Suprema1DoorSetting.DoorSensor
-                , false);
-            RaiseErrorIfRequired(result);
-        }
-
-
-        public void OpenDoor(DtoDeviceDoorFullInfo doorInfo)
-        {
-            OpenDoorPermanent(doorInfo);
-            Thread.Sleep(doorInfo.OpenDoorDelay * 1000);
-            CloseDoorPermanent(doorInfo);
-        }
-
-        public void OpenDoorWithDelay(DtoDeviceDoorFullInfo doorInfo, int delayInSecond)
-        {
-            OpenDoorPermanent(doorInfo);
-            Thread.Sleep(delayInSecond * 1000);
-            CloseDoorPermanent(doorInfo);
         }
 
         #endregion

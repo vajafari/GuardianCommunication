@@ -103,7 +103,6 @@ namespace GuardianCommunication.Hardware.Virdi
                 _ucsApi.EventDeleteAllUser -= ucsAPI_EventDeleteAllUser;
                 _ucsApi.EventDeleteUser -= ucsAPI_EventDeleteUser;
                 _ucsApi.EventAddUser -= _ucsApi_EventAddUser;
-                _ucsApi.EventOpenDoor -= ucsAPI_EventOpenDoor;
                 _ucsApi.EventRegistFace -= ucsAPI_EventRegistFace;
                 _ucsApi.EventWalkThroughData -= ucsAPI_EventWalkThroughData;
                 _ucsApi.EventRegistIris -= ucsAPI_EventRegistIris;
@@ -203,7 +202,6 @@ namespace GuardianCommunication.Hardware.Virdi
                     _ucsApi.EventDeleteAllUser += ucsAPI_EventDeleteAllUser;
                     _ucsApi.EventDeleteUser += ucsAPI_EventDeleteUser;
                     _ucsApi.EventAddUser += _ucsApi_EventAddUser;
-                    _ucsApi.EventOpenDoor += ucsAPI_EventOpenDoor;
                     _ucsApi.EventRegistFace += ucsAPI_EventRegistFace;
                     _ucsApi.EventWalkThroughData += ucsAPI_EventWalkThroughData;
                     _ucsApi.EventRegistIris += ucsAPI_EventRegistIris;
@@ -681,8 +679,6 @@ namespace GuardianCommunication.Hardware.Virdi
                             DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
                             IsSentToGuardian = false,
                             RfCardNumber = _accessLogData.RFID,
-                            IoType = deviceInList.IoType,
-                            ModuleId = deviceInList.ModuleId,
                         };
                         if (AppConfigs.LogLevelVirdi.HasFlag(LogLevelVirdiEnumeration.ServerAccessLog))
                         {
@@ -776,8 +772,6 @@ namespace GuardianCommunication.Hardware.Virdi
                             DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
                             IsSentToGuardian = false,
                             RfCardNumber = _accessLogData.RFID,
-                            IoType = deviceInList.IoType,
-                            ModuleId = deviceInList.ModuleId,
 
                         };
                         if (AppConfigs.LogLevelVirdi.HasFlag(LogLevelVirdiEnumeration.ServerRealTimeLog))
@@ -1538,29 +1532,6 @@ namespace GuardianCommunication.Hardware.Virdi
                 _userDataListWaitHandle.Set();
             }
         }
-
-        #endregion
-
-        #region Door controll
-
-
-        public VirdiErrorEnum OpenDoor(int clientId, int terminalId)
-        {
-            if (AppConfigs.LogLevelVirdi.HasFlag(LogLevelVirdiEnumeration.DoorControl))
-            {
-                LoggingSystem.LogInfo("Virdi Server open door command", new { ClientId = clientId, TerminalId = terminalId });
-            }
-            _ucsApi.OpenDoorToTerminal(ProcessClientIdBeforeSend(clientId), terminalId);
-            return (VirdiErrorEnum)_ucsApi.ErrorCode;
-        }
-        void ucsAPI_EventOpenDoor(int clientId, int terminalId)
-        {
-            if (AppConfigs.LogLevelVirdi.HasFlag(LogLevelVirdiEnumeration.DoorControl))
-            {
-                LoggingSystem.LogInfo("Virdi Server open door result", new { ClientId = clientId, TerminalId = terminalId });
-            }
-        }
-
 
         #endregion
 

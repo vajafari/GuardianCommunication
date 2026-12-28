@@ -1176,30 +1176,6 @@ namespace GuardianCommunication.Hardware.Zk
 
         #endregion
 
-        #region AccessControl
-
-        public void OpenDoor(int timeoutInSecond)
-        {
-            if (AppConfigs.LogLevelZk.HasFlag(LogLevelZkEnumeration.OnDemandDoorControl))
-            {
-                LoggingSystem.LogInfo("ZK OnDemand OpenDoor is calling", new
-                {
-                    DeviceInfo,
-                    TimeoutInSecond = timeoutInSecond,
-                });
-            }
-
-            var errorCode = 0;
-            if (!_communicationOcx.ACUnlock(DeviceInfo.DeviceNumber, timeoutInSecond))
-            {
-                _communicationOcx.GetLastError(ref errorCode);
-                throw new OperationCannotBeDoneException(DeviceSharedHelperMethods.MapToOperationResult(errorCode, DeviceInfo));
-            }
-
-        }
-
-        #endregion
-
         #endregion
 
         #region IDisposable

@@ -642,11 +642,9 @@ namespace TestHost
                 UserIdOnDevice = rnd.Next(100, 100000),
                 DeviceId = device.Id,
                 LocationId = device.LocationId,
-                ModuleId = device.ModuleId,
                 AttendanceDateTime = DateTime.Now,
                 AttendanceSource = AttendanceSourceEnumeration.Device,
                 DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
-                IoType = DeviceIoTypeEnumeration.InputOutput,
             };
         }
 

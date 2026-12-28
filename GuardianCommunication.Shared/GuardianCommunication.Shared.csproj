@@ -206,8 +206,7 @@
     <Compile Include="Definition\LogLevelGuardianControllerEnumeration.cs" />
     <Compile Include="Dto\DtoApplicationEncodedConfig.cs" />
     <Compile Include="Dto\DtoDeviceStatistics.cs" />
-    <Compile Include="Dto\DtoDeviceDoor.cs" />
-    <Compile Include="Dto\Core\DtoDeviceSpecificDoorSettingInJson.cs" />
+    <Compile Include="Dto\DtoBuildingDoorFullInfo.cs" />
     <Compile Include="Dto\DtoDeviceSettings.cs" />
     <Compile Include="Dto\DtoDatabaseEntityBase.cs" />
     <Compile Include="Dto\DtoDeviceInvalidAttendanceImage.cs" />
@@ -239,7 +238,6 @@
     <Compile Include="CommunicationModels\DeviceAttendanceModel.cs" />
     <Compile Include="CommunicationModels\DataCountModel.cs" />
     <Compile Include="CommunicationModels\UserCardEnrolledModel.cs" />
-    <Compile Include="CommunicationModels\DeviceDoorBaseModel.cs" />
     <Compile Include="CommunicationModels\DeviceEventLogModel.cs" />
     <Compile Include="Definition\GuardianCallLogLevelEnumeration.cs" />
     <Compile Include="Definition\LogLevelVirdiEnumeration.cs" />
@@ -285,6 +283,7 @@
     <Compile Include="Definition\HookTypeEnumeration.cs" />
     <Compile Include="Definition\GeneralLogLevel1Enumeration.cs" />
     <Compile Include="Definition\ModuleEnumeration.cs" />
+    <Compile Include="Definition\DoorUsageEnumeration.cs" />
     <Compile Include="Dto\DtoDeviceUnsentCommand.cs" />
     <Compile Include="Dto\DtoSystemConfigCommandSetting.cs" />
     <Compile Include="Dto\DtoUserAndDeviceResult.cs" />
@@ -331,8 +330,8 @@
     <Compile Include="ExtensionsAndUtilities\CollectionHelper.cs" />
     <Compile Include="ExtensionsAndUtilities\DateTimeHelper.cs" />
     <Compile Include="Filter\DeviceFilter.cs" />
-    <Compile Include="Filter\DeviceDoorFilter.cs" />
-    <Compile Include="Filter\DeviceDoorSortEnumeration.cs" />
+    <Compile Include="Filter\BuildingDoorFilter.cs" />
+    <Compile Include="Filter\BuildingDoorSortEnumeration.cs" />
     <Compile Include="Filter\DeviceNotSentCommandsCountByDeviceSerialNumberFilter.cs" />
     <Compile Include="Filter\DeviceNotSentCommandsCountByDeviceIdFilter.cs" />
     <Compile Include="Filter\DeviceNotSentCommandsCountByDeviceNumberFilter.cs" />

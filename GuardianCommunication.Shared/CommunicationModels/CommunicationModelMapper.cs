@@ -32,7 +32,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
         //        //    IsSentToGuardian = attendance.IsSentToGuardian,
         //        //    Id = attendance.Id,
         //        //    StatusCode = attendance.StatusCode,
-        //        //    ModuleId = attendance.ModuleId,
+        //        //    DoorUsage = attendance.DoorUsage,
         //        //    IoType = attendance.IoType,
         //        //    RfCardNumber = attendance.RfCardNumber,
         //        //    CameraId = attendance.CameraId,
@@ -71,7 +71,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                 StatusCode = attendance.StatusCode ?? 0,
                 RfCardNumber = attendance.RfCardNumber,
                 IoType = attendance.IoType,
-                ModuleId = attendance.ModuleId,
+                DoorUsage = attendance.DoorUsage,
                 DoorId = attendance.DoorId,
             };
         }
@@ -408,7 +408,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
             {
                 UserIdOnDevice = inputItem.UserIdOnDevice,
                 Privilege = inputItem.Privilege,
-                ElevatorInfoInJsonFormat = inputItem.ElevatorInfoInJsonFormat,
                 VerificationStyle = inputItem.VerificationStyle,
                 FaceDataList = MapDtoUserFaceToUserFaceModel(inputItem.FaceDataList),
                 HardwareProfileImage = inputItem.HardwareProfileImage != null
@@ -469,7 +468,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
             {
                 UserIdOnDevice = model.UserIdOnDevice,
                 Privilege = model.Privilege,
-                ElevatorInfoInJsonFormat = model.ElevatorInfoInJsonFormat,
                 VerificationStyle = model.VerificationStyle,
                 FaceDataList = MapToUserFaceModelDtoUserFace(model.FaceDataList),
                 HardwareProfileImage = model.HardwareProfileImage != null

@@ -27,10 +27,10 @@ namespace GuardianCommunication.Shared.CommunicationModels
         public string Title { get; set; }
 
         /// <summary>
-        /// نوع درب (منطق برد برای هر نوع فرق دارد)
+        /// کاربری درب (منطق برد برای هر کاربری فرق دارد)
         /// </summary>
         [DataMember]
-        public short DoorType { get; set; }
+        public DoorUsageEnumeration DoorType { get; set; }
 
         /// <summary>
         /// همه رله‌های فعال درب

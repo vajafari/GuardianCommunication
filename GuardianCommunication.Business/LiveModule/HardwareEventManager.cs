@@ -399,96 +399,41 @@ namespace GuardianCommunication.Business.LiveModule
                     return;
                 }
                 var attendanceComponent = new AttendanceComponent(_repositoryFactory);
-                var deviceComponent = new DeviceComponent(_repositoryFactory);
-                var deviceCache = deviceComponent.GetDeviceCache(entity.DeviceId.Value);
-
-                // تردد های سلف
-                // تردد های افلاین دستگاه های پارکینگ
-                // تردد هایی که به این نقطه می رسند یعنی در مود آفلاین دریافت شده اند
-                // چون تردد های آنلاین از مسیر دیگری در سیستم ثبت می شوند
-                if (deviceCache != null
-                         && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Parking)
-                         && deviceCache.ModuleId.HasFlag(ModuleEnumeration.Parking)
-                         && deviceCache.DeviceSettings != null
-                         && deviceCache.DeviceSettings.IsServerMatch
-                         && entity.RfCardNumber.IsNotNullOrEmpty())
+                if (AppConfigs.LogLevelGeneral1.HasFlag(GeneralLogLevel1Enumeration.HardwarePublisherAttendanceProcess))
                 {
-                    if (AppConfigs.LogLevelGeneral1.HasFlag(GeneralLogLevel1Enumeration.HardwarePublisherAttendanceProcess))
-                    {
-                        LoggingSystem.LogInfo("EventPublisher.ProcessAttendance is online access control attendance", entity);
-                    }
+                    LoggingSystem.LogInfo("EventPublisher.ProcessAttendance is in normal attendance", entity);
+                }
+                entity.IsSentToGuardian = false;
+                var resultOfSave = attendanceComponent.SaveAttendance(new List<DtoAttendance> { entity }, true, true);
+                if (AppConfigs.LogLevelGeneral1.HasFlag(GeneralLogLevel1Enumeration.HardwarePublisherAttendanceProcess))
+                {
+                    LoggingSystem.LogInfo("EventPublisher.ProcessAttendance attendance save result", entity);
+                }
+                if (resultOfSave.Successful.IsCollectionNotNullOrEmpty())
+                {
+                    var newEntity = resultOfSave.Successful.First();
                     try
                     {
-                        
-                        if (attendanceComponent.IsAttendanceDuplicate(entity))
+                        var resultOfSubmit = attendanceComponent.SubmitIoEventToGuardian(newEntity);
+                        if (resultOfSubmit.IsAttendanceSavedAtGuardian())
                         {
-                            return;
-                        }
-                        var resultLiveCheck = attendanceComponent.SubmitIoEventToGuardian(entity);
-                        if (resultLiveCheck.IsAttendanceSavedAtGuardian())
-                        {
-                            entity.IsSentToGuardian = true;
-                            var resultOfSave = attendanceComponent.SaveAttendance
-                                (new List<DtoAttendance> { entity }, false, true);
-                            if (resultOfSave.Successful.IsCollectionNotNullOrEmpty())
-                            {
-                                try
-                                {
-                                    attendanceComponent.HookIoEvent(resultOfSave.Successful.First());
-                                }
-                                catch (Exception exp)
-                                {
-                                    LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on HookIoEvent to hook system thread");
-                                }
-                            }
-
+                            attendanceComponent.MarkAttendanceAsSentToGuardian(new List<DtoAttendance> { entity });
                         }
                     }
                     catch (Exception exp)
                     {
-                        LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on SendSelfEvent To karnama thread", ObjectHelper.SerializeAsJson(entity));
+                        LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on SendIoEvent To karnama thread", ObjectHelper.SerializeAsJson(newEntity));
+                    }
+
+                    try
+                    {
+                        attendanceComponent.HookIoEvent(newEntity);
+                    }
+                    catch (Exception exp)
+                    {
+                        LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on HookIoEvent to hook system thread");
                     }
                 }
-                // سایر سایر تردد ها
-                else
-                {
-                    if (AppConfigs.LogLevelGeneral1.HasFlag(GeneralLogLevel1Enumeration.HardwarePublisherAttendanceProcess))
-                    {
-                        LoggingSystem.LogInfo("EventPublisher.ProcessAttendance is in normal attendance", entity);
-                    }
-                    entity.IsSentToGuardian = false;
-                    var resultOfSave = attendanceComponent.SaveAttendance(new List<DtoAttendance> { entity }, true, true);
-                    if (AppConfigs.LogLevelGeneral1.HasFlag(GeneralLogLevel1Enumeration.HardwarePublisherAttendanceProcess))
-                    {
-                        LoggingSystem.LogInfo("EventPublisher.ProcessAttendance attendance save result", entity);
-                    }
-                    if (resultOfSave.Successful.IsCollectionNotNullOrEmpty())
-                    {
-                        var newEntity = resultOfSave.Successful.First();
-                        try
-                        {
-                            var resultOfSubmit = attendanceComponent.SubmitIoEventToGuardian(newEntity);
-                            if (resultOfSubmit.IsAttendanceSavedAtGuardian())
-                            {
-                                attendanceComponent.MarkAttendanceAsSentToGuardian(new List<DtoAttendance> { entity });
-                            }
-                        }
-                        catch (Exception exp)
-                        {
-                            LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on SendIoEvent To karnama thread", ObjectHelper.SerializeAsJson(newEntity));
-                        }
-
-                        try
-                        {
-                            attendanceComponent.HookIoEvent(newEntity);
-                        }
-                        catch (Exception exp)
-                        {
-                            LoggingSystem.LogError(exp, "EventPublisher.ProcessAttendance Error on HookIoEvent to hook system thread");
-                        }
-                    }
-                }
-
             }
             catch (Exception exp)
             {

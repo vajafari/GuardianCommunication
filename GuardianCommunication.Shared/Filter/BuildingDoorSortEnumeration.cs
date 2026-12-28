@@ -1,6 +1,6 @@
 namespace GuardianCommunication.Shared.Filter
 {
-    public enum DeviceDoorSortEnumeration
+    public enum BuildingDoorSortEnumeration
     {
         Id,
         DoorNumber,

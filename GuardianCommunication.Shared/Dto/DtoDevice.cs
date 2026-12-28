@@ -23,8 +23,10 @@ namespace GuardianCommunication.Shared.Dto
         /// زمان انتظار اتصال به دستگاه به میلی ثانیه، مثل فرم دستگاه گاردین
         /// </summary>
         public int ConnectTimeout { get; set; }
-        public ModuleEnumeration ModuleId { get; set; }
-        public DeviceIoTypeEnumeration IoType { get; set; }
+        /// <summary>
+        /// دربی که این دستگاه ریدر آن است؛ برد و دستگاهی که ریدر هیچ دربی نیست درب ندارد
+        /// </summary>
+        public Guid? DoorId { get; set; }
         public int DeviceTypeNumber { get; set; }
         public ProducerEnumeration ProducerNumber { get; set; }
         public SdkVersionEnumeration SdkVersion { get; set; }

@@ -66,42 +66,6 @@ namespace GuardianCommunication.Hardware.Zk
 
         }
 
-        private const string Command_ControlUnLock = "AC_UNLOCK";
-        public static DtoDeviceCommand GetUnlockDoorCommand
-            (DtoDevice deviceInfo,
-             int maxRetry,
-             int? deadline,
-             DateTime? visibilityTime,
-             CommandPriorityEnumeration? priority,
-             Guid? commandIdentifier = null
-            )
-        {
-            return new DtoDeviceCommand
-            {
-                CommandContent = Command_ControlUnLock,
-                CommitTime = DateTime.Now.ToUniversalTime(),
-                DeviceId = deviceInfo.Id,
-                DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
-                RetryCount = 0,
-                UserIdOnDevice = null,
-                CommandType = DeviceCommandTypeEnumeration.Unlock,
-                Priority = priority ?? CommandPriorityEnumeration.VeryHigh,
-                MaxRetry = maxRetry,
-                ResponseTime = null,
-                ResponseValue = null,
-                SendTime = null,
-                DeviceNumber = deviceInfo.DeviceNumber,
-                Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
-                DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
-                ProducerNumber = deviceInfo.ProducerNumber,
-                SdkVersion = deviceInfo.SdkVersion,
-                VisiblilityTime = visibilityTime?.ToUniversalTime(),
-                CommandIdentifier = commandIdentifier
-            };
-
-        }
-
-
         public static List<DtoDeviceCommand> GetEnrollUserCommands(
             DtoDevice deviceInfo,
             DtoUserDeviceRelatedData userInfo,

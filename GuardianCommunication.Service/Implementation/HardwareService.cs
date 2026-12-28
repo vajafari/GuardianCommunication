@@ -392,43 +392,6 @@ namespace GuardianCommunication.Service
         #endregion
 
 
-        #region Suprema SDK 1
-
-
-        public void CommunicationOpenSupremaSdk1DoorPermanent(OpenDoorModel param)
-        {
-            var component = new CommunicationComponent(GetRepositoryFactory());
-            component.OpenSupremaSdk1DoorPermanent(param.DeviceId, param.DoorId);
-        }
-
-        public void CommunicationCloseSupremaSdk1DoorPermanent(OpenDoorModel param)
-        {
-            var component = new CommunicationComponent(GetRepositoryFactory());
-            component.CloseSupremaSdk1DoorPermanent(param.DeviceId, param.DoorId);
-        }
-
-
-        #endregion
-
-
-        #region Suprema SDK 2
-
-        public void CommunicationOpenSupremaSdk2DoorPermanent(OpenDoorModel param)
-        {
-            var component = new CommunicationComponent(GetRepositoryFactory());
-            component.OpenSupremaSdk2DoorPermanent(param.DeviceId, param.DoorId);
-        }
-
-        public void CommunicationCloseSupremaSdk2DoorPermanent(OpenDoorModel param)
-        {
-            var component = new CommunicationComponent(GetRepositoryFactory());
-            component.CloseSupremaSdk2DoorPermanent(param.DeviceId, param.DoorId);
-        }
-
-
-        #endregion
-
-
 
         #endregion
 
@@ -445,7 +408,7 @@ namespace GuardianCommunication.Service
         public bool ResetDeviceDoorCache()
         {
             var component = new DeviceComponent(GetRepositoryFactory());
-            component.ResetDeviceDoorCache();
+            component.ResetBuildingDoorCache();
             return true;
         }
 

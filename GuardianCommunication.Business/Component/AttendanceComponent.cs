@@ -42,10 +42,14 @@ namespace GuardianCommunication.Business.Component
                         && resultServerMatch.Attendance != null
                         && resultServerMatch.Attendance.UserIdOnDevice > 0)
                     {
-
+                        var doorInCache = serverMatchData.DoorId.HasValue
+                            ? deviceComponent.GetBuildingDoorCache(serverMatchData.DoorId.Value)
+                            : null;
                         var entity = new DtoAttendance
                         {
                             DeviceId = resultServerMatch.Attendance.DeviceId,
+                            ReaderDeviceId = doorInCache?.ReaderDeviceId,
+                            LocationId = doorInCache?.ReaderLocationId ?? deviceCache.LocationId,
                             CameraId = null,
                             IoType = resultServerMatch.Attendance.IoType,
                             VerificationStyle = resultServerMatch.Attendance.VerificationStyle,
@@ -53,7 +57,7 @@ namespace GuardianCommunication.Business.Component
                             AttendanceDateTime = DateTime.SpecifyKind(
                                 resultServerMatch.Attendance.AttendanceDateTime.FromNumericDateTime(), DateTimeKind.Utc),
                             DoorId = serverMatchData.DoorId,
-                            ModuleId = resultServerMatch.Attendance.ModuleId,
+                            DoorUsage = resultServerMatch.Attendance.DoorUsage,
                             UserIdOnDevice = resultServerMatch.Attendance.UserIdOnDevice,
                             AttendanceSource = resultServerMatch.Attendance.AttendanceSource,
                             DeviceAttendanceIoRetrieveType = null,
@@ -143,46 +147,20 @@ namespace GuardianCommunication.Business.Component
                         }
                         if (applyDeviceRelatedProperties && deviceCache != null)
                         {
-                            if (deviceCache.ProducerNumber == ProducerEnumeration.Guardian && attendance.DoorId.HasValue)
-                            {
-                                var doorInCache = deviceComponent.GetDeviceDoorCache(attendance.DoorId.Value);
-                                if (doorInCache?.ReaderDeviceId != null)
-                                {
-                                    attendance.ModuleId = doorInCache.ReaderModuleId;
-                                    attendance.IoType = doorInCache.ReaderIoType;
-                                    attendance.ReaderDeviceId = doorInCache.ReaderDeviceId;
-                                    attendance.LocationId = doorInCache.ReaderLocationId;
-                                    attendance.CameraId = null;
-                                }
-                                else if (doorInCache?.ReaderCameraId != null)
-                                {
-                                    attendance.ModuleId = doorInCache.ReaderModuleId;
-                                    attendance.IoType = doorInCache.ReaderIoType;
-                                    attendance.CameraId = doorInCache.ReaderCameraId;
-                                    attendance.LocationId = doorInCache.ReaderLocationId;
-                                    attendance.ReaderDeviceId = null;
-                                }
-                                else
-                                {
-                                    attendance.ModuleId = deviceCache.ModuleId;
-                                    attendance.IoType = deviceCache.IoType;
-                                    attendance.LocationId = deviceCache.LocationId;
-                                    attendance.ReaderDeviceId = null;
-                                    attendance.CameraId = null;
-                                }
-                            }
-                            else
-                            {
-                                attendance.ModuleId = deviceCache.ModuleId;
-                                attendance.IoType = deviceCache.IoType;
-                                attendance.LocationId = deviceCache.LocationId;
-                                attendance.ReaderDeviceId = null;
-                                attendance.CameraId = null;
-                            }
+                            // برد شناسه درب را با تردد می فرستد؛ تردد خود دستگاه ریدر، تردد دربی است که این دستگاه ریدر آن است.
+                            // جهت، کاربری و ناحیه تردد از درب می آیند، مثل گاردین. تردد دستگاه بدون درب، جهت ندارد
+                            var doorId = attendance.DoorId ?? deviceCache.DoorId;
+                            var doorInCache = doorId.HasValue ? deviceComponent.GetBuildingDoorCache(doorId.Value) : null;
+                            attendance.DoorId = doorInCache?.Id;
+                            attendance.DoorUsage = doorInCache?.DoorUsage ?? DoorUsageEnumeration.Normal;
+                            attendance.IoType = doorInCache?.IoType ?? DeviceIoTypeEnumeration.None;
+                            attendance.ReaderDeviceId = doorInCache?.ReaderDeviceId;
+                            attendance.LocationId = doorInCache?.ReaderLocationId ?? deviceCache.LocationId;
+                            attendance.CameraId = null;
                         }
                     }
                     var attendanceRegisterIntervalSettings =
-                        systemConfigComponent.GetAttendanceRegisterIntervalSetting(attendance.ModuleId);
+                        systemConfigComponent.GetAttendanceRegisterIntervalSetting(attendance.DoorUsage);
 
                     var hookSystemIds = new List<Guid>();
                     if (deviceCache?.DeviceSettings != null
@@ -256,40 +234,6 @@ namespace GuardianCommunication.Business.Component
         {
             return RepositoryFactory.GetAttendanceRepository().Search(searchInfo);
         }
-
-
-        #region Internal methods
-
-
-        internal bool IsAttendanceDuplicate(DtoAttendance attendance)
-        {
-            var systemConfigComponent = new SystemConfigComponent(RepositoryFactory);
-            var attendanceRegisterIntervalSettings =
-                systemConfigComponent.GetAttendanceRegisterIntervalSetting(attendance.ModuleId);
-            if (attendanceRegisterIntervalSettings.Count > 0)
-            {
-                if (CheckExistence(attendance.UserIdOnDevice, attendance.AttendanceDateTime, attendanceRegisterIntervalSettings))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-
-        #endregion
-
-
-        #region Private methods
-
-
-        private bool CheckExistence(long userIdOnDevice, DateTime attendanceDate, List<DtoAttendanceRegisterIntervalSetting> registerIntervalSettings)
-        {
-            return RepositoryFactory.GetAttendanceRepository().CheckExistence(userIdOnDevice, attendanceDate, registerIntervalSettings);
-        }
-
-        #endregion
 
         #endregion
 

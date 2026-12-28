@@ -36,8 +36,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
         [DataMember]
         public List<UserIrisModel> IrisDataList { get; set; } = [];
         [DataMember]
-        public string ElevatorInfoInJsonFormat { get; set; }
-        [DataMember]
         public DateTime StartDateTime { get; set; }
         [DataMember]
         public DateTime? EndDateTime { get; set; }

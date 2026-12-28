@@ -129,7 +129,7 @@ namespace GuardianCommunication.Business.Component
 
         #region Internal Methods
 
-        internal List<DtoAttendanceRegisterIntervalSetting> GetAttendanceRegisterIntervalSetting(ModuleEnumeration moduleType)
+        internal List<DtoAttendanceRegisterIntervalSetting> GetAttendanceRegisterIntervalSetting(DoorUsageEnumeration doorUsage)
         {
             var result = new List<DtoAttendanceRegisterIntervalSetting>();
             var configCache = GetSystemConfigCache();
@@ -141,7 +141,7 @@ namespace GuardianCommunication.Business.Component
                     Interval = configCache.AttendanceRegisterInterval,
                 });
             }
-            if (moduleType.HasFlag(ModuleEnumeration.Parking) && configCache.AttendanceRegisterIntervalForParking > 0)
+            if (doorUsage == DoorUsageEnumeration.Parking && configCache.AttendanceRegisterIntervalForParking > 0)
             {
                 result.Add(new DtoAttendanceRegisterIntervalSetting
                 {

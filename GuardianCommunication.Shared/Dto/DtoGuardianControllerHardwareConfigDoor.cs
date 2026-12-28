@@ -22,9 +22,9 @@ namespace GuardianCommunication.Shared.Dto
         public string Title { get; set; }
 
         /// <summary>
-        /// نوع درب (منطق برد برای هر نوع فرق دارد)
+        /// کاربری درب (منطق برد برای هر کاربری فرق دارد)
         /// </summary>
-        public short DoorType { get; set; }
+        public DoorUsageEnumeration DoorType { get; set; }
 
         /// <summary>
         /// همه رله‌های فعال درب

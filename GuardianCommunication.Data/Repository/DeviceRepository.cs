@@ -37,6 +37,7 @@ namespace GuardianCommunication.Data.Repository
         {2} -- With
         SELECT
               d.*
+            , bd.[Id]                 AS DoorId
             , loc.[LocationNumber]    AS LocationNumber
             , dt.[DeviceTypeNumber]   AS DeviceTypeNumber
             , dt.[ProducerNumber]     AS ProducerNumber
@@ -52,6 +53,7 @@ namespace GuardianCommunication.Data.Repository
         FROM [core].[Device] AS d
             LEFT JOIN [core].[Location] AS loc ON loc.[Id] = d.[LocationId]
             LEFT JOIN [core].[DeviceType] AS dt ON dt.[Id] = d.[DeviceTypeId]
+            LEFT JOIN [core].[BuildingDoor] AS bd ON bd.[ReaderDeviceId] = d.[Id]
             {3} -- Joins
         WHERE  1 = 1
                 {0}    -- Search
@@ -65,6 +67,7 @@ namespace GuardianCommunication.Data.Repository
         (
             SELECT    ROW_NUMBER() OVER ({1}) AS RowNumber
                   , d.*
+                  , bd.[Id]                 AS DoorId
                   , loc.[LocationNumber]    AS LocationNumber
                   , dt.[DeviceTypeNumber]   AS DeviceTypeNumber
                   , dt.[ProducerNumber]     AS ProducerNumber
@@ -80,6 +83,7 @@ namespace GuardianCommunication.Data.Repository
             FROM [core].[Device] AS d
                 LEFT JOIN [core].[Location] AS loc ON loc.[Id] = d.[LocationId]
                 LEFT JOIN [core].[DeviceType] AS dt ON dt.[Id] = d.[DeviceTypeId]
+                LEFT JOIN [core].[BuildingDoor] AS bd ON bd.[ReaderDeviceId] = d.[Id]
                 {4} -- Joins
             WHERE  1 = 1
                     {0}    -- Search
@@ -116,10 +120,6 @@ namespace GuardianCommunication.Data.Repository
                 if (filter.DeviceTypeIds.IsCollectionNotNullOrEmpty())
                 {
                     DatabaseHelper.ApplyInClause(filter.DeviceTypeIds, result, "d.[DeviceTypeId]", "DeviceTypeIds", "UNIQUEIDENTIFIER", false);
-                }
-                if (filter.IoTypeValues.IsCollectionNotNullOrEmpty())
-                {
-                    DatabaseHelper.ApplyInClause(filter.IoTypeValues, result, "d.[IoType]", "IoTypeValues", "SMALLINT", true);
                 }
                 if (filter.ProducerValues.IsCollectionNotNullOrEmpty())
                 {

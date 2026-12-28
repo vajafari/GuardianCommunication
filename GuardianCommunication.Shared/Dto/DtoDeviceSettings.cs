@@ -10,11 +10,6 @@ namespace GuardianCommunication.Shared.Dto
     public class DtoDeviceSettings
     {
         /// <summary>
-        /// آیا Server Matching در دستگاه فعال است
-        /// </summary>
-        public bool IsServerMatch { get; set; } = false;
-
-        /// <summary>
         /// عدم ذخیره سازی تردد‌های مجاز
         /// </summary>
         public bool DontSaveAttendance { get; set; } = false;

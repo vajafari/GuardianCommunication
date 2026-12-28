@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Threading;
 using GuardianCommunication.Data.Logger;
 using GuardianCommunication.Hardware.Shared.Helpers;
 using GuardianCommunication.Hardware.Suprema.SupremaConcepts.V2;
@@ -1443,129 +1442,6 @@ namespace GuardianCommunication.Hardware.Suprema
 
 
         #endregion
-
-        //#region Access Control
-
-
-        public void OpenDoorPermanent(DtoDeviceDoorFullInfo doorInfo)
-        {
-            if (doorInfo.DeviceSpecificDoorSetting?.Suprema2DoorSetting == null)
-            {
-                throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorSettingIsNotValid);
-            }
-            var doorIdObj = Marshal.AllocHGlobal(4 * /*(Count)*/1);
-            var currentDoorIdObj = doorIdObj;
-            try
-            {
-                var doorIds = new List<int> { doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.DeviceDoorId };
-                foreach (uint item in doorIds)
-                {
-                    Marshal.WriteInt32(currentDoorIdObj, (int)item);
-                    currentDoorIdObj = (IntPtr)((long)currentDoorIdObj + 4);
-                }
-                var resultOfNativeMethodCall = ApiV2.BS2_UnlockDoor(SdkContext, _deviceId
-                    , doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.UnlockFlag, doorIdObj, 1);
-                if (AppConfigs.LogLevelSuprema2.HasFlag(LogLevelSuprema2Enumeration.OpenDoor))
-                {
-                    LoggingSystem.LogInfo("Suprema 2 OpenDoorPermanent", new
-                    {
-                        DeviceInfo,
-                        Result = resultOfNativeMethodCall
-                    });
-                }
-                RaiseErrorIfRequired(resultOfNativeMethodCall);
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(doorIdObj);
-            }
-        }
-
-        public void CloseDoorPermanent(DtoDeviceDoorFullInfo doorInfo)
-        {
-            if (doorInfo.DeviceSpecificDoorSetting?.Suprema2DoorSetting == null)
-            {
-                throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorSettingIsNotValid);
-            }
-            var doorIdObj = Marshal.AllocHGlobal(4 * /*(Count)*/1);
-            var currentDoorIdObj = doorIdObj;
-            try
-            {
-                var doorIds = new List<int> { doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.DeviceDoorId };
-                foreach (uint item in doorIds)
-                {
-                    Marshal.WriteInt32(currentDoorIdObj, (int)item);
-                    currentDoorIdObj = (IntPtr)((long)currentDoorIdObj + 4);
-                }
-                var resultOfNativeMethodCall = ApiV2.BS2_LockDoor(SdkContext, _deviceId
-                    , doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.LockFlag, doorIdObj, 1);
-                if (AppConfigs.LogLevelSuprema2.HasFlag(LogLevelSuprema2Enumeration.OpenDoor))
-                {
-                    LoggingSystem.LogInfo("Suprema 2 OpenDoorPermanent", new
-                    {
-                        DeviceInfo,
-                        Result = resultOfNativeMethodCall
-                    });
-                }
-                RaiseErrorIfRequired(resultOfNativeMethodCall);
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(doorIdObj);
-            }
-        }
-
-        public void OpenDoor(DtoDeviceDoorFullInfo doorInfo)
-        {
-            if (doorInfo.DeviceSpecificDoorSetting?.Suprema2DoorSetting == null)
-            {
-                throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorSettingIsNotValid);
-            }
-            OpenDoorPermanent(doorInfo);
-            Thread.Sleep(doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.AutoLockTimeout * 1000);
-            ReleaseDoor(doorInfo);
-        }
-
-        public void OpenDoorWithDelay(DtoDeviceDoorFullInfo doorInfo, int delayInSecond)
-        {
-            OpenDoorPermanent(doorInfo);
-            Thread.Sleep(delayInSecond * 1000);
-            ReleaseDoor(doorInfo);
-        }
-
-        private void ReleaseDoor(DtoDeviceDoorFullInfo doorInfo)
-        {
-            if (doorInfo.DeviceSpecificDoorSetting?.Suprema2DoorSetting == null)
-            {
-                throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorSettingIsNotValid);
-            }
-            var doorIdObj = Marshal.AllocHGlobal(4 * /*(Count)*/1);
-            var currentDoorIdObj = doorIdObj;
-            try
-            {
-                var doorIds = new List<int> { doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.DeviceDoorId };
-                foreach (uint item in doorIds)
-                {
-                    Marshal.WriteInt32(currentDoorIdObj, (int)item);
-                    currentDoorIdObj = (IntPtr)((long)currentDoorIdObj + 4);
-                }
-                var resultOfNativeMethodCall = ApiV2.BS2_ReleaseDoor(SdkContext, _deviceId
-                    , doorInfo.DeviceSpecificDoorSetting.Suprema2DoorSetting.LockFlag, doorIdObj, 1);
-                if (AppConfigs.LogLevelSuprema2.HasFlag(LogLevelSuprema2Enumeration.OpenDoor))
-                {
-                    LoggingSystem.LogInfo("Suprema 2 OpenDoorPermanent", new
-                    {
-                        DeviceInfo,
-                        Result = resultOfNativeMethodCall
-                    });
-                }
-                RaiseErrorIfRequired(resultOfNativeMethodCall);
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(doorIdObj);
-            }
-        }
 
 
         #endregion

@@ -20,12 +20,21 @@ namespace GuardianCommunication.Shared.Dto
         public int? StatusCode { get; set; }
         public bool IsSentToGuardian { get; set; }
         public int SentToGuardianRetryCount { get; set; }
-        public ModuleEnumeration ModuleId { get; set; }
+
+        /// <summary>
+        /// کاربری درب تردد؛ تردد بدون درب، ورود و خروج اشخاص است
+        /// </summary>
+        public DoorUsageEnumeration DoorUsage { get; set; } = DoorUsageEnumeration.Normal;
+
+        /// <summary>
+        /// جهت درب تردد؛ تردد بدون درب جهت ندارد
+        /// </summary>
         public DeviceIoTypeEnumeration IoType { get; set; }
+
         public AttendanceSourceEnumeration AttendanceSource { get; set; }
         public DeviceAttendanceIoRetrieveTypeEnumeration? DeviceAttendanceIoRetrieveType { get; set; }
 
-        public int ApplicationIdNumber => (int)ModuleId;
+        public short DoorUsageNumber => (short)DoorUsage;
         public short IoTypeNumber => (short)IoType;
         public int? DeviceAttendanceIoRetrieveTypeNumber => (int?)DeviceAttendanceIoRetrieveType;
         public int AttendanceSourceNumber => (int)AttendanceSource;

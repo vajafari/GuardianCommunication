@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using GuardianCommunication.Shared.Definition;
 using GuardianCommunication.Shared.HardwareDefinition;
 
 namespace GuardianCommunication.Hardware.GuardianController.Model
@@ -21,9 +22,9 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public string title { get; set; }
 
         /// <summary>
-        /// 1 عادی، 2 آسانسور، 3 پارکینگ
+        /// کاربری درب: 1 ورود و خروج اشخاص، 2 آسانسور، 3 پارکینگ
         /// </summary>
-        public short door_type { get; set; }
+        public DoorUsageEnumeration door_type { get; set; }
 
         /// <summary>
         /// مدت باز ماندن قفل پس از تردد مجاز (ثانیه)
@@ -36,10 +37,13 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public int? door_held_timeout { get; set; }
 
         /// <summary>
-        /// جهت کارتخوان درب
+        /// جهت تردد درب (1 ورود، 2 خروج، 3 ورود و خروج)؛ درب یک ریدر دارد و جهت آن همین است
         /// </summary>
         public DeviceIoTypeEnumeration reader_io_type { get; set; }
 
+        /// <summary>
+        /// برد برای هر تردد این درب از سرور اجازه می گیرد؛ فقط برای درب پارکینگ که ریدر دارد
+        /// </summary>
         public bool match_on_server_enabled { get; set; }
 
         /// <summary>

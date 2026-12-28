@@ -186,7 +186,7 @@ namespace GuardianCommunication.Hardware.Timy
                     {
                         var timeOriginal = DateTime.Parse(time, new CultureInfo("en-US"));
                         var deviceTimeService = new DeviceTimeService();
-                        var dateTimeToSetFinal = deviceTimeService.DeviceTimeToUtc(timeOriginal.ToUniversalTime(), DeviceInfo.IanaTimeZoneId);
+                        var dateTimeToSetFinal = deviceTimeService.DeviceTimeToUtc(timeOriginal, DeviceInfo.IanaTimeZoneId);
                         var attendance = new DtoAttendance
                         {
                             UserIdOnDevice = userId,
@@ -275,7 +275,7 @@ namespace GuardianCommunication.Hardware.Timy
 
                     var timeOriginal = DateTime.Parse(time, new CultureInfo("en-US"));
                     var deviceTimeService = new DeviceTimeService();
-                    var dateTimeToSetFinal = deviceTimeService.DeviceTimeToUtc(timeOriginal.ToUniversalTime(), DeviceInfo.IanaTimeZoneId);
+                    var dateTimeToSetFinal = deviceTimeService.DeviceTimeToUtc(timeOriginal, DeviceInfo.IanaTimeZoneId);
 
                     var attendance = new DtoAttendance
                     {

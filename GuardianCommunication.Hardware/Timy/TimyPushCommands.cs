@@ -3,7 +3,6 @@ using GuardianCommunication.Shared.Definition;
 using GuardianCommunication.Shared.Dto;
 using GuardianCommunication.Shared.ExtensionsAndUtilities;
 using GuardianCommunication.Shared.HardwareDefinition;
-using GuardianCommunication.Shared.SharedSettings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,40 +57,6 @@ namespace GuardianCommunication.Hardware.Timy
                 CommandIdentifier = commandIdentifier
             };
 
-        }
-
-        public static DtoDeviceCommand GetUnlockDoorCommand
-        (DtoDevice deviceInfo,
-            int doorNumber,
-            int maxRetry,
-            int? deadline,
-            DateTime? visibilityTime,
-            CommandPriorityEnumeration? priority,
-            Guid? commandIdentifier = null
-        )
-        {
-            return new DtoDeviceCommand
-            {
-                CommandContent = ObjectHelper.SerializeAsJson(new { cmd = "opendoor", doornum = doorNumber }),  // "{\"cmd\":\"opendoor\",\"doornum\":1}",
-                CommitTime = DateTime.Now,
-                DeviceId = deviceInfo.Id,
-                DeviceSerialNumber = deviceInfo.SerialNumber.ToNotNullString(),
-                RetryCount = 0,
-                UserIdOnDevice = null,
-                CommandType = DeviceCommandTypeEnumeration.Unlock,
-                Priority = priority ?? CommandPriorityEnumeration.VeryHigh,
-                MaxRetry = maxRetry,
-                ResponseTime = null,
-                ResponseValue = null,
-                SendTime = null,
-                DeviceNumber = deviceInfo.DeviceNumber,
-                Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
-                DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
-                ProducerNumber = deviceInfo.ProducerNumber,
-                SdkVersion = deviceInfo.SdkVersion,
-                VisiblilityTime = visibilityTime?.ToUniversalTime(),
-                CommandIdentifier = commandIdentifier
-            };
         }
 
         public static List<DtoDeviceCommand> GetEnrollUserCommands(
@@ -344,45 +309,6 @@ namespace GuardianCommunication.Hardware.Timy
                     });
                 }
             }
-            if (deviceInfo.ModuleId.HasFlag(ModuleEnumeration.Elevator)
-              && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Elevator)
-              && userInfoProcessed.ElevatorInfoInJsonFormat.IsNotNullOrEmpty())
-            {
-
-                var elevatorFloorNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoProcessed.ElevatorInfoInJsonFormat);
-                if (elevatorFloorNumbers.IsCollectionNotNullOrEmpty())
-                {
-                    //{ "userid":123456,"username":"ABC","verifymode":"face","inout":0,"datatime":"2022/08/16 16:53","floor":2,"event":0,"userprofile":"1,3,5,7,9"}\ncrc16: 0x0f2c
-                    result.Add(new DtoDeviceCommand
-                    {
-                        CommandContent = ObjectHelper.SerializeAsJson(new
-                        {
-                            cmd = "setuserprofile",
-                            enrollid = userInfoProcessed.UserIdOnDevice,
-                            profile = elevatorFloorNumbers.JoinWithComma(),
-                        }),
-                        CommitTime = DateTime.Now,
-                        DeviceId = deviceInfo.Id,
-                        DeviceSerialNumber = deviceInfo.SerialNumber,
-                        RetryCount = 0,
-                        UserIdOnDevice = userInfoProcessed.UserIdOnDevice,
-                        CommandType = DeviceCommandTypeEnumeration.SetPalm,
-                        Priority = priority ?? CommandPriorityEnumeration.Medium,
-                        MaxRetry = maxRetry,
-                        ResponseValue = null,
-                        SendTime = null,
-                        ResponseTime = null,
-                        DeviceNumber = deviceInfo.DeviceNumber,
-                        Deadline = deadline.HasValue ? DateTime.Now.ToUniversalTime().AddMinutes(deadline.Value) : (DateTime?)null,
-                        DeviceContent = ObjectHelper.SerializeAsJson(deviceInfo),
-                        ProducerNumber = deviceInfo.ProducerNumber,
-                        SdkVersion = deviceInfo.SdkVersion,
-                        VisiblilityTime = visibilityTime?.ToUniversalTime(),
-                        CommandIdentifier = commandIdentifier
-                    });
-                }
-            }
-
             result.Add(new DtoDeviceCommand
             {
                 CommandContent = ObjectHelper.SerializeAsJson(new

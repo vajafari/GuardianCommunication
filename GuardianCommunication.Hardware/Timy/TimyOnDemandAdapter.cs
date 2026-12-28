@@ -1368,24 +1368,6 @@ namespace GuardianCommunication.Hardware.Timy
                 {
                     ThrowLastError();
                 }
-
-                if (DeviceInfo.ModuleId.HasFlag(ModuleEnumeration.Elevator)
-                    && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Elevator)
-                    && userInfoForDevice.ElevatorInfoInJsonFormat.IsNotNullOrEmpty())
-                {
-                    var elevatorFloorNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoForDevice.ElevatorInfoInJsonFormat);
-                    if (elevatorFloorNumbers.IsCollectionNotNullOrEmpty())
-                    {
-                        var elevatorFloorObject = new VariantWrapper(elevatorFloorNumbers.JoinWithComma());
-                        result = _communicationOcx.SetUserProfileLongID(DeviceInfo.DeviceNumber, userIdObj, elevatorFloorObject);
-                        if (!result)
-                        {
-                            ThrowLastError();
-                        }
-                    }
-                }
-
-
             }
             finally
             {
@@ -1483,27 +1465,6 @@ namespace GuardianCommunication.Hardware.Timy
                         ThrowLastError();
                     }
                 }
-
-                if (DeviceInfo.ModuleId.HasFlag(ModuleEnumeration.Elevator)
-                    && ApplicationEmbeddedInfo.Modules.HasFlag(ModuleEnumeration.Elevator)
-                    && userInfoForDevice.ElevatorInfoInJsonFormat.IsNotNullOrEmpty())
-                {
-                    var elevatorFloorNumbers = ObjectHelper.DeserializeAsJson<int[]>(userInfoForDevice.ElevatorInfoInJsonFormat);
-                    if (elevatorFloorNumbers.IsCollectionNotNullOrEmpty())
-                    {
-                        var elevatorFloorObject = new VariantWrapper(elevatorFloorNumbers.JoinWithComma());
-                        result = _communicationOcx.SetUserProfile(0
-                            , DeviceInfo.DeviceNumber
-                            , (int)userInfoForDevice.UserIdOnDevice
-                            , EMachineNumber
-                            , elevatorFloorObject);
-                        if (!result)
-                        {
-                            ThrowLastError();
-                        }
-                    }
-                }
-
             }
             finally
             {
@@ -1863,25 +1824,6 @@ namespace GuardianCommunication.Hardware.Timy
                 userInfo.Privilege,
                 ref nameObject
             ); 
-            if (!result)
-            {
-                ThrowLastError();
-            }
-        }
-
-
-        #endregion
-
-        #region AccessControl
-
-
-        public void OpenDoor(int timeoutInSecond)
-        {
-            if (AppConfigs.LogLevelTimy.HasFlag(LogLevelTimyEnumeration.OpenDoor))
-            {
-                LoggingSystem.LogInfo("Timy OnDemand OpenDoor is calling", new { DeviceInfo, Timeout = timeoutInSecond });
-            }
-            var result = !_communicationOcx.SetDoorStatus(DeviceInfo.DeviceNumber, (int)TimyDoorStatus.SOFTWAREOPEN);
             if (!result)
             {
                 ThrowLastError();

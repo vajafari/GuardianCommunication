@@ -35,8 +35,6 @@ namespace GuardianCommunication.Shared.Dto
 
         public List<DtoUserIris> IrisDataList { get; set; }
 
-        public string ElevatorInfoInJsonFormat { get; set; }
-
         public DateTime StartDateTime { get; set; }
 
         public DateTime? EndDateTime { get; set; }

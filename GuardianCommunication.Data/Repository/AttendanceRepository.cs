@@ -23,9 +23,6 @@ namespace GuardianCommunication.Data.Repository
 
         void IncreaseSentToGuardianRetryCount(List<DtoAttendance> entities);
 
-        bool CheckExistence(long userIdOnDevice, DateTime attendanceDate
-            , List<DtoAttendanceRegisterIntervalSetting> registerIntervalSettings);
-
         List<DtoAttendance> Search(PagingData<AttendanceFilter, AttendanceSortEnumeration> searchInfo);
 
         List<DtoUnhookedAttendances> GetUnhookedAttendances(int count);
@@ -75,13 +72,6 @@ namespace GuardianCommunication.Data.Repository
 				         ) tmp                        
 				 {2}    -- Paging";
 
-        private static readonly string CheckExistenceCommand =
-            $@"	SELECT  COUNT(att.[Id])   
-				FROM [com].[Attendance] att
-				WHERE  att.[UserIdOnDevice] = @PersonNumberOnDevice
-                       AND att.[AttendanceSource] != {(int)AttendanceSourceEnumeration.Manual}
-					   AND ({{0}})";
-
         private const string SelectUnhookedAttendancesCommand =
             @"	SELECT  TOP ({0})       
 					  att.*
@@ -125,7 +115,7 @@ namespace GuardianCommunication.Data.Repository
                    , [StatusCode]
                    , [IsSentToGuardian]
                    , [SentToGuardianRetryCount]
-                   , [ModuleId]
+                   , [DoorUsage]
                    , [IoType]
                    , [AttendanceSource]
                    , [DeviceAttendanceIoRetrieveType]
@@ -148,7 +138,7 @@ namespace GuardianCommunication.Data.Repository
                    , @StatusCode
                    , @IsSentToGuardian
                    , @SentToGuardianRetryCount
-                   , @ModuleId
+                   , @DoorUsage
                    , @IoType
                    , @AttendanceSource
                    , @DeviceAttendanceIoRetrieveType
@@ -180,7 +170,7 @@ namespace GuardianCommunication.Data.Repository
                        , [StatusCode]
                        , [IsSentToGuardian]
                        , [SentToGuardianRetryCount]
-                       , [ModuleId]
+                       , [DoorUsage]
                        , [IoType]
                        , [AttendanceSource]
                        , [DeviceAttendanceIoRetrieveType]
@@ -203,7 +193,7 @@ namespace GuardianCommunication.Data.Repository
                        , @StatusCode
                        , @IsSentToGuardian
                        , @SentToGuardianRetryCount
-                       , @ModuleId
+                       , @DoorUsage
                        , @IoType
                        , @AttendanceSource
                        , @DeviceAttendanceIoRetrieveType
@@ -264,7 +254,7 @@ namespace GuardianCommunication.Data.Repository
                    , [StatusCode]
                    , [IsSentToGuardian]
                    , [SentToGuardianRetryCount]
-                   , [ModuleId]
+                   , [DoorUsage]
                    , [IoType]
                    , [AttendanceSource]
                    , [DeviceAttendanceIoRetrieveType]
@@ -287,7 +277,7 @@ namespace GuardianCommunication.Data.Repository
                    , @StatusCode
                    , @IsSentToGuardian
                    , @SentToGuardianRetryCount
-                   , @ModuleId
+                   , @DoorUsage
                    , @IoType
                    , @AttendanceSource
                    , @DeviceAttendanceIoRetrieveType
@@ -320,7 +310,7 @@ namespace GuardianCommunication.Data.Repository
                        , [StatusCode]
                        , [IsSentToGuardian]
                        , [SentToGuardianRetryCount]
-                       , [ModuleId]
+                       , [DoorUsage]
                        , [IoType]
                        , [AttendanceSource]
                        , [DeviceAttendanceIoRetrieveType]
@@ -343,7 +333,7 @@ namespace GuardianCommunication.Data.Repository
                        , @StatusCode
                        , @IsSentToGuardian
                        , @SentToGuardianRetryCount
-                       , @ModuleId
+                       , @DoorUsage
                        , @IoType
                        , @AttendanceSource
                        , @DeviceAttendanceIoRetrieveType
@@ -602,49 +592,6 @@ namespace GuardianCommunication.Data.Repository
             }
         }
 
-        public bool CheckExistence(long employeeNumber, DateTime attendanceDate, List<DtoAttendanceRegisterIntervalSetting> registerIntervalSettings)
-        {
-            attendanceDate = attendanceDate.ToUniversalTime();
-
-            var conditions = new List<string>();
-            var parameters = new DynamicParameters();
-            parameters.Add("PersonNumberOnDevice", employeeNumber);
-
-            for (var i = 0; i < registerIntervalSettings.Count; i++)
-            {
-                var setting = registerIntervalSettings[i];
-                var applicationCondition = string.Empty;
-                switch (setting.ApplicationType)
-                {
-                    case AttendanceRegisterIntervalTypeEnumeration.Parking:
-                        applicationCondition =
-                            $"AND (att.[ModuleId] & {(int)ModuleEnumeration.Parking}) > 0";
-                        break;
-                    case AttendanceRegisterIntervalTypeEnumeration.General:
-                    default:
-                        break;
-                }
-
-                var startDateParameterName = $"StartDate{i}";
-                var endDateParameterName = $"EndDate{i}";
-                parameters.Add(startDateParameterName, attendanceDate.AddSeconds(setting.Interval * -1));
-                parameters.Add(endDateParameterName, attendanceDate.AddSeconds(setting.Interval));
-
-                conditions.Add($@" (
-                                        att.[AttendanceDateTime] >=  @{startDateParameterName}
-                                        AND att.[AttendanceDateTime] <=  @{endDateParameterName}
-                                        {applicationCondition}
-                                    )");
-            }
-
-            using (var connection = GetConnection())
-            {
-                return connection.ExecuteScalar<int>(
-                    CheckExistenceCommand.FormatInvariantCulture(string.Join("\n OR \n", conditions)),
-                    parameters, commandType: CommandType.Text, commandTimeout: ConnectionConfig.CommandTimeout) > 0;
-            }
-        }
-
         public List<DtoUnhookedAttendances> GetUnhookedAttendances(int count)
         {
             using (var connection = GetConnection())
@@ -682,7 +629,7 @@ namespace GuardianCommunication.Data.Repository
                 {
                     case AttendanceRegisterIntervalTypeEnumeration.Parking:
                         applicationCondition =
-                            $"AND (att.[ModuleId] & {(int)ModuleEnumeration.Parking}) > 0";
+                            $"AND att.[DoorUsage] = {(int)DoorUsageEnumeration.Parking}";
                         break;
                     case AttendanceRegisterIntervalTypeEnumeration.General:
                     default:

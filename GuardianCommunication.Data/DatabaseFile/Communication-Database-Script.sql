@@ -52,7 +52,7 @@ CREATE TABLE [com].[Attendance](
 	[StatusCode] [int] NULL,
 	[IsSentToGuardian] [bit] NOT NULL,
 	[SentToGuardianRetryCount] [int] NOT NULL,
-	[ModuleId] [int] NOT NULL,
+	[DoorUsage] [smallint] NOT NULL,
 	[IoType] [smallint] NOT NULL,
 	[AttendanceSource] [smallint] NOT NULL,
 	[DeviceAttendanceIoRetrieveType] [smallint] NULL,
@@ -228,8 +228,6 @@ CREATE TABLE [core].[Device](
 	[DeviceIp] [nvarchar](25) NULL,
 	[TcpPort] [int] NULL,
 	[ConnectTimeout] [int] NOT NULL,
-	[ModuleId] [int] NOT NULL,
-	[IoType] [smallint] NOT NULL,
 	[DeviceSettingInJson] [nvarchar](max) NOT NULL,
 	[TimeZone] [int] NOT NULL,
 	[DeviceDescription] [nvarchar](4000) NULL,
@@ -246,23 +244,36 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DeviceDoorBase]') AND type in (N'U'))
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[BuildingDoor]') AND type in (N'U'))
 BEGIN
-CREATE TABLE [core].[DeviceDoorBase](
+CREATE TABLE [core].[BuildingDoor](
 	[Id] [uniqueidentifier] NOT NULL,
 	[DeviceId] [uniqueidentifier] NOT NULL,
 	[DoorNumber] [int] NOT NULL,
 	[Title] [nvarchar](200) NOT NULL,
 	[IsActive] [bit] NOT NULL,
-	[OpenDoorDelay] [int] NOT NULL,
-	[DeviceSpecificDoorSettingInJson] [nvarchar](max) NOT NULL,
+	[IoType] [smallint] NOT NULL,
+	[DoorUsage] [smallint] NOT NULL,
+	[ElevatorId] [uniqueidentifier] NULL,
+	[ParkingId] [uniqueidentifier] NULL,
 	[ReaderDeviceId] [uniqueidentifier] NULL,
 	[ReaderCameraId] [uniqueidentifier] NULL,
+	[OpenDoorDelay] [int] NOT NULL,
+	[DoorHeldTimeoutInSecond] [int] NULL,
+	[MasterAccessPrimerToggleMode] [bit] NOT NULL,
+	[MasterAccessPrimerResetPeriod] [smallint] NOT NULL,
+	[MasterAccessPrimerResetTime] [smallint] NOT NULL,
+	[MasterAccessPrimerApplyToEnterOnly] [bit] NOT NULL,
 	[InsertedAt] [datetime2](7) NOT NULL,
 	[UpdatedAt] [datetime2](7) NULL,
- CONSTRAINT [PK_DeviceDoorBase] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_BuildingDoor] PRIMARY KEY CLUSTERED
 (
 	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ_BuildingDoor_DeviceId_DoorNumber] UNIQUE NONCLUSTERED
+(
+	[DeviceId] ASC,
+	[DoorNumber] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 END
@@ -298,6 +309,19 @@ CREATE NONCLUSTERED INDEX [UQ_Device] ON [core].[Device]
 (
 	[DeviceNumber] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'[core].[BuildingDoor]') AND name = N'IX_BuildingDoor_ReaderDeviceId')
+CREATE UNIQUE NONCLUSTERED INDEX [IX_BuildingDoor_ReaderDeviceId] ON [core].[BuildingDoor]
+(
+	[ReaderDeviceId] ASC
+)
+WHERE ([ReaderDeviceId] IS NOT NULL)
+WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[com].[DF_Attendance_DoorUsage]') AND type = 'D')
+BEGIN
+ALTER TABLE [com].[Attendance] ADD  CONSTRAINT [DF_Attendance_DoorUsage]  DEFAULT ((1)) FOR [DoorUsage]
+END
 GO
 IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[com].[DF_Attendance_IoType]') AND type = 'D')
 BEGIN
@@ -454,11 +478,6 @@ BEGIN
 ALTER TABLE [com].[HookDefinition] ADD  CONSTRAINT [DF_HookDefinition_UpdatedAt]  DEFAULT (getutcdate()) FOR [UpdatedAt]
 END
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_Device_IoType]') AND type = 'D')
-BEGIN
-ALTER TABLE [core].[Device] ADD  CONSTRAINT [DF_Device_IoType]  DEFAULT ((0)) FOR [IoType]
-END
-GO
 IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_Device_DeviceSettings]') AND type = 'D')
 BEGIN
 ALTER TABLE [core].[Device] ADD  CONSTRAINT [DF_Device_DeviceSettings]  DEFAULT ((0)) FOR [DeviceSettingInJson]
@@ -479,29 +498,19 @@ BEGIN
 ALTER TABLE [core].[Device] ADD  CONSTRAINT [DF_Device_UpdatedAt]  DEFAULT (getutcdate()) FOR [UpdatedAt]
 END
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_DeviceDoorBase_IsActive]') AND type = 'D')
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_BuildingDoor_IsActive]') AND type = 'D')
 BEGIN
-ALTER TABLE [core].[DeviceDoorBase] ADD  CONSTRAINT [DF_DeviceDoorBase_IsActive]  DEFAULT ((1)) FOR [IsActive]
+ALTER TABLE [core].[BuildingDoor] ADD  CONSTRAINT [DF_BuildingDoor_IsActive]  DEFAULT ((1)) FOR [IsActive]
 END
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_DeviceDoorBase_OpenDoorDelay]') AND type = 'D')
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_BuildingDoor_InsertedAt]') AND type = 'D')
 BEGIN
-ALTER TABLE [core].[DeviceDoorBase] ADD  CONSTRAINT [DF_DeviceDoorBase_OpenDoorDelay]  DEFAULT ((0)) FOR [OpenDoorDelay]
+ALTER TABLE [core].[BuildingDoor] ADD  CONSTRAINT [DF_BuildingDoor_InsertedAt]  DEFAULT (getutcdate()) FOR [InsertedAt]
 END
 GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_DeviceDoorBase_DeviceSpecificDoorSettingInJson]') AND type = 'D')
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_BuildingDoor_UpdatedAt]') AND type = 'D')
 BEGIN
-ALTER TABLE [core].[DeviceDoorBase] ADD  CONSTRAINT [DF_DeviceDoorBase_DeviceSpecificDoorSettingInJson]  DEFAULT ('') FOR [DeviceSpecificDoorSettingInJson]
-END
-GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_DeviceDoorBase_InsertedAt]') AND type = 'D')
-BEGIN
-ALTER TABLE [core].[DeviceDoorBase] ADD  CONSTRAINT [DF_DeviceDoorBase_InsertedAt]  DEFAULT (getutcdate()) FOR [InsertedAt]
-END
-GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[core].[DF_DeviceDoorBase_UpdatedAt]') AND type = 'D')
-BEGIN
-ALTER TABLE [core].[DeviceDoorBase] ADD  CONSTRAINT [DF_DeviceDoorBase_UpdatedAt]  DEFAULT (getutcdate()) FOR [UpdatedAt]
+ALTER TABLE [core].[BuildingDoor] ADD  CONSTRAINT [DF_BuildingDoor_UpdatedAt]  DEFAULT (getutcdate()) FOR [UpdatedAt]
 END
 GO
 IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[com].[FK_AttendanceHookDefinition_Attendance]') AND parent_object_id = OBJECT_ID(N'[com].[AttendanceHookDefinition]'))
@@ -532,12 +541,19 @@ GO
 IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_Device_DeviceType]') AND parent_object_id = OBJECT_ID(N'[core].[Device]'))
 ALTER TABLE [core].[Device] CHECK CONSTRAINT [FK_Device_DeviceType]
 GO
-IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_DeviceDoorBase_Device]') AND parent_object_id = OBJECT_ID(N'[core].[DeviceDoorBase]'))
-ALTER TABLE [core].[DeviceDoorBase]  WITH CHECK ADD  CONSTRAINT [FK_DeviceDoorBase_Device] FOREIGN KEY([DeviceId])
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_BuildingDoor_Device]') AND parent_object_id = OBJECT_ID(N'[core].[BuildingDoor]'))
+ALTER TABLE [core].[BuildingDoor]  WITH CHECK ADD  CONSTRAINT [FK_BuildingDoor_Device] FOREIGN KEY([DeviceId])
 REFERENCES [core].[Device] ([Id])
 GO
-IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_DeviceDoorBase_Device]') AND parent_object_id = OBJECT_ID(N'[core].[DeviceDoorBase]'))
-ALTER TABLE [core].[DeviceDoorBase] CHECK CONSTRAINT [FK_DeviceDoorBase_Device]
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_BuildingDoor_Device]') AND parent_object_id = OBJECT_ID(N'[core].[BuildingDoor]'))
+ALTER TABLE [core].[BuildingDoor] CHECK CONSTRAINT [FK_BuildingDoor_Device]
+GO
+IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_BuildingDoor_ReaderDevice]') AND parent_object_id = OBJECT_ID(N'[core].[BuildingDoor]'))
+ALTER TABLE [core].[BuildingDoor]  WITH CHECK ADD  CONSTRAINT [FK_BuildingDoor_ReaderDevice] FOREIGN KEY([ReaderDeviceId])
+REFERENCES [core].[Device] ([Id])
+GO
+IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE object_id = OBJECT_ID(N'[core].[FK_BuildingDoor_ReaderDevice]') AND parent_object_id = OBJECT_ID(N'[core].[BuildingDoor]'))
+ALTER TABLE [core].[BuildingDoor] CHECK CONSTRAINT [FK_BuildingDoor_ReaderDevice]
 GO
 SET ANSI_NULLS ON
 GO
@@ -717,16 +733,8 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'IsSentToGuardian'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'آیا تردد به سیستم گاردین منتقل شده است' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'IsSentToGuardian'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'ModuleId'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'کد ماژول
-1= پایه
-2 = حسابداری
-4 = پرداخت
-8 = مراجعین
-16 = آسانسور
-64 = گزارش ساز
-256 = پارکینگ
-این فیلد به صورت Flag می باشد' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'ModuleId'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'DoorUsage'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'کاربری درب تردد: 1 ورود و خروج اشخاص، 2 آسانسور، 3 پارکینگ؛ تردد بدون درب 1 دارد' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'DoorUsage'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'IoType'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'نوع ورود و خروج
@@ -996,25 +1004,6 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'ConnectTimeout'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مدت زمان انتظار برای اتصال' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'ConnectTimeout'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'ModuleId'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'کد ماژول
-1= پایه
-2 = حسابداری
-4 = پرداخت
-8 = مراجعین
-16 = آسانسور
-64 = گزارش ساز
-256 = پارکینگ
-این فیلد به صورت Flag می باشد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'ModuleId'
-GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'IoType'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'نوع ورود و خروج
-هیچکدام = 0
-ورود = 1
-خروج = 2
-ورود و خروج = 3
-' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'IoType'
-GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'DeviceSettingInJson'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تنظیمات دستگاه - این تنظیمات به صورت رشته و در فرمت JSON ذخیره می شوند. به دلیل اینکه دستگاه های ممکن است تنظیمات احتصاصی و یا مشترک زیادی داشته باشند، امکان اضافه یک فیلد برای هر تنظیم وجود ندارد. به همین دلیل این تنظیمات به صورت یک فیلد JSON نگه داری می شود. ' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'DeviceSettingInJson'
 GO
@@ -1033,35 +1022,65 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', NULL,NULL))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مشخصات دستگاه ها' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'Id'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه رکورد در دیتابیس' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'Id'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'Id'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه رکورد در دیتابیس' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'Id'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'DeviceId'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه دستگاه- این شناسه ارجاع به جدول core.Device دارد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'DeviceId'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DeviceId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه برد- این شناسه ارجاع به جدول core.Device دارد؛ هر درب روی یک برد کنترلر گاردین است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DeviceId'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'DoorNumber'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شماره درب - برای درک بهتر کاربر و جستجو برای هر درب یک شماره در نظر گرفته می شود' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'DoorNumber'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DoorNumber'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شماره درب روی برد؛ نشانی سخت افزاری درب است و در هر برد یکتاست' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DoorNumber'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'Title'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'عنوان' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'Title'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'Title'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'عنوان' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'Title'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'IsActive'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'آیا این رکورد در حال حاضر فعال است؟ برخی از موجودیت های سیستم قابلیت حذف شدن را به دلیل اینکه اطلاعات و وایستگی ها را ندارد. به همین دلیل باید آنها را غیر فعال نمود که در این فیلد مشخص می شود ' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'IsActive'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'IsActive'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'آیا این رکورد در حال حاضر فعال است؟ برخی از موجودیت های سیستم قابلیت حذف شدن را به دلیل اینکه اطلاعات و وایستگی ها را ندارد. به همین دلیل باید آنها را غیر فعال نمود که در این فیلد مشخص می شود ' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'IsActive'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'OpenDoorDelay'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مدت زمان تاخیر برای بسته شدن درب پس از باز شدن (بر حسب ثانیه)' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'OpenDoorDelay'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'IoType'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'نوع ورود و خروج درب: 1 ورود، 2 خروج، 3 ورود و خروج' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'IoType'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'DeviceSpecificDoorSettingInJson'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تنظیمات اختصاصی درب بر حسب نوع دستگاه، به صورت Json' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'DeviceSpecificDoorSettingInJson'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DoorUsage'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'کاربری درب: 1 ورود و خروج اشخاص، 2 آسانسور، 3 پارکینگ؛ با نام door_type به برد فرستاده می شود' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DoorUsage'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'InsertedAt'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تاریخ درج' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'InsertedAt'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'ElevatorId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه آسانسور- این شناسه ارجاع به جدول core.Elevator دارد؛ فقط برای درب آسانسور پر می شود و برای آن لازم است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'ElevatorId'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', N'COLUMN',N'UpdatedAt'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تاریخ اخرین به روزرسانی' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase', @level2type=N'COLUMN',@level2name=N'UpdatedAt'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'ParkingId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه پارکینگ- این شناسه ارجاع به جدول core.Parking دارد؛ فقط برای درب پارکینگ پر می شود و برای آن لازم است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'ParkingId'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'DeviceDoorBase', NULL,NULL))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مشخصات مشترک درب های ' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'DeviceDoorBase'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'ReaderDeviceId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه دستگاه ریدر- این شناسه ارجاع به جدول core.Device دارد؛ ریدر در فرم همین درب تعریف می شود و هر ریدر مال یک درب است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'ReaderDeviceId'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'ReaderCameraId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه دوربین تشخیص پلاک- این شناسه ارجاع به جدول core.Camera دارد؛ فقط درب پارکینگ دوربین دارد و هر دوربین ریدر یک درب است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'ReaderCameraId'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'OpenDoorDelay'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مدت باز ماندن قفل درب پس از تردد مجاز، به ثانیه' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'OpenDoorDelay'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DoorHeldTimeoutInSecond'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مهلت باز ماندن درب پیش از هشدار به ثانیه؛ خالی یعنی پیش فرض برد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DoorHeldTimeoutInSecond'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'MasterAccessPrimerToggleMode'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'حالت تاگل اجازه مدیر' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'MasterAccessPrimerToggleMode'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'MasterAccessPrimerResetPeriod'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'دوره ریست اجازه مدیر: 1 هرگز، 2 مدت، 3 روزانه، 4 هفتگی' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'MasterAccessPrimerResetPeriod'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'MasterAccessPrimerResetTime'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'زمان ریست اجازه مدیر به شکل عددی (630 یعنی 06:30)؛ در دوره مدت، مدت است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'MasterAccessPrimerResetTime'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'MasterAccessPrimerApplyToEnterOnly'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'اجازه مدیر فقط برای ورود' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'MasterAccessPrimerApplyToEnterOnly'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'InsertedAt'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تاریخ درج' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'InsertedAt'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'UpdatedAt'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'تاریخ اخرین به روزرسانی' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'UpdatedAt'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', NULL,NULL))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'درب های ساختمان؛ هر درب روی یک برد کنترلر گاردین است و جهت، کاربری، ریدر و تنظیمات برد خودش را دارد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor'
 GO
 
 ---- SCRIPT LOGICAL REGION -----
@@ -1099,8 +1118,10 @@ IF OBJECT_ID(N'com.HookDefinition', N'U') IS NOT NULL AND COL_LENGTH(N'com.HookD
 GO
 -- فاصله تیک زمان بند (CronHookTask) به ثانیه، پیش فرض یک دقیقه؛ مقدار کلید موجود دست نمی خورد
 IF OBJECT_ID(N'[com].[SystemConfig]', N'U') IS NOT NULL
-   AND NOT EXISTS (SELECT * FROM [com].[SystemConfig] WHERE [ConfigName] = N'CronHookTimerIntervalInSeconds')
-	INSERT [com].[SystemConfig] ([ConfigName], [ConfigValue]) VALUES (N'CronHookTimerIntervalInSeconds', N'60')
+BEGIN
+	IF NOT EXISTS (SELECT * FROM [com].[SystemConfig] WHERE [ConfigName] = N'CronHookTimerIntervalInSeconds')
+		INSERT [com].[SystemConfig] ([ConfigName], [ConfigValue]) VALUES (N'CronHookTimerIntervalInSeconds', N'60')
+END
 GO
 IF EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'HookDefinition', N'COLUMN',N'HookType'))
 	EXEC sys.sp_updateextendedproperty @name=N'MS_Description', @value=N'نوع داده ای که باید هوک شود

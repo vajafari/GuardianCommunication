@@ -41,9 +41,9 @@ namespace GuardianCommunication.Data.Repository
             return new HookDefinitionRepository(AppConfigs.ConnectionConfig);
         }
 
-        public IDeviceDoorRepository GetDeviceDoorRepository()
+        public IBuildingDoorRepository GetBuildingDoorRepository()
         {
-            return new DeviceDoorRepository(AppConfigs.ConnectionConfig);
+            return new BuildingDoorRepository(AppConfigs.ConnectionConfig);
         }
 
         public IDeviceRepository GetDeviceRepository()

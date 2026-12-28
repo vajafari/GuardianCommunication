@@ -3729,89 +3729,8 @@ namespace GuardianCommunication.Business.Component
             CheckActiveProducer(deviceInfo);
             switch (deviceInfo.ProducerNumber)
             {
-                case ProducerEnumeration.Zk:
-
-                    using (var deviceDriver = new ZkOnDemandAdapter(deviceInfo))
-                    {
-                        deviceDriver.Connect();
-                        deviceDriver.OpenDoor(doorInfo.OpenDoorDelay);
-                    }
-                    break;
-                case ProducerEnumeration.Timy:
-                    switch (deviceInfo.ConnectionMode)
-                    {
-                        case DeviceConnectionModeEnumeration.Push:
-                            {
-                                var command = TimyPushCommands.GetUnlockDoorCommand(deviceInfo, 1, 1, null, null, null);
-                                var commandComponent = new DeviceCommandComponent(RepositoryFactory);
-                                commandComponent.Insert(command);
-                            }
-                            break;
-                        default:
-                            {
-                                using (var deviceDriver = new TimyOnDemandAdapter(deviceInfo))
-                                {
-                                    deviceDriver.Connect();
-                                    deviceDriver.OpenDoor(doorInfo.OpenDoorDelay);
-                                }
-                            }
-                            break;
-                    }
-                    break;
-                case ProducerEnumeration.Virdi:
-                    VirdiServer.Instance.OpenDoor(1, deviceInfo.DeviceNumber);
-                    break;
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion2:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk2DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.OpenDoor(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk2OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.OpenDoor(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion1:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk1DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.OpenDoor(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk1OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.OpenDoor(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            default:
-                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-                        }
-                    }
-                    break;
                 case ProducerEnumeration.Guardian:
-                    // درب برد با شناسه درب شناخته می شود و به اندازه مدت باز ماندن قفل در پیکربندی درب باز می ماند
+                    // درب با شناسه درب شناخته می شود و به اندازه مدت باز ماندن قفل در پیکربندی درب باز می ماند
                     switch (deviceInfo.ConnectionMode)
                     {
                         case DeviceConnectionModeEnumeration.Push:
@@ -3845,92 +3764,6 @@ namespace GuardianCommunication.Business.Component
             CheckActiveProducer(deviceInfo);
             switch (deviceInfo.ProducerNumber)
             {
-                case ProducerEnumeration.Zk:
-
-                    using (var deviceDriver = new ZkOnDemandAdapter(deviceInfo))
-                    {
-                        deviceDriver.Connect();
-                        deviceDriver.OpenDoor(delayInSecond);
-                    }
-
-                    break;
-                case ProducerEnumeration.Timy:
-                    switch (deviceInfo.ConnectionMode)
-                    {
-                        case DeviceConnectionModeEnumeration.Push:
-                            {
-                                var command = TimyPushCommands.GetUnlockDoorCommand(deviceInfo, 1, 1, null, null, null);
-                                var commandComponent = new DeviceCommandComponent(RepositoryFactory);
-                                commandComponent.Insert(command);
-                            }
-                            break;
-                        default:
-                            {
-                                using (var deviceDriver = new TimyOnDemandAdapter(deviceInfo))
-                                {
-                                    deviceDriver.Connect();
-                                    deviceDriver.OpenDoor(delayInSecond);
-                                }
-                            }
-                            break;
-                    }
-                    break;
-                case ProducerEnumeration.Virdi:
-                    VirdiServer.Instance.OpenDoor(1, deviceInfo.DeviceNumber);
-                    break;
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion1:
-                                {
-                                    switch (deviceInfo.ConnectionMode)
-                                    {
-                                        case DeviceConnectionModeEnumeration.Push:
-                                            {
-                                                var deviceDriver = GetSupremaSdk1DeviceAdapter(deviceInfo.Id);
-                                                deviceDriver.OpenDoorWithDelay(doorInfo, delayInSecond);
-                                            }
-                                            break;
-                                        default:
-                                            {
-                                                using (var deviceDriver = new SupremaSdk1OnDemandAdapter(deviceInfo))
-                                                {
-                                                    deviceDriver.Connect();
-                                                    deviceDriver.OpenDoorWithDelay(doorInfo, delayInSecond);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion2:
-                                {
-                                    switch (deviceInfo.ConnectionMode)
-                                    {
-                                        case DeviceConnectionModeEnumeration.Push:
-                                            {
-                                                var deviceDriver = GetSupremaSdk2DeviceAdapter(deviceInfo.Id);
-                                                deviceDriver.OpenDoorWithDelay(doorInfo, delayInSecond);
-                                            }
-                                            break;
-                                        default:
-                                            {
-                                                using (var deviceDriver = new SupremaSdk2OnDemandAdapter(deviceInfo))
-                                                {
-                                                    deviceDriver.Connect();
-                                                    deviceDriver.OpenDoorWithDelay(doorInfo, delayInSecond);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                                break;
-                            default:
-                                throw new ArgumentOutOfRangeException();
-                        }
-                    }
-                    break;
                 case ProducerEnumeration.Guardian:
                     switch (deviceInfo.ConnectionMode)
                     {
@@ -3956,185 +3789,6 @@ namespace GuardianCommunication.Business.Component
                     throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
             }
         }
-
-
-        #region Suprema 1
-
-        public void OpenSupremaSdk1DoorPermanent(Guid deviceId, Guid doorId)
-        {
-            var deviceInfo = GetDeviceFromCache(deviceId);
-            var doorInfo = GetDoorFromCache(doorId);
-            CheckActiveProducer(deviceInfo);
-            switch (deviceInfo.ProducerNumber)
-            {
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion1:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk1DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.OpenDoorPermanent(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk1OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.OpenDoorPermanent(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion2:
-                            default:
-                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-                        }
-                    }
-                    break;
-                default:
-                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-            }
-        }
-
-        public void CloseSupremaSdk1DoorPermanent(Guid deviceId, Guid doorId)
-        {
-            var deviceInfo = GetDeviceFromCache(deviceId);
-            var doorInfo = GetDoorFromCache(doorId);
-            CheckActiveProducer(deviceInfo);
-            switch (deviceInfo.ProducerNumber)
-            {
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion1:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk1DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.CloseDoorPermanent(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk1OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.CloseDoorPermanent(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion2:
-                            default:
-                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-                        }
-                    }
-                    break;
-                default:
-                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-            }
-        }
-
-
-        #endregion
-
-
-        #region Suprema 2
-
-        public void OpenSupremaSdk2DoorPermanent(Guid deviceId, Guid doorId)
-        {
-            var deviceInfo = GetDeviceFromCache(deviceId);
-            var doorInfo = GetDoorFromCache(doorId);
-            CheckActiveProducer(deviceInfo);
-            switch (deviceInfo.ProducerNumber)
-            {
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion2:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk2DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.OpenDoorPermanent(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk2OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.OpenDoorPermanent(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion1:
-                            default:
-                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-                        }
-                    }
-                    break;
-                default:
-                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-            }
-        }
-
-        public void CloseSupremaSdk2DoorPermanent(Guid deviceId, Guid doorId)
-        {
-            var deviceInfo = GetDeviceFromCache(deviceId);
-            var doorInfo = GetDoorFromCache(doorId);
-            CheckActiveProducer(deviceInfo);
-            switch (deviceInfo.ProducerNumber)
-            {
-                case ProducerEnumeration.Suprema:
-                    {
-                        switch (deviceInfo.SdkVersion)
-                        {
-                            case SdkVersionEnumeration.SdkVersion2:
-                                switch (deviceInfo.ConnectionMode)
-                                {
-                                    case DeviceConnectionModeEnumeration.Push:
-                                        {
-                                            var deviceDriver = GetSupremaSdk2DeviceAdapter(deviceInfo.Id);
-                                            deviceDriver.CloseDoorPermanent(doorInfo);
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            using (var deviceDriver = new SupremaSdk2OnDemandAdapter(deviceInfo))
-                                            {
-                                                deviceDriver.Connect();
-                                                deviceDriver.CloseDoorPermanent(doorInfo);
-                                            }
-                                        }
-                                        break;
-                                }
-                                break;
-                            case SdkVersionEnumeration.SdkVersion1:
-                            default:
-                                throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-                        }
-                    }
-                    break;
-                default:
-                    throw new OperationCannotBeDoneException(OperationResultEnumeration.CommunicationStatusNotSupport);
-            }
-        }
-
-        #endregion
 
 
         #endregion
@@ -4804,15 +4458,15 @@ namespace GuardianCommunication.Business.Component
             return deviceInfo;
         }
 
-        private DtoDeviceDoorFullInfo GetDoorFromCache(Guid deviceDoorId, bool throwError = true)
+        private DtoBuildingDoorFullInfo GetDoorFromCache(Guid buildingDoorId, bool throwError = true)
         {
             var deviceComponent = new DeviceComponent(RepositoryFactory);
-            var deviceDoorInfo = deviceComponent.GetDeviceDoorCache(deviceDoorId);
-            if (deviceDoorInfo == null && throwError)
+            var buildingDoorInfo = deviceComponent.GetBuildingDoorCache(buildingDoorId);
+            if (buildingDoorInfo == null && throwError)
             {
                 throw new OperationCannotBeDoneException(OperationResultEnumeration.DeviceDoorNotFoundInCache);
             }
-            return deviceDoorInfo;
+            return buildingDoorInfo;
         }
 
         private static SupremaSdk1OnDemandAdapter GetSupremaSdk1DeviceAdapter(Guid deviceId)

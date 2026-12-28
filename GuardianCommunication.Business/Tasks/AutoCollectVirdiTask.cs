@@ -39,7 +39,6 @@ namespace GuardianCommunication.Business.Tasks
                     var allDeviceInCache = _deviceComponent.SearchDevice(
                             new PagingData<DeviceFilter, DeviceSortEnumeration>())
                         .Where(row => row.ProducerNumber == ProducerEnumeration.Virdi)
-                        .OrderBy(d => d.IoType)
                         .ToList();
 
                     foreach (var device in allDeviceInCache)

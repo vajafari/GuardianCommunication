@@ -44,8 +44,8 @@ namespace GuardianCommunication.Business.Component
         public void ResetDeviceCache()
         {
             GuardianCommunicationInMemoryCacheWrapper.Instance.ResetDeviceCache();
-            // درب، جهت تردد و ماژول ریدر خود را از دستگاه می گیرد
-            GuardianCommunicationInMemoryCacheWrapper.Instance.ResetDeviceDoorCache();
+            // درب، ناحیه ریدر خود را از دستگاه می گیرد
+            GuardianCommunicationInMemoryCacheWrapper.Instance.ResetBuildingDoorCache();
 
             var allDevices = SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>());
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Zk))
@@ -80,25 +80,19 @@ namespace GuardianCommunication.Business.Component
         #endregion
 
 
-        #region DeviceDoor
+        #region BuildingDoor
 
-        public List<DtoDeviceDoorFullInfo> SearchDeviceDoor(PagingData<DeviceDoorFilter, DeviceDoorSortEnumeration> searchInfo)
+        public DtoBuildingDoorFullInfo GetBuildingDoorCache(Guid buildingDoorId)
         {
-            return RepositoryFactory.GetDeviceDoorRepository()
-                .Search(searchInfo);
-        }
-
-        public DtoDeviceDoorFullInfo GetDeviceDoorCache(Guid deviceDoorId)
-        {
-            return GuardianCommunicationInMemoryCacheWrapper.Instance.GetDeviceDoorById(deviceDoorId);
+            return GuardianCommunicationInMemoryCacheWrapper.Instance.GetBuildingDoorById(buildingDoorId);
         }
 
         /// <summary>
         /// گاردین بعد از ثبت، ویرایش و حذف هر درب این را صدا می زند. مشخصات درب ها از این به بعد دوباره از دیتابیس خوانده می شود
         /// </summary>
-        public void ResetDeviceDoorCache()
+        public void ResetBuildingDoorCache()
         {
-            GuardianCommunicationInMemoryCacheWrapper.Instance.ResetDeviceDoorCache();
+            GuardianCommunicationInMemoryCacheWrapper.Instance.ResetBuildingDoorCache();
         }
 
         #endregion

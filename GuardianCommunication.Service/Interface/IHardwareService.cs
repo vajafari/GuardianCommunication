@@ -530,55 +530,6 @@ namespace GuardianCommunication.Service
         #endregion
 
 
-        #region Suprema SDK 1
-
-
-        [OperationContract]
-        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
-        [WebInvoke(Method = "POST"
-            , RequestFormat = WebMessageFormat.Json
-            , ResponseFormat = WebMessageFormat.Json
-            , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "CommunicationOpenSupremaSdk1DoorPermanent")]
-        void CommunicationOpenSupremaSdk1DoorPermanent(OpenDoorModel param);
-
-        [OperationContract]
-        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
-        [WebInvoke(Method = "POST"
-            , RequestFormat = WebMessageFormat.Json
-            , ResponseFormat = WebMessageFormat.Json
-            , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "CommunicationCloseSupremaSdk1DoorPermanent")]
-        void CommunicationCloseSupremaSdk1DoorPermanent(OpenDoorModel param);
-
-
-        #endregion
-
-
-        #region Suprema SDK 2
-
-        [OperationContract]
-        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
-        [WebInvoke(Method = "POST"
-            , RequestFormat = WebMessageFormat.Json
-            , ResponseFormat = WebMessageFormat.Json
-            , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "CommunicationOpenSupremaSdk2DoorPermanent")]
-        void CommunicationOpenSupremaSdk2DoorPermanent(OpenDoorModel param);
-
-        [OperationContract]
-        [FaultContract(typeof(ErrorModel), Namespace = ServiceConstants.WcfNamsepace)]
-        [WebInvoke(Method = "POST"
-            , RequestFormat = WebMessageFormat.Json
-            , ResponseFormat = WebMessageFormat.Json
-            , BodyStyle = WebMessageBodyStyle.Bare
-            , UriTemplate = "CommunicationCloseSupremaSdk2DoorPermanent")]
-        void CommunicationCloseSupremaSdk2DoorPermanent(OpenDoorModel param);
-
-
-        #endregion
-
-
         #endregion
 
 
