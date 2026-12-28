@@ -313,60 +313,6 @@ namespace GuardianCommunication.Shared.OperationResult {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to منطقه دسترسی می بایست دارای عنوان باشد.
-        /// </summary>
-        public static string AreaStatusAreaMustHaveTitle {
-            get {
-                return ResourceManager.GetString("AreaStatusAreaMustHaveTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to منطقه دسترسی در پایگاه داده یافت نشد.
-        /// </summary>
-        public static string AreaStatusAreaNotFoundInDatabase {
-            get {
-                return ResourceManager.GetString("AreaStatusAreaNotFoundInDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to کد منطقه دسترسی تکراری است.
-        /// </summary>
-        public static string AreaStatusAreaNumberAlreadyExistInDatabase {
-            get {
-                return ResourceManager.GetString("AreaStatusAreaNumberAlreadyExistInDatabase", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to کد منطقه دسترسی معتبر نمی باشد.
-        /// </summary>
-        public static string AreaStatusAreaNumberIsNotValid {
-            get {
-                return ResourceManager.GetString("AreaStatusAreaNumberIsNotValid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to منطقه دسترسی پدر معتبر نمی باشد و نمی تواند از بین فرزندان منطقه دسترسی جاری انتخاب شود.
-        /// </summary>
-        public static string AreaStatusParentAreaCanNotBeInNodeHeriarchy {
-            get {
-                return ResourceManager.GetString("AreaStatusParentAreaCanNotBeInNodeHeriarchy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to منطقه دسترسی می بایست دارای پدر معتبر باشد.
-        /// </summary>
-        public static string AreaStatusParentIsNotvalid {
-            get {
-                return ResourceManager.GetString("AreaStatusParentIsNotvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to نوع روز تقویم معتبر نمی باشد.
         /// </summary>
         public static string CalendarStatusDayStatusIsNotValid {

@@ -151,8 +151,9 @@ namespace GuardianCommunication.Hardware.GuardianController
                     });
                 }
 
-                // ارسال واقعی روی استریم
-                await SafeWriteAsync(message).ConfigureAwait(false);
+                // ارسال واقعی روی استریم. اگر وسط نوشتن، همین برد دوباره وصل شود و این Agent بسته شود (Dispose)،
+                // tcs لغو می‌شود و منتظر تمام شدن نوشتن روی اتصال قدیمی نمی‌مانیم؛ وگرنه اتصال تازه تا آن وقت دستوری نمی‌گرفت
+                await (await Task.WhenAny(SafeWriteAsync(message), tcs.Task).ConfigureAwait(false)).ConfigureAwait(false);
 
                 // timeoutCts: تایم‌اوت داخلی این دستور، linkedCts: ترکیب توکن قطع اتصال (AbortToken) با تایم‌اوت
                 using (var timeoutCts = new CancellationTokenSource())

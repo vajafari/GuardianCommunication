@@ -9,7 +9,10 @@ namespace GuardianCommunication.Shared.Dto
     {
         public int DeviceNumber { get; set; }
         public Guid DeviceTypeId { get; set; }
-        public Guid LocationId { get; set; }
+        /// <summary>
+        /// ساختمان محل نصب دستگاه
+        /// </summary>
+        public Guid BuildingId { get; set; }
         public string Title { get; set; }
         public bool IsActive { get; set; }
         public string SerialNumber { get; set; }
@@ -38,7 +41,6 @@ namespace GuardianCommunication.Shared.Dto
         public bool HasRfReader { get; set; }
         public bool HasPalm { get; set; }
         public bool HasIris { get; set; }
-        public int LocationNumber { get; set; }
         public string DeviceDescription { get; set; }
         /// <summary>
         /// منطقه زمانی دستگاه با همان عددی که در گاردین ثبت شده است (مثلا ۳۳۰ برای تهران)

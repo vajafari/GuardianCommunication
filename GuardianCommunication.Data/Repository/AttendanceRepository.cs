@@ -109,7 +109,7 @@ namespace GuardianCommunication.Data.Repository
                    , [CameraId]
                    , [DoorId]
                    , [ReaderDeviceId]
-                   , [LocationId]
+                   , [BuildingId]
                    , [VerificationStyle]
                    , [RfCardNumber]
                    , [StatusCode]
@@ -132,7 +132,7 @@ namespace GuardianCommunication.Data.Repository
                    , @CameraId
                    , @DoorId
                    , @ReaderDeviceId
-                   , @LocationId
+                   , @BuildingId
                    , @VerificationStyle
                    , @RfCardNumber
                    , @StatusCode
@@ -164,7 +164,7 @@ namespace GuardianCommunication.Data.Repository
                        , [CameraId]
                        , [DoorId]
                        , [ReaderDeviceId]
-                       , [LocationId]
+                       , [BuildingId]
                        , [VerificationStyle]
                        , [RfCardNumber]
                        , [StatusCode]
@@ -187,7 +187,7 @@ namespace GuardianCommunication.Data.Repository
                        , @CameraId
                        , @DoorId
                        , @ReaderDeviceId
-                       , @LocationId
+                       , @BuildingId
                        , @VerificationStyle
                        , @RfCardNumber
                        , @StatusCode
@@ -248,7 +248,7 @@ namespace GuardianCommunication.Data.Repository
                    , [CameraId]
                    , [DoorId]
                    , [ReaderDeviceId]
-                   , [LocationId]
+                   , [BuildingId]
                    , [VerificationStyle]
                    , [RfCardNumber]
                    , [StatusCode]
@@ -271,7 +271,7 @@ namespace GuardianCommunication.Data.Repository
                    , @CameraId
                    , @DoorId
                    , @ReaderDeviceId
-                   , @LocationId
+                   , @BuildingId
                    , @VerificationStyle
                    , @RfCardNumber
                    , @StatusCode
@@ -304,7 +304,7 @@ namespace GuardianCommunication.Data.Repository
                        , [CameraId]
                        , [DoorId]
                        , [ReaderDeviceId]
-                       , [LocationId]
+                       , [BuildingId]
                        , [VerificationStyle]
                        , [RfCardNumber]
                        , [StatusCode]
@@ -327,7 +327,7 @@ namespace GuardianCommunication.Data.Repository
                        , @CameraId
                        , @DoorId
                        , @ReaderDeviceId
-                       , @LocationId
+                       , @BuildingId
                        , @VerificationStyle
                        , @RfCardNumber
                        , @StatusCode

@@ -38,7 +38,6 @@ namespace GuardianCommunication.Data.Repository
         SELECT
               d.*
             , bd.[Id]                 AS DoorId
-            , loc.[LocationNumber]    AS LocationNumber
             , dt.[DeviceTypeNumber]   AS DeviceTypeNumber
             , dt.[ProducerNumber]     AS ProducerNumber
             , dt.[SdkVersion]         AS SdkVersion
@@ -51,7 +50,6 @@ namespace GuardianCommunication.Data.Repository
             , dt.[HasPalm]            AS HasPalm
             , dt.[HasIris]            AS HasIris
         FROM [core].[Device] AS d
-            LEFT JOIN [core].[Location] AS loc ON loc.[Id] = d.[LocationId]
             LEFT JOIN [core].[DeviceType] AS dt ON dt.[Id] = d.[DeviceTypeId]
             LEFT JOIN [core].[BuildingDoor] AS bd ON bd.[ReaderDeviceId] = d.[Id]
             {3} -- Joins
@@ -68,7 +66,6 @@ namespace GuardianCommunication.Data.Repository
             SELECT    ROW_NUMBER() OVER ({1}) AS RowNumber
                   , d.*
                   , bd.[Id]                 AS DoorId
-                  , loc.[LocationNumber]    AS LocationNumber
                   , dt.[DeviceTypeNumber]   AS DeviceTypeNumber
                   , dt.[ProducerNumber]     AS ProducerNumber
                   , dt.[SdkVersion]         AS SdkVersion
@@ -81,7 +78,6 @@ namespace GuardianCommunication.Data.Repository
                   , dt.[HasPalm]            AS HasPalm
                   , dt.[HasIris]            AS HasIris
             FROM [core].[Device] AS d
-                LEFT JOIN [core].[Location] AS loc ON loc.[Id] = d.[LocationId]
                 LEFT JOIN [core].[DeviceType] AS dt ON dt.[Id] = d.[DeviceTypeId]
                 LEFT JOIN [core].[BuildingDoor] AS bd ON bd.[ReaderDeviceId] = d.[Id]
                 {4} -- Joins
@@ -108,10 +104,6 @@ namespace GuardianCommunication.Data.Repository
                 if (filter.DeviceNumbers.IsCollectionNotNullOrEmpty())
                 {
                     DatabaseHelper.ApplyInClause(filter.DeviceNumbers, result, "d.[DeviceNumber]", "DeviceNumbers", "INT", true);
-                }
-                if (filter.LocationIds.IsCollectionNotNullOrEmpty())
-                {
-                    DatabaseHelper.ApplyInClause(filter.LocationIds, result, "d.[LocationId]", "LocationIds", "UNIQUEIDENTIFIER", false);
                 }
                 if (filter.SerialNumbers.IsCollectionNotNullOrEmpty())
                 {

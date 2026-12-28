@@ -119,7 +119,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 DeviceAttendanceIoRetrieveType = retrieveType,
                 DeviceId = deviceInfo.Id,
                 DoorId = item.door_id,
-                LocationId = deviceInfo.LocationId,
+                BuildingId = deviceInfo.BuildingId,
                 CameraId = null,
                 IsSentToGuardian = false,
                 RfCardNumber = item.rf_card_number,

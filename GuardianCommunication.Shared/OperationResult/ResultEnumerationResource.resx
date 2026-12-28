@@ -201,24 +201,6 @@
   <data name="AccountingStatusUserVerificationUserRelatedEmployeeIsCuted" xml:space="preserve">
     <value>پرسنل قطع کار شده است</value>
   </data>
-  <data name="AreaStatusAreaMustHaveTitle" xml:space="preserve">
-    <value>منطقه دسترسی می بایست دارای عنوان باشد</value>
-  </data>
-  <data name="AreaStatusAreaNotFoundInDatabase" xml:space="preserve">
-    <value>منطقه دسترسی در پایگاه داده یافت نشد</value>
-  </data>
-  <data name="AreaStatusAreaNumberAlreadyExistInDatabase" xml:space="preserve">
-    <value>کد منطقه دسترسی تکراری است</value>
-  </data>
-  <data name="AreaStatusAreaNumberIsNotValid" xml:space="preserve">
-    <value>کد منطقه دسترسی معتبر نمی باشد</value>
-  </data>
-  <data name="AreaStatusParentAreaCanNotBeInNodeHeriarchy" xml:space="preserve">
-    <value>منطقه دسترسی پدر معتبر نمی باشد و نمی تواند از بین فرزندان منطقه دسترسی جاری انتخاب شود</value>
-  </data>
-  <data name="AreaStatusParentIsNotvalid" xml:space="preserve">
-    <value>منطقه دسترسی می بایست دارای پدر معتبر باشد</value>
-  </data>
   <data name="CalendarStatusDayStatusIsNotValid" xml:space="preserve">
     <value>نوع روز تقویم معتبر نمی باشد</value>
   </data>

@@ -46,7 +46,7 @@ CREATE TABLE [com].[Attendance](
 	[CameraId] [uniqueidentifier] NULL,
 	[DoorId] [uniqueidentifier] NULL,
 	[ReaderDeviceId] [uniqueidentifier] NULL,
-	[LocationId] [uniqueidentifier] NOT NULL,
+	[BuildingId] [uniqueidentifier] NOT NULL,
 	[VerificationStyle] [int] NULL,
 	[RfCardNumber] [nvarchar](100) NULL,
 	[StatusCode] [int] NULL,
@@ -218,7 +218,8 @@ CREATE TABLE [core].[Device](
 	[Id] [uniqueidentifier] NOT NULL,
 	[DeviceNumber] [int] NOT NULL,
 	[DeviceTypeId] [uniqueidentifier] NOT NULL,
-	[LocationId] [uniqueidentifier] NOT NULL,
+	[BuildingId] [uniqueidentifier] NOT NULL,
+	[BuildingFloorId] [uniqueidentifier] NULL,
 	[Title] [nvarchar](1000) NOT NULL,
 	[SerialNumber] [nvarchar](200) NULL,
 	[DevicePassword] [nvarchar](200) NULL,
@@ -974,8 +975,11 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'DeviceTypeId'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه نوع دستگاه - این فیلد به جدول core.DeviceType ارجاع دار' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'DeviceTypeId'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'LocationId'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه محل نصب دستگاه - این فیلد به جدول core.Location ارجاع دارد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'LocationId'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'BuildingId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'ساختمانی که برد یا ریدر در آن نصب شده است؛ کاربر دستگاه های ساختمان های مجاز خود را می بیند - این فیلد به جدول core.Building ارجاع دارد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'BuildingId'
+GO
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'BuildingFloorId'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'طبقه ای از همان ساختمان که برد یا ریدر در آن نصب شده است (اختیاری) - این فیلد به جدول core.BuildingFloor ارجاع دارد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'BuildingFloorId'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'Device', N'COLUMN',N'Title'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'عنوان' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'Device', @level2type=N'COLUMN',@level2name=N'Title'

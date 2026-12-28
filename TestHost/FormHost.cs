@@ -641,7 +641,7 @@ namespace TestHost
             {
                 UserIdOnDevice = rnd.Next(100, 100000),
                 DeviceId = device.Id,
-                LocationId = device.LocationId,
+                BuildingId = device.BuildingId,
                 AttendanceDateTime = DateTime.Now,
                 AttendanceSource = AttendanceSourceEnumeration.Device,
                 DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,

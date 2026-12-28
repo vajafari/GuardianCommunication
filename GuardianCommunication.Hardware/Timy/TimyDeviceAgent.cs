@@ -195,7 +195,7 @@ namespace GuardianCommunication.Hardware.Timy
                             AttendanceSource = AttendanceSourceEnumeration.Device,
                             DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
                             DeviceId = DeviceInfo.Id,
-                            LocationId = DeviceInfo.LocationId,
+                            BuildingId = DeviceInfo.BuildingId,
                             CameraId = null,
                             StatusCode = statusCode,
                             IsSentToGuardian = false,
@@ -285,7 +285,7 @@ namespace GuardianCommunication.Hardware.Timy
                         AttendanceSource = AttendanceSourceEnumeration.Device,
                         DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
                         DeviceId = DeviceInfo.Id,
-                        LocationId = DeviceInfo.LocationId,
+                        BuildingId = DeviceInfo.BuildingId,
                         CameraId = null,
                         StatusCode = statusCode,
                         IsSentToGuardian = false,
@@ -524,8 +524,6 @@ namespace GuardianCommunication.Hardware.Timy
                 return true; // دستور "مصرف" شد (تلاش برای ارسال انجام شد)، حتی اگر ناموفق
             }
 
-            CommandAckResult result;
-
             // timeoutCts: کنترل‌کننده‌ی تایم‌اوت داخلی این دستور
             // linkedCts: ترکیب توکن کنسل بیرونی (ct) با تایم‌اوت داخلی، تا هرکدام زودتر فعال شد کار را متوقف کند
             using (var timeoutCts = new CancellationTokenSource())
@@ -541,6 +539,7 @@ namespace GuardianCommunication.Hardware.Timy
                     // هرکدام زودتر تمام شود، WhenAny همان را برمی‌گرداند
                     var completedTask = await Task.WhenAny(tcs.Task, delayTask);
 
+                    CommandAckResult result;
                     if (completedTask == tcs.Task)
                     {
                         // جواب از دستگاه زودتر رسید؛ دیگر نیازی به delayTask نیست
@@ -573,33 +572,34 @@ namespace GuardianCommunication.Hardware.Timy
                             ResponseTime = DateTime.Now,
                         };
                     }
+
+                    // نتیجه‌ی نهایی (موفق/ناموفق + پیام خطا در صورت وجود) در دیتابیس ثبت می‌شود
+                    if (result.IsSuccessful)
+                    {
+                        HardwareEventPublisher.Instance.PublishCommandResponseReceived(new DtoDeviceCommandProcessingResult
+                        {
+                            NumericId = command.NumericId,
+                            CommandResponseTime = result.ResponseTime,
+                            CommandResponseResult = "SUCCESS"
+                        });
+                    }
+                    else
+                    {
+                        HardwareEventPublisher.Instance.PublishCommandDescriptionReceived(
+                            new DtoDeviceCommandProcessingDescription
+                            {
+                                NumericId = command.NumericId,
+                                Description = result.ErrorMessage,
+                            });
+                    }
                 }
                 finally
                 {
                     // در هر حالت (جواب، تایم‌اوت، یا کنسل) دستگاه باید دوباره آزاد شود
-                    // تا دور بعدی Timer بتواند دستور جدیدی به همین Session بدهد
+                    // تا دور بعدی Timer بتواند دستور جدیدی به همین Session بدهد.
+                    // آزاد شدن بعد از ثبت نتیجه است؛ وگرنه همان دستور که در دیتابیس هنوز بی‌جواب است دوباره خوانده و فرستاده می‌شود
                     ClearPending();
                 }
-            }
-
-            // نتیجه‌ی نهایی (موفق/ناموفق + پیام خطا در صورت وجود) در دیتابیس ثبت می‌شود
-            if (result.IsSuccessful)
-            {
-                HardwareEventPublisher.Instance.PublishCommandResponseReceived(new DtoDeviceCommandProcessingResult
-                {
-                    NumericId = command.NumericId,
-                    CommandResponseTime = result.ResponseTime,
-                    CommandResponseResult = "SUCCESS"
-                });
-            }
-            else
-            {
-                HardwareEventPublisher.Instance.PublishCommandDescriptionReceived(
-                    new DtoDeviceCommandProcessingDescription
-                    {
-                        NumericId = command.NumericId,
-                        Description = result.ErrorMessage,
-                    });
             }
 
             return true;

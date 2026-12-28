@@ -45,6 +45,12 @@ namespace GuardianCommunication.Hardware.GuardianController
         private readonly ConcurrentDictionary<string, GuardianControllerAgent> _onlineMonitoringAgents
             = new ConcurrentDictionary<string, GuardianControllerAgent>(StringComparer.OrdinalIgnoreCase);
 
+        // دستور در جریان هر بورد (NumericId) از لحظه‌ی ارسال تا ثبت نتیجه در دیتابیس، به کلید شماره سریال.
+        // تا وقتی بورد اینجاست دستوری برایش خوانده نمی‌شود، حتی اگر جواب داده باشد یا دوباره وصل شده باشد؛
+        // وگرنه همان دستور که در دیتابیس هنوز بی‌جواب است دوباره خوانده و دو بار فرستاده می‌شود
+        private readonly ConcurrentDictionary<string, long> _commandsInProgress
+            = new ConcurrentDictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+
         // Timer دوره‌ای: هر بار یک Fetch دسته‌ای برای بوردهای «آزاد و متصل» و سپس Dispatch مستقل هر دستور.
         // gate با Wait(0) تضمین می‌کند دو چرخه‌ی Dispatch هم‌پوشانی نکنند (هم‌سان با TimyServer).
         private Timer _grpcDispatchTimer;
@@ -231,7 +237,7 @@ namespace GuardianCommunication.Hardware.GuardianController
         }
 
         /// <summary>
-        /// فقط یک بار به دیتابیس مراجعه می‌کند: برای تمام بوردهای متصل و آزاد (IsIdle)،
+        /// فقط یک بار به دیتابیس مراجعه می‌کند: برای تمام بوردهای متصل و آزاد (IsIdle) که نتیجه‌ی دستور قبلی‌شان هم ثبت شده است،
         /// دستورات بدون‌ارسال را در یک Query واحد می‌خواند و برای هر بورد یک دستور را
         /// به‌صورت fire-and-forget ارسال می‌کند تا بوردهای سریع منتظر بوردهای کند نمانند.
         /// </summary>
@@ -239,7 +245,8 @@ namespace GuardianCommunication.Hardware.GuardianController
         {
             // فقط بوردهایی که هم وصل‌اند هم آزادند وارد Query می‌شوند
             var idleAgents = _onlineMonitoringAgents.Values
-                .Where(a => a.IsIdle && a.DeviceInfo.SerialNumber.IsNotNullOrEmpty())
+                .Where(a => a.IsIdle && a.DeviceInfo.SerialNumber.IsNotNullOrEmpty()
+                            && !_commandsInProgress.ContainsKey(a.DeviceInfo.SerialNumber))
                 .GroupBy(a => a.DeviceInfo.SerialNumber, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
@@ -311,6 +318,7 @@ namespace GuardianCommunication.Hardware.GuardianController
         /// </summary>
         private async Task SendCommandToDeviceAsync(GuardianControllerAgent agent, DtoDeviceUnsentCommand command)
         {
+            _commandsInProgress[command.DeviceSerialNumber] = command.NumericId;
             try
             {
                 if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.GrpcServerCommandBeforeSend))
@@ -372,6 +380,10 @@ namespace GuardianCommunication.Hardware.GuardianController
                         NumericId = command.NumericId,
                     });
                 LoggingSystem.LogError(exp, "Error on GuardianControllerServer.SendCommandToDeviceAsync");
+            }
+            finally
+            {
+                _commandsInProgress.TryRemove(command.DeviceSerialNumber, out _);
             }
         }
 

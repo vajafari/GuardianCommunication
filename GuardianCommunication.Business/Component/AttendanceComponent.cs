@@ -49,7 +49,7 @@ namespace GuardianCommunication.Business.Component
                         {
                             DeviceId = resultServerMatch.Attendance.DeviceId,
                             ReaderDeviceId = doorInCache?.ReaderDeviceId,
-                            LocationId = doorInCache?.ReaderLocationId ?? deviceCache.LocationId,
+                            BuildingId = doorInCache?.ReaderBuildingId ?? deviceCache.BuildingId,
                             CameraId = null,
                             IoType = resultServerMatch.Attendance.IoType,
                             VerificationStyle = resultServerMatch.Attendance.VerificationStyle,
@@ -148,14 +148,14 @@ namespace GuardianCommunication.Business.Component
                         if (applyDeviceRelatedProperties && deviceCache != null)
                         {
                             // برد شناسه درب را با تردد می فرستد؛ تردد خود دستگاه ریدر، تردد دربی است که این دستگاه ریدر آن است.
-                            // جهت، کاربری و ناحیه تردد از درب می آیند، مثل گاردین. تردد دستگاه بدون درب، جهت ندارد
+                            // جهت و کاربری تردد از درب و ساختمان آن از ریدر درب می آید، مثل گاردین. تردد دستگاه بدون درب، جهت ندارد
                             var doorId = attendance.DoorId ?? deviceCache.DoorId;
                             var doorInCache = doorId.HasValue ? deviceComponent.GetBuildingDoorCache(doorId.Value) : null;
                             attendance.DoorId = doorInCache?.Id;
                             attendance.DoorUsage = doorInCache?.DoorUsage ?? DoorUsageEnumeration.Normal;
                             attendance.IoType = doorInCache?.IoType ?? DeviceIoTypeEnumeration.None;
                             attendance.ReaderDeviceId = doorInCache?.ReaderDeviceId;
-                            attendance.LocationId = doorInCache?.ReaderLocationId ?? deviceCache.LocationId;
+                            attendance.BuildingId = doorInCache?.ReaderBuildingId ?? deviceCache.BuildingId;
                             attendance.CameraId = null;
                         }
                     }

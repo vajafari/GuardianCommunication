@@ -40,8 +40,8 @@ namespace GuardianCommunication.Shared.Dto
         public Guid? ReaderCameraId { get; set; }
 
         /// <summary>
-        /// ناحیه ریدر درب: ناحیه دستگاه، و برای دربی که فقط دوربین دارد ناحیه دوربین
+        /// ساختمان محل نصب ریدر درب: ساختمان دستگاه، و برای دربی که فقط دوربین دارد ساختمان دوربین
         /// </summary>
-        public Guid ReaderLocationId { get; set; }
+        public Guid ReaderBuildingId { get; set; }
     }
 }

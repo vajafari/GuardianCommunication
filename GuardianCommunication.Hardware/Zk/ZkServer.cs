@@ -1211,7 +1211,7 @@ namespace GuardianCommunication.Hardware.Zk
                     DeviceAttendanceIoRetrieveType = DeviceAttendanceIoRetrieveTypeEnumeration.Push,
                     AttendanceSource = AttendanceSourceEnumeration.Device,
                     DeviceId = deviceInfo.Id,
-                    LocationId = deviceInfo.LocationId,
+                    BuildingId = deviceInfo.BuildingId,
                     CameraId = null,
                     StatusCode = attStatus,
                     IsSentToGuardian = false,

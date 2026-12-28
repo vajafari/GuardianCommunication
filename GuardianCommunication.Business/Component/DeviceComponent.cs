@@ -44,7 +44,7 @@ namespace GuardianCommunication.Business.Component
         public void ResetDeviceCache()
         {
             GuardianCommunicationInMemoryCacheWrapper.Instance.ResetDeviceCache();
-            // درب، ناحیه ریدر خود را از دستگاه می گیرد
+            // درب، ساختمان ریدر خود را از دستگاه می گیرد
             GuardianCommunicationInMemoryCacheWrapper.Instance.ResetBuildingDoorCache();
 
             var allDevices = SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>());

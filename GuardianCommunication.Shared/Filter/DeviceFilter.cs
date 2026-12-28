@@ -9,7 +9,6 @@ namespace GuardianCommunication.Shared.Filter
     {
         public List<Guid> Ids { get; set; }
         public List<int> DeviceNumbers { get; set; }
-        public List<Guid> LocationIds { get; set; }
         public List<Guid> DeviceTypeIds { get; set; }
         public List<ProducerEnumeration> Producers { get; set; }
         public List<SdkVersionEnumeration> SdkVersions { get; set; }

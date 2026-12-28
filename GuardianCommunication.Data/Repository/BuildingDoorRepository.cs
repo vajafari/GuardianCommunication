@@ -38,7 +38,7 @@ namespace GuardianCommunication.Data.Repository
             @"
             SELECT
                   bd.*
-                , COALESCE(rd.[LocationId], rc.[LocationId])   AS ReaderLocationId
+                , COALESCE(rd.[BuildingId], rc.[BuildingId])   AS ReaderBuildingId
             FROM [core].[BuildingDoor] AS bd
                 LEFT JOIN [core].[Device] AS rd ON rd.[Id] = bd.[ReaderDeviceId]
                 LEFT JOIN [core].[Camera] AS rc ON rc.[Id] = bd.[ReaderCameraId]
@@ -54,7 +54,7 @@ namespace GuardianCommunication.Data.Repository
             (
                 SELECT    ROW_NUMBER() OVER ({1}) AS RowNumber
                       , bd.*
-                      , COALESCE(rd.[LocationId], rc.[LocationId])   AS ReaderLocationId
+                      , COALESCE(rd.[BuildingId], rc.[BuildingId])   AS ReaderBuildingId
                 FROM [core].[BuildingDoor] AS bd
                     LEFT JOIN [core].[Device] AS rd ON rd.[Id] = bd.[ReaderDeviceId]
                     LEFT JOIN [core].[Camera] AS rc ON rc.[Id] = bd.[ReaderCameraId]

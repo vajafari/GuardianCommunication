@@ -431,7 +431,7 @@ namespace GuardianCommunication.Hardware.Suprema
                                     AttendanceDateTime = eventTime,
                                     VerificationStyle = record.subEvent,
                                     DeviceId = deviceInfo.Id,
-                                    LocationId = deviceInfo.LocationId,
+                                    BuildingId = deviceInfo.BuildingId,
                                     CameraId = null,
                                     StatusCode = record.tnaEvent,
                                     RfCardNumber = null,
@@ -496,7 +496,7 @@ namespace GuardianCommunication.Hardware.Suprema
                                     AttendanceDateTime = eventTime,
                                     VerificationStyle = record.subEvent,
                                     DeviceId = deviceInfo.Id,
-                                    LocationId = deviceInfo.LocationId,
+                                    BuildingId = deviceInfo.BuildingId,
                                     StatusCode = record.tnaEvent,
                                     RfCardNumber = null,
                                 };
