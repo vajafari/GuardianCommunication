@@ -23,6 +23,9 @@ namespace GuardianCommunication.Business.Component
     public class CommunicationComponent : BaseComponent
     {
         private const int DeadlineScan = 10;
+        // مهلت رسیدن فرمان باز کردن لحظه ای درب به برد (دقیقه). برد Push ممکن است قطع باشد و فرمان در صف بماند؛ اگر دیرتر وصل شود درب نباید بی خبر باز شود.
+        // قفل، باز ماندن دائم، برگشت به حالت عادی و فرمان طبقه های آسانسور مهلت ندارند، چون حالت ماندگار هستند و باید بعد از وصل شدن برد هم اجرا شوند
+        private const int DeadlineOpenDoor = 1;
         public CommunicationComponent(RepositoryFactory sharedRepository)
             : base(sharedRepository)
         { }
@@ -3736,7 +3739,7 @@ namespace GuardianCommunication.Business.Component
                         case DeviceConnectionModeEnumeration.Push:
                             {
                                 var command = GuardianControllerPushCommands.GetChangeDoorStatusCommand
-                                    (deviceInfo, doorInfo.Id, GuardianControllerDoorActionEnumeration.OpenMomentary, null, 1, null, null, null);
+                                    (deviceInfo, doorInfo.Id, GuardianControllerDoorActionEnumeration.OpenMomentary, null, 1, DeadlineOpenDoor, null, null);
                                 var commandComponent = new DeviceCommandComponent(RepositoryFactory);
                                 commandComponent.Insert(command);
                             }
@@ -3770,7 +3773,7 @@ namespace GuardianCommunication.Business.Component
                         case DeviceConnectionModeEnumeration.Push:
                             {
                                 var command = GuardianControllerPushCommands.GetChangeDoorStatusCommand
-                                    (deviceInfo, doorInfo.Id, GuardianControllerDoorActionEnumeration.OpenMomentary, delayInSecond, 1, null, null, null);
+                                    (deviceInfo, doorInfo.Id, GuardianControllerDoorActionEnumeration.OpenMomentary, delayInSecond, 1, DeadlineOpenDoor, null, null);
                                 var commandComponent = new DeviceCommandComponent(RepositoryFactory);
                                 commandComponent.Insert(command);
                             }
