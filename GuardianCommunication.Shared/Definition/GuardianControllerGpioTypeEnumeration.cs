@@ -14,34 +14,29 @@ namespace GuardianCommunication.Shared.Definition
         [EnumMember]
         DoorContact = 1,
         /// <summary>
-        /// سنسور حرکت
-        /// </summary>
-        [EnumMember]
-        MotionSensor = 2,
-        /// <summary>
         /// دتکتور آتش
         /// </summary>
         [EnumMember]
-        FireDetector = 3,
+        FireDetector = 2,
         /// <summary>
         /// سنسور شکست شیشه
         /// </summary>
         [EnumMember]
-        GlassBreak = 4,
+        GlassBreak = 3,
         /// <summary>
         /// شستی خروج
         /// </summary>
         [EnumMember]
-        ExitButton = 5,
+        ExitButton = 4,
         /// <summary>
         /// دتکتور دود
         /// </summary>
         [EnumMember]
-        SmokeDetector = 6,
+        SmokeDetector = 5,
         /// <summary>
         /// خروجی جانبی
         /// </summary>
         [EnumMember]
-        AuxOutput = 7,
+        AuxOutput = 6,
     }
 }
