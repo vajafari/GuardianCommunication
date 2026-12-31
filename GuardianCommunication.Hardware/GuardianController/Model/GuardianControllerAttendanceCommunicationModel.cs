@@ -1,7 +1,6 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using GuardianCommunication.Hardware.GuardianController.Definition;
-using GuardianCommunication.Shared.HardwareDefinition;
 using Newtonsoft.Json;
 
 namespace GuardianCommunication.Hardware.GuardianController.Model
@@ -28,8 +27,6 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         /// شناسه درب (id درب در پیکربندی سخت‌افزار)، نه شماره درب
         /// </summary>
         public Guid? door_id { get; set; }
-
-        public DeviceIoTypeEnumeration io_type { get; set; }
 
         /// <summary>
         /// زمان تردد به میلی‌ثانیه epoch (UTC)

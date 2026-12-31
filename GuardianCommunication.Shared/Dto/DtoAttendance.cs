@@ -29,16 +29,10 @@ namespace GuardianCommunication.Shared.Dto
         /// </summary>
         public DoorUsageEnumeration DoorUsage { get; set; } = DoorUsageEnumeration.Normal;
 
-        /// <summary>
-        /// جهت درب تردد؛ تردد بدون درب جهت ندارد
-        /// </summary>
-        public DeviceIoTypeEnumeration IoType { get; set; }
-
         public AttendanceSourceEnumeration AttendanceSource { get; set; }
         public DeviceAttendanceIoRetrieveTypeEnumeration? DeviceAttendanceIoRetrieveType { get; set; }
 
         public short DoorUsageNumber => (short)DoorUsage;
-        public short IoTypeNumber => (short)IoType;
         public int? DeviceAttendanceIoRetrieveTypeNumber => (int?)DeviceAttendanceIoRetrieveType;
         public int AttendanceSourceNumber => (int)AttendanceSource;
 

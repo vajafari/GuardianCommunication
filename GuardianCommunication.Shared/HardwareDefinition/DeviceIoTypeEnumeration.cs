@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 namespace GuardianCommunication.Shared.HardwareDefinition
 {
     /// <summary>
-    /// نوع ورود و خروج دستگاه
+    /// جهت ورود و خروج؛ برای ریدر درب و «نوع تردد» دسترسی موقت به برد فرستاده می شود
     /// </summary>
     [Flags]
     [DataContract]

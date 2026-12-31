@@ -33,7 +33,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
         //        //    Id = attendance.Id,
         //        //    StatusCode = attendance.StatusCode,
         //        //    DoorUsage = attendance.DoorUsage,
-        //        //    IoType = attendance.IoType,
         //        //    RfCardNumber = attendance.RfCardNumber,
         //        //    CameraId = attendance.CameraId,
         //        //    DeviceAttendanceIoRetrieveType = null,
@@ -70,7 +69,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
                 Id = attendance.Id,
                 StatusCode = attendance.StatusCode ?? 0,
                 RfCardNumber = attendance.RfCardNumber,
-                IoType = attendance.IoType,
                 DoorUsage = attendance.DoorUsage,
                 DoorId = attendance.DoorId,
             };

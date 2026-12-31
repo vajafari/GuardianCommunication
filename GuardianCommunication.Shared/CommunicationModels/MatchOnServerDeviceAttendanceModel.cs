@@ -14,7 +14,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
         public Guid DeviceId { get; set; }
         public int StatusCode { get; set; }
         public string RfCardNumber { get; set; }
-        public DeviceIoTypeEnumeration IoType { get; set; }
         public DoorUsageEnumeration DoorUsage { get; set; }
     }
 }

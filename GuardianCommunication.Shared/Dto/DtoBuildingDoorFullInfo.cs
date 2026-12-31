@@ -1,12 +1,11 @@
 using System;
 using GuardianCommunication.Shared.Definition;
-using GuardianCommunication.Shared.HardwareDefinition;
 
 namespace GuardianCommunication.Shared.Dto
 {
     /// <summary>
     /// درب، از جدول core.BuildingDoor گاردین.
-    /// هر درب روی یک برد کنترلر گاردین است و جهت و کاربری تردد از خود درب می آید؛ ریدر فقط تردد را تشخیص می دهد
+    /// هر درب روی یک برد کنترلر گاردین است و کاربری تردد از خود درب می آید؛ ریدر فقط تردد را تشخیص می دهد
     /// </summary>
     public class DtoBuildingDoorFullInfo : DtoDatabaseEntityBase
     {
@@ -18,11 +17,6 @@ namespace GuardianCommunication.Shared.Dto
         public int DoorNumber { get; set; }
         public string Title { get; set; }
         public bool IsActive { get; set; }
-
-        /// <summary>
-        /// جهت تردد درب
-        /// </summary>
-        public DeviceIoTypeEnumeration IoType { get; set; }
 
         /// <summary>
         /// کاربری درب

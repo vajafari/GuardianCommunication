@@ -9,7 +9,6 @@ using GuardianCommunication.Shared.Definition;
 using GuardianCommunication.Shared.Dto;
 using GuardianCommunication.Shared.ExtensionsAndUtilities;
 using GuardianCommunication.Shared.Filter;
-using GuardianCommunication.Shared.HardwareDefinition;
 using GuardianCommunication.Shared.OperationResult;
 using GuardianCommunication.Shared.SearchDataWrapper;
 using GuardianCommunication.Shared.SharedSettings;
@@ -51,7 +50,6 @@ namespace GuardianCommunication.Business.Component
                             ReaderDeviceId = doorInCache?.ReaderDeviceId,
                             BuildingId = doorInCache?.ReaderBuildingId ?? deviceCache.BuildingId,
                             CameraId = null,
-                            IoType = resultServerMatch.Attendance.IoType,
                             VerificationStyle = resultServerMatch.Attendance.VerificationStyle,
                             // گاردین این زمان را UTC فرستاده است
                             AttendanceDateTime = DateTime.SpecifyKind(
@@ -148,12 +146,11 @@ namespace GuardianCommunication.Business.Component
                         if (applyDeviceRelatedProperties && deviceCache != null)
                         {
                             // برد شناسه درب را با تردد می فرستد؛ تردد خود دستگاه ریدر، تردد دربی است که این دستگاه ریدر آن است.
-                            // جهت و کاربری تردد از درب و ساختمان آن از ریدر درب می آید، مثل گاردین. تردد دستگاه بدون درب، جهت ندارد
+                            // کاربری تردد از درب و ساختمان آن از ریدر درب می آید، مثل گاردین. جهت تردد این جا نگه داشته نمی شود و گاردین خودش آن را از درب می خواند
                             var doorId = attendance.DoorId ?? deviceCache.DoorId;
                             var doorInCache = doorId.HasValue ? deviceComponent.GetBuildingDoorCache(doorId.Value) : null;
                             attendance.DoorId = doorInCache?.Id;
                             attendance.DoorUsage = doorInCache?.DoorUsage ?? DoorUsageEnumeration.Normal;
-                            attendance.IoType = doorInCache?.IoType ?? DeviceIoTypeEnumeration.None;
                             attendance.ReaderDeviceId = doorInCache?.ReaderDeviceId;
                             attendance.BuildingId = doorInCache?.ReaderBuildingId ?? deviceCache.BuildingId;
                             attendance.CameraId = null;

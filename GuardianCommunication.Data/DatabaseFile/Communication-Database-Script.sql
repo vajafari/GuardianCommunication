@@ -53,7 +53,6 @@ CREATE TABLE [com].[Attendance](
 	[IsSentToGuardian] [bit] NOT NULL,
 	[SentToGuardianRetryCount] [int] NOT NULL,
 	[DoorUsage] [smallint] NOT NULL,
-	[IoType] [smallint] NOT NULL,
 	[AttendanceSource] [smallint] NOT NULL,
 	[DeviceAttendanceIoRetrieveType] [smallint] NULL,
 	[InsertedAt] [datetime2](7) NOT NULL,
@@ -322,11 +321,6 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[com].[DF_Attendance_DoorUsage]') AND type = 'D')
 BEGIN
 ALTER TABLE [com].[Attendance] ADD  CONSTRAINT [DF_Attendance_DoorUsage]  DEFAULT ((1)) FOR [DoorUsage]
-END
-GO
-IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[com].[DF_Attendance_IoType]') AND type = 'D')
-BEGIN
-ALTER TABLE [com].[Attendance] ADD  CONSTRAINT [DF_Attendance_IoType]  DEFAULT ((0)) FOR [IoType]
 END
 GO
 IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[com].[DF_Attendance_AttendanceSource]') AND type = 'D')
@@ -736,14 +730,6 @@ IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'S
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'DoorUsage'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'کاربری درب تردد: 1 ورود و خروج اشخاص، 2 آسانسور، 3 پارکینگ؛ تردد بدون درب 1 دارد' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'DoorUsage'
-GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'IoType'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'نوع ورود و خروج
-هیچکدام = 0
-ورود = 1
-خروج = 2
-ورود و خروج = 3
-' , @level0type=N'SCHEMA',@level0name=N'com', @level1type=N'TABLE',@level1name=N'Attendance', @level2type=N'COLUMN',@level2name=N'IoType'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'com', N'TABLE',N'Attendance', N'COLUMN',N'AttendanceSource'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مشا تردد

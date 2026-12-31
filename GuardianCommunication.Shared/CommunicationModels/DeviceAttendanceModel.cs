@@ -15,8 +15,6 @@ namespace GuardianCommunication.Shared.CommunicationModels
         [DataMember]
         public string RfCardNumber { get; set; }
         [DataMember]
-        public DeviceIoTypeEnumeration IoType { get; set; }
-        [DataMember]
         public int VerificationStyle { get; set; }
         [DataMember]
         public DateTime AttendanceDateTime { get; set; }

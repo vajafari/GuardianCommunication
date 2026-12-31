@@ -116,7 +116,6 @@ namespace GuardianCommunication.Data.Repository
                    , [IsSentToGuardian]
                    , [SentToGuardianRetryCount]
                    , [DoorUsage]
-                   , [IoType]
                    , [AttendanceSource]
                    , [DeviceAttendanceIoRetrieveType]
                    , [InsertedAt]
@@ -139,7 +138,6 @@ namespace GuardianCommunication.Data.Repository
                    , @IsSentToGuardian
                    , @SentToGuardianRetryCount
                    , @DoorUsage
-                   , @IoType
                    , @AttendanceSource
                    , @DeviceAttendanceIoRetrieveType
                    , GETUTCDATE()
@@ -171,7 +169,6 @@ namespace GuardianCommunication.Data.Repository
                        , [IsSentToGuardian]
                        , [SentToGuardianRetryCount]
                        , [DoorUsage]
-                       , [IoType]
                        , [AttendanceSource]
                        , [DeviceAttendanceIoRetrieveType]
                        , [InsertedAt]
@@ -194,7 +191,6 @@ namespace GuardianCommunication.Data.Repository
                        , @IsSentToGuardian
                        , @SentToGuardianRetryCount
                        , @DoorUsage
-                       , @IoType
                        , @AttendanceSource
                        , @DeviceAttendanceIoRetrieveType
                        , GETUTCDATE()
@@ -255,7 +251,6 @@ namespace GuardianCommunication.Data.Repository
                    , [IsSentToGuardian]
                    , [SentToGuardianRetryCount]
                    , [DoorUsage]
-                   , [IoType]
                    , [AttendanceSource]
                    , [DeviceAttendanceIoRetrieveType]
                    , [InsertedAt]
@@ -278,7 +273,6 @@ namespace GuardianCommunication.Data.Repository
                    , @IsSentToGuardian
                    , @SentToGuardianRetryCount
                    , @DoorUsage
-                   , @IoType
                    , @AttendanceSource
                    , @DeviceAttendanceIoRetrieveType
                    , GETUTCDATE()
@@ -311,7 +305,6 @@ namespace GuardianCommunication.Data.Repository
                        , [IsSentToGuardian]
                        , [SentToGuardianRetryCount]
                        , [DoorUsage]
-                       , [IoType]
                        , [AttendanceSource]
                        , [DeviceAttendanceIoRetrieveType]
                        , [InsertedAt]
@@ -334,7 +327,6 @@ namespace GuardianCommunication.Data.Repository
                        , @IsSentToGuardian
                        , @SentToGuardianRetryCount
                        , @DoorUsage
-                       , @IoType
                        , @AttendanceSource
                        , @DeviceAttendanceIoRetrieveType
                        , GETUTCDATE()

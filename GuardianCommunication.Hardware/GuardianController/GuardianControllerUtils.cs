@@ -125,7 +125,6 @@ namespace GuardianCommunication.Hardware.GuardianController
                 RfCardNumber = item.rf_card_number,
                 StatusCode = 0,
                 VerificationStyle = null,
-                IoType = item.io_type,
             };
         }
 
