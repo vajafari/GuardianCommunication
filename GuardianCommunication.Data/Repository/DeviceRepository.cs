@@ -128,7 +128,7 @@ namespace GuardianCommunication.Data.Repository
                 if (filter.IsActive.HasValue)
                 {
                     result.Parameters.Add($"{nameof(filter.IsActive)}", filter.IsActive);
-                    result.WhereClauseStringBuilder.AppendLine($"d.[IsActive] = @{nameof(filter.IsActive)}");
+                    result.WhereClauseStringBuilder.AppendLine($" AND d.[IsActive] = @{nameof(filter.IsActive)}");
                 }
             }
             return result;

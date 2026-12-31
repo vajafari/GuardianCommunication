@@ -35,6 +35,13 @@ namespace GuardianCommunication.Shared.HardwareDefinition
         Guardian = 16,
 
         /// <summary>
+        /// سایر.
+        /// ریدرهای ساده ای که به برد کنترلر گاردین وصل می شوند، مثل آنتن، کارتخوان، QR خوان و صفحه کلید.
+        /// این ریدرها آدرس شبکه ندارند و سرویس ارتباطات با آن ها کار نمی کند.
+        /// </summary>
+        Other = 32,
+
+        /// <summary>
         /// تمامی تولید کنندگان
         /// </summary>
         All = 32767

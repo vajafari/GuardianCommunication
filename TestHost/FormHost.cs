@@ -276,7 +276,11 @@ namespace TestHost
         private void StartAllHardwareServers(DtoSystemConfig systemConfig)
         {
             var deviceComponent = new DeviceComponent(_repositoryFactory);
-            var allDevices = deviceComponent.SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>());
+            // فقط دستگاه های فعال، به همان دلیلی که در DeviceComponent.ResetDeviceCache نوشته شده است
+            var activeDevices = deviceComponent.SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>
+            {
+                Filter = new DeviceFilter { IsActive = true }
+            });
 
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Zk))
             {
@@ -310,7 +314,7 @@ namespace TestHost
                     }
                     , _deviceCommandComponent.GetUnsentCommandsForEachDevice
                     , _deviceCommandComponent.GetUnsentCommandsCountByDeviceSerialNumberForEachDevice
-                    , allDevices);
+                    , activeDevices);
                 }
                 catch (Exception exp)
                 {
@@ -336,7 +340,7 @@ namespace TestHost
                                 (ProducerEnumeration.Suprema, SdkVersionEnumeration.SdkVersion1),
                             MaxConnections = systemConfig.SupremaSdk1ServerMaxConnection,
                             StartDelayInSecond = ServiceConstants.ServerDelayStart
-                        }, _deviceCommandComponent.GetUnsentCommandsForEachDevice, allDevices);
+                        }, _deviceCommandComponent.GetUnsentCommandsForEachDevice, activeDevices);
                     }
                     catch (Exception exp)
                     {
@@ -354,7 +358,7 @@ namespace TestHost
                                 (ProducerEnumeration.Suprema, SdkVersionEnumeration.SdkVersion2),
                             ConnectionAliveTimer = systemConfig.SupremaSdk2ServerReconnectTimerInterval,
                             StartDelayInSecond = ServiceConstants.ServerDelayStart
-                        }, _deviceCommandComponent.GetUnsentCommandsForEachDevice, allDevices);
+                        }, _deviceCommandComponent.GetUnsentCommandsForEachDevice, activeDevices);
                     }
                     catch (Exception exp)
                     {
@@ -379,7 +383,7 @@ namespace TestHost
                         MaxVisibleLightImageSizeWidth = systemConfig.VirdiMaxVisibleLightImageSizeWidth,
                     }
                         , _deviceCommandComponent.GetUnsentCommandsForEachDevice
-                        , allDevices
+                        , activeDevices
                     );
                 }
                 catch (Exception exp)
@@ -392,7 +396,7 @@ namespace TestHost
             {
                 try
                 {
-                    TimyServer.Instance.StartTimyServer(allDevices, new TimyPushConfig()
+                    TimyServer.Instance.StartTimyServer(activeDevices, new TimyPushConfig()
                     {
                         NormalCommandTimeoutInSecond = systemConfig.TimyNormalCommandTimeoutInSecond,
                         LongCommandTimeoutInSecond = systemConfig.TimyLongCommandTimeoutInSecond,
@@ -421,7 +425,7 @@ namespace TestHost
                     }
                         , _deviceCommandComponent.GetUnsentCommandsForEachDevice
                         , _attendanceComponent.ProcessServerMatchEvent
-                        , allDevices);
+                        , activeDevices);
                 }
                 catch (Exception exp)
                 {

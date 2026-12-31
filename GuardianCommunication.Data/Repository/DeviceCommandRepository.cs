@@ -150,7 +150,9 @@ namespace GuardianCommunication.Data.Repository
 								, dc.[CommandContent] AS CommandContent
 								, dc.[DeviceContent] AS DeviceContent
 				        FROM [com].[DeviceCommand] dc
-						WHERE	dc.[ProducerNumber] = @Producer
+						INNER JOIN [core].[Device] d ON d.[Id] = dc.[DeviceId]
+						WHERE	d.[IsActive] = 1  -- دستگاه غیرفعال می‌تواند شماره سریال دستگاه فعال را داشته باشد
+								AND	dc.[ProducerNumber] = @Producer
 								AND	dc.[SdkVersion] = @SdkVersion
 								AND  {0}
                                 {1}

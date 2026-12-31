@@ -134,7 +134,8 @@ namespace GuardianCommunication.Hardware.Virdi
 
             try
             {
-                if (deviceInfos.IsCollectionNullOrEmpty())
+                // فهرست خالی یعنی هیچ دستگاه فعالی نیست، پس فهرست قبلی هم باید خالی شود
+                if (deviceInfos == null)
                 {
                     return;
                 }

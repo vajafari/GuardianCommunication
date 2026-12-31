@@ -40,7 +40,7 @@ namespace GuardianCommunication.Business.Tasks
 
                     var allDeviceInCache = _deviceComponent.SearchDevice(
                             new PagingData<DeviceFilter, DeviceSortEnumeration>())
-                        .Where(row => row.ProducerNumber == ProducerEnumeration.Zk)
+                        .Where(row => row.ProducerNumber == ProducerEnumeration.Zk && row.IsActive)
                         .ToList();
 
                     foreach (var device in allDeviceInCache)

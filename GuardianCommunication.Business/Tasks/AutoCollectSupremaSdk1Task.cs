@@ -41,7 +41,8 @@ namespace GuardianCommunication.Business.Tasks
                     var allDeviceInCache = _deviceComponent.SearchDevice(
                             new PagingData<DeviceFilter, DeviceSortEnumeration>())
                         .Where(row => row.ProducerNumber == ProducerEnumeration.Suprema
-                        && row.SdkVersion == SdkVersionEnumeration.SdkVersion1).ToList();
+                        && row.SdkVersion == SdkVersionEnumeration.SdkVersion1
+                        && row.IsActive).ToList();
 
                     foreach (var device in allDeviceInCache)
                     {

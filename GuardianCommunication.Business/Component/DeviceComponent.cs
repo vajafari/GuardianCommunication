@@ -38,7 +38,7 @@ namespace GuardianCommunication.Business.Component
 
         /// <summary>
         /// گاردین بعد از ثبت، ویرایش و حذف هر دستگاه این را صدا می زند (مثل پادیس).
-        /// مشخصات دستگاه ها از این به بعد دوباره از دیتابیس خوانده می شود و فهرست تازه دستگاه ها به سرورهای Push داده می شود.
+        /// مشخصات دستگاه ها از این به بعد دوباره از دیتابیس خوانده می شود و فهرست تازه دستگاه های فعال به سرورهای Push داده می شود.
         /// بدون این کار، دستگاه تازه یا تغییر کرده تا راه اندازی دوباره سرویس با مشخصات قبلی کار می کند.
         /// </summary>
         public void ResetDeviceCache()
@@ -47,33 +47,38 @@ namespace GuardianCommunication.Business.Component
             // درب، ساختمان ریدر خود را از دستگاه می گیرد
             GuardianCommunicationInMemoryCacheWrapper.Instance.ResetBuildingDoorCache();
 
-            var allDevices = SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>());
+            // سرورها دستگاه را با شماره سریالش می شناسند و فقط دستگاه های فعال شماره سریال یکتا دارند.
+            // دستگاه غیرفعال می تواند همان شماره سریال دستگاهی را داشته باشد که به جای آن تعریف شده است
+            var activeDevices = SearchDevice(new PagingData<DeviceFilter, DeviceSortEnumeration>
+            {
+                Filter = new DeviceFilter { IsActive = true }
+            });
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Zk))
             {
-                ZkServer.Instance.SetDeviceOnPushModeList(allDevices);
+                ZkServer.Instance.SetDeviceOnPushModeList(activeDevices);
             }
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Suprema))
             {
                 if (ApplicationEmbeddedInfo.SupremaProducerVersions.Contains(SdkVersionEnumeration.SdkVersion1))
                 {
-                    SupremaSdk1Server.Instance.SetDeviceList(allDevices);
+                    SupremaSdk1Server.Instance.SetDeviceList(activeDevices);
                 }
                 if (ApplicationEmbeddedInfo.SupremaProducerVersions.Contains(SdkVersionEnumeration.SdkVersion2))
                 {
-                    SupremaSdk2Server.Instance.SetDeviceList(allDevices);
+                    SupremaSdk2Server.Instance.SetDeviceList(activeDevices);
                 }
             }
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Virdi))
             {
-                VirdiServer.Instance.SetDeviceList(allDevices);
+                VirdiServer.Instance.SetDeviceList(activeDevices);
             }
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Timy))
             {
-                TimyServer.Instance.SetDeviceList(allDevices);
+                TimyServer.Instance.SetDeviceList(activeDevices);
             }
             if (ApplicationEmbeddedInfo.ActiveProducers.HasFlag(ProducerEnumeration.Guardian))
             {
-                GuardianControllerServer.Instance.SetDeviceList(allDevices);
+                GuardianControllerServer.Instance.SetDeviceList(activeDevices);
             }
         }
 

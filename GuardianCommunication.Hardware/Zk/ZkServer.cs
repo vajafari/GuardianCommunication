@@ -117,7 +117,8 @@ namespace GuardianCommunication.Hardware.Zk
 
         public void SetDeviceOnPushModeList(List<DtoDevice> deviceInfos)
         {
-            if (deviceInfos.IsCollectionNullOrEmpty())
+            // فهرست خالی یعنی هیچ دستگاه فعالی نیست، پس فهرست قبلی هم باید خالی شود
+            if (deviceInfos == null)
             {
                 return;
             }

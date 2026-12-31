@@ -25,7 +25,9 @@ namespace GuardianCommunication.Hardware.GuardianController
         public DtoDevice DeviceInfo { get; internal set; }
         private readonly IServerStreamWriter<GuardianControllerGrpcMessage> _writer;
         private readonly IAsyncStreamReader<GuardianControllerGrpcMessage> _reader;
-        public CancellationToken AbortToken { get; }
+        // با قطع شدن اتصال برد یا با بسته شدن همین Agent لغو می‌شود
+        private readonly CancellationTokenSource _abortTokenSource;
+        public CancellationToken AbortToken => _abortTokenSource.Token;
         private readonly Func<DtoServerMatchData, DtoServerMatchResult> _serverMatchProcessor;
 
         // ====================================================================
@@ -68,7 +70,7 @@ namespace GuardianCommunication.Hardware.GuardianController
             DeviceInfo = deviceInfo;
             _writer = writer;
             _reader = reader;
-            AbortToken = token;
+            _abortTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token);
             _serverMatchProcessor = serverMatchProcessor;
             if (AppConfigs.LogLevelGuardianController.HasFlag(LogLevelGuardianControllerEnumeration.GrpcCreateAgent))
             {
@@ -418,7 +420,9 @@ namespace GuardianCommunication.Hardware.GuardianController
                 return;
             if (disposing)
             {
-                // Free any other managed objects here.
+                // اتصال برد را هم می‌بندد. بردی که غیرفعال یا حذف شده است نباید وصل بماند و تردد بفرستد.
+                // برد دوباره وصل می‌شود و اگر با همان شماره سریال دستگاه تازه‌ای تعریف شده باشد، با مشخصات تازه شناخته می‌شود
+                _abortTokenSource.Cancel();
             }
             _writeLock.Dispose();
 

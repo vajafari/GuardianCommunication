@@ -125,7 +125,8 @@ namespace GuardianCommunication.Hardware.Timy
         {
             var timyPushDevicesInfo = deviceInfos.Where
                 (row => row.ProducerNumber == ProducerEnumeration.Timy
-                && row.ConnectionMode == DeviceConnectionModeEnumeration.Push).ToList();
+                && row.ConnectionMode == DeviceConnectionModeEnumeration.Push
+                && row.SerialNumber.IsNotNullOrEmpty()).ToList();
 
             if (AppConfigs.LogLevelTimy.HasFlag(LogLevelTimyEnumeration.ServerSetDeviceList))
             {
@@ -164,7 +165,13 @@ namespace GuardianCommunication.Hardware.Timy
                     _pushDevices.TryAdd(item.SerialNumber, item);
                 }
 
-
+                // دستگاه فقط موقع وصل شدن خودش را معرفی می‌کند.
+                // دستگاهی که آن موقع تعریف نشده یا بعد از آن غیرفعال شده، وصل است ولی Agent ندارد.
+                // اتصالش را می‌بندیم تا دوباره وصل شود و با مشخصات تازه شناخته شود
+                var sessionsWithoutAgent = _server?.GetAllSessions()
+                    ?.Where(session => !_connectedAgents.ContainsKey(session.SessionID))
+                    .ToList();
+                sessionsWithoutAgent?.ForEach(session => session.Close());
             }
             catch (Exception exp)
             {
