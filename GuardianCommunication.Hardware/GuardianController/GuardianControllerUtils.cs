@@ -423,6 +423,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                         relay_number = relay.RelayNumber,
                         relay_type = relay.RelayType,
                         contact_type = relay.ContactType,
+                        activation_duration = relay.ActivationDurationInSecond,
                         title = relay.Title,
                     })
                     .ToList(),
@@ -445,6 +446,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                         id = ioPort.Id,
                         io_number = ioPort.IoNumber,
                         io_type = ioPort.GpioType,
+                        io_direction = ioPort.IoDirection,
                         contact_type = ioPort.ContactType,
                         title = ioPort.Title,
                     })

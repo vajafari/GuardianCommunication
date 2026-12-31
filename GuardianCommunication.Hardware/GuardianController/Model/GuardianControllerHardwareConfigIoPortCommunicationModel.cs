@@ -21,6 +21,12 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         /// نقش ورودی/خروجی: 1 کنتاکت درب، 2 دتکتور آتش، 3 سنسور شکست شیشه، 4 شستی خروج، 5 دتکتور دود، 6 خروجی جانبی
         /// </summary>
         public GuardianControllerGpioTypeEnumeration io_type { get; set; }
+
+        /// <summary>
+        /// جهت پورت: 1 ورودی، 2 خروجی
+        /// </summary>
+        public GuardianControllerIoDirectionEnumeration io_direction { get; set; }
+
         public GuardianControllerContactTypeEnumeration contact_type { get; set; }
         public string title { get; set; }
     }

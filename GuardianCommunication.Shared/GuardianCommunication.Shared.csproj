@@ -199,6 +199,7 @@
     <Compile Include="Definition\GuardianControllerRelayTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerContactTypeEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerGpioTypeEnumeration.cs" />
+    <Compile Include="Definition\GuardianControllerIoDirectionEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerElevatorFloorStateEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerMasterPrimerResetPeriodEnumeration.cs" />
     <Compile Include="Definition\GuardianControllerWiegandDataTypeEnumeration.cs" />

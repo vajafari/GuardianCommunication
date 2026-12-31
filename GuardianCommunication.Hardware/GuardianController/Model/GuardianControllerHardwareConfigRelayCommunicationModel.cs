@@ -16,6 +16,12 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
 
         public GuardianControllerRelayTypeEnumeration relay_type { get; set; }
         public GuardianControllerContactTypeEnumeration contact_type { get; set; }
+
+        /// <summary>
+        /// مدت زمان فعال ماندن رله (ثانیه)؛ خالی یعنی unlock_duration دربی که رله به آن وصل است
+        /// </summary>
+        public int? activation_duration { get; set; }
+
         public string title { get; set; }
     }
 }

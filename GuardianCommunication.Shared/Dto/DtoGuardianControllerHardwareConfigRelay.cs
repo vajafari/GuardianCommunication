@@ -22,6 +22,11 @@ namespace GuardianCommunication.Shared.Dto
 
         public GuardianControllerContactTypeEnumeration ContactType { get; set; }
 
+        /// <summary>
+        /// مدت زمان فعال ماندن رله (ثانیه)؛ خالی یعنی رله به اندازه مدت باز ماندن قفل درب خودش فعال می‌ماند
+        /// </summary>
+        public int? ActivationDurationInSecond { get; set; }
+
         public string Title { get; set; }
     }
 }

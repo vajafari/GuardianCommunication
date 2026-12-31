@@ -4,7 +4,7 @@ using GuardianCommunication.Shared.Definition;
 namespace GuardianCommunication.Shared.Dto
 {
     /// <summary>
-    /// ورودی/خروجی برد؛ درب آن اختیاری است
+    /// ورودی/خروجی برد؛ فقط کنتاکت درب و شستی خروج درب دارند
     /// </summary>
     public class DtoGuardianControllerHardwareConfigIoPort
     {
@@ -24,6 +24,11 @@ namespace GuardianCommunication.Shared.Dto
         public int IoNumber { get; set; }
 
         public GuardianControllerGpioTypeEnumeration GpioType { get; set; }
+
+        /// <summary>
+        /// جهت پورت: ورودی یا خروجی
+        /// </summary>
+        public GuardianControllerIoDirectionEnumeration IoDirection { get; set; }
 
         public GuardianControllerContactTypeEnumeration ContactType { get; set; }
 

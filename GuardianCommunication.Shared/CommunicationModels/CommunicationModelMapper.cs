@@ -771,6 +771,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                         RelayNumber = relay.RelayNumber,
                         RelayType = relay.RelayType,
                         ContactType = relay.ContactType,
+                        ActivationDurationInSecond = relay.ActivationDurationInSecond,
                         Title = relay.Title,
                     }).ToList(),
                     UnlockDurationInSecond = ii.UnlockDurationInSecond,
@@ -808,6 +809,7 @@ namespace GuardianCommunication.Shared.CommunicationModels
                     DoorId = ii.DoorId,
                     IoNumber = ii.IoNumber,
                     GpioType = ii.GpioType,
+                    IoDirection = ii.IoDirection,
                     ContactType = ii.ContactType,
                     Title = ii.Title,
                 })

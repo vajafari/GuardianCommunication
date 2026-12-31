@@ -5,7 +5,7 @@ using GuardianCommunication.Shared.Definition;
 namespace GuardianCommunication.Shared.CommunicationModels
 {
     /// <summary>
-    /// ورودی/خروجی برد؛ درب آن اختیاری است
+    /// ورودی/خروجی برد؛ فقط کنتاکت درب و شستی خروج درب دارند
     /// </summary>
     [DataContract]
     public class GuardianControllerHardwareConfigIoPortModel
@@ -30,6 +30,12 @@ namespace GuardianCommunication.Shared.CommunicationModels
 
         [DataMember]
         public GuardianControllerGpioTypeEnumeration GpioType { get; set; }
+
+        /// <summary>
+        /// جهت پورت: ورودی یا خروجی
+        /// </summary>
+        [DataMember]
+        public GuardianControllerIoDirectionEnumeration IoDirection { get; set; }
 
         [DataMember]
         public GuardianControllerContactTypeEnumeration ContactType { get; set; }

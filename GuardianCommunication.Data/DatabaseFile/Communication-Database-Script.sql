@@ -259,7 +259,7 @@ CREATE TABLE [core].[BuildingDoor](
 	[ParkingId] [uniqueidentifier] NULL,
 	[ReaderDeviceId] [uniqueidentifier] NULL,
 	[ReaderCameraId] [uniqueidentifier] NULL,
-	[OpenDoorDelay] [int] NOT NULL,
+	[DoorUnlockDuration] [int] NOT NULL,
 	[DoorHeldTimeoutInSecond] [int] NULL,
 	[MasterAccessPrimerToggleMode] [bit] NOT NULL,
 	[MasterAccessPrimerResetPeriod] [smallint] NOT NULL,
@@ -1059,8 +1059,8 @@ GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'ReaderCameraId'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'شناسه دوربین تشخیص پلاک- این شناسه ارجاع به جدول core.Camera دارد؛ فقط درب پارکینگ دوربین دارد و هر دوربین ریدر یک درب است' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'ReaderCameraId'
 GO
-IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'OpenDoorDelay'))
-	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مدت باز ماندن قفل درب پس از تردد مجاز، به ثانیه' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'OpenDoorDelay'
+IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DoorUnlockDuration'))
+	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مدت باز ماندن قفل درب پس از تردد مجاز، به ثانیه' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DoorUnlockDuration'
 GO
 IF NOT EXISTS (SELECT * FROM sys.fn_listextendedproperty(N'MS_Description' , N'SCHEMA',N'core', N'TABLE',N'BuildingDoor', N'COLUMN',N'DoorHeldTimeoutInSecond'))
 	EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'مهلت باز ماندن درب پیش از هشدار به ثانیه؛ خالی یعنی پیش فرض برد' , @level0type=N'SCHEMA',@level0name=N'core', @level1type=N'TABLE',@level1name=N'BuildingDoor', @level2type=N'COLUMN',@level2name=N'DoorHeldTimeoutInSecond'
