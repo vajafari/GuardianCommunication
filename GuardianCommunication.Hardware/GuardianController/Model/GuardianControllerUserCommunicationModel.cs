@@ -26,6 +26,11 @@ namespace GuardianCommunication.Hardware.GuardianController.Model
         public bool is_enable { get; set; }
 
         /// <summary>
+        /// کاربر موقت (میهمان): برد بعد از پایان اعتبار، خودش او را پاک می‌کند
+        /// </summary>
+        public bool is_temporary { get; set; }
+
+        /// <summary>
         /// شروع اعتبار به میلی‌ثانیه epoch (UTC)
         /// </summary>
         public long start_date { get; set; }

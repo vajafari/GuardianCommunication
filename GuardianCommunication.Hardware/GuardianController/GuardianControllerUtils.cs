@@ -201,6 +201,7 @@ namespace GuardianCommunication.Hardware.GuardianController
                 name = userInfo.UserName,
                 gender = userInfo.Gender,
                 is_enable = userInfo.IsEnable,
+                is_temporary = userInfo.UserType == DeviceUserTypeEnumeration.TempUser,
                 start_date = ToEpochMilliseconds(deviceInfo, userInfoForDevice.StartDateTime),
                 end_date = userInfo.EndDateTime.HasValue && userInfoForDevice.EndDateTime.HasValue
                     ? ToEpochMilliseconds(deviceInfo, userInfoForDevice.EndDateTime.Value)
